@@ -235,3 +235,19 @@ main.shell{min-height:calc(100vh - 210px);padding-bottom:22px}
  .laptopogram-project .laptopogram-summary>p{font-size:16px}
  .laptopogram-project .laptopogram-capture{max-width:230px}
 }
+
+/* Japan 2026: photographs and workshop work, in the established project system. */
+.japan-learning-project .japan-introduction{max-width:760px;padding:27px 0 3px}
+.japan-learning-project .japan-introduction p{font-size:17px;line-height:1.68;color:var(--text);margin:0 0 20px}
+.japan-learning-project .japan-introduction .japan-question{font-size:clamp(18px,2vw,21px);line-height:1.56;color:var(--ink);font-weight:400}
+.japan-learning-project .japan-gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 23px;margin:12px 0 50px;max-width:900px;align-items:start}
+.japan-learning-project .japan-gallery figure{margin:0;min-width:0}
+.japan-learning-project .japan-gallery a{display:block}
+.japan-learning-project .japan-gallery img{width:100%;height:auto;aspect-ratio:1150/737;object-fit:cover;background:var(--quiet)}
+.japan-learning-project .japan-gallery figcaption{font-size:13px;line-height:1.45;color:var(--muted);margin-top:9px}
+.japan-learning-project .japan-exchange{max-width:900px;margin-top:8px}
+.japan-learning-project .japan-credit{margin-top:8px}
+@media(max-width:540px){
+ .japan-learning-project .japan-introduction p{font-size:16px}
+ .japan-learning-project .japan-gallery{grid-template-columns:1fr;gap:23px;margin-bottom:37px}
+}
