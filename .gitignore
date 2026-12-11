@@ -1,0 +1,11 @@
+# Prevent accidental upload of private photographs and credentials
+private/miwa/source/
+private/miwa/originals/
+private/miwa/*.jpg
+private/miwa/*.jpeg
+private/miwa/*.png
+private/miwa/*.webp
+private/miwa/*.tif
+private/miwa/*.tiff
+private/miwa/*selection*.json
+.env*
