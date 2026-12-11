@@ -93,5 +93,12 @@ Object.assign(T.sv,{intro:"Jämför Kashiwa med fem kranskommuner på en verklig
 Object.assign(T.ja,{intro:"柏市と周辺5市を実際の行政界で比較し、データ模型を作りましょう。",population:"2025年国勢調査人口",population2020:"2020年国勢調査人口",income:"納税義務者1人当たり課税対象所得（2024年、千円）",source:"2025年国勢調査確報：e-Stat 表0004065881。2020年：千葉県比較表。所得：社会・人口統計体系2024年（stats47経由）。給与や世帯所得中央値ではありません。",note:"行政界は水域を含むことがあります。青は対象自治体外で、水域を意味しません。土台2 mm、地域面3.4 mm、境界4.4 mm。STLをスライサーで確認してください。人口の標準尺度はストックホルム地域と同じ2万人/mmです。",task:"2020年と2025年の人口を同じ尺度で比較しましょう。所得は各国内の傾向を比べます。日本とスウェーデンの所得指標は直接比較できません。"});
 $("csv").onclick=()=>download("\ufeffmunicipality,population_2025,population_2020,taxable_income_per_taxpayer_2024_thousand_JPY,japanese_name,municipal_code\n"+rows.map(r=>r.join(",")).join("\n"),"Kashiwa_region.csv","text/csv;charset=utf-8");
 document.querySelector("footer").insertAdjacentHTML("beforeend", ' · <a href="https://www.city.kashiwa.lg.jp/seisaku-innovation/shiseijoho/jouhoukoukai/opendate/kokainitsuite.html">Kashiwa open data</a>');
+
+for(const palette of mapColors){palette[0]="#deded9";palette[1]="#bdbbaa"}
+T.en.note="Geographic QA: all six municipal codes and marker centres are correct; source polygon areas differ from GSI 2025 by at most 0.15%. This is an administrative-area model. Lake Teganuma, rivers and other inland water are not independently masked. Grey background is outside the selected municipalities, not water. Do not use this as a land/water model.";T.sv.note="Geografisk kontroll: samtliga sex kommunkoder och pelarcentrum är korrekta; källpolygonernas arealer avviker högst 0,15 % från GSI 2025. Detta är en administrativ områdesmodell. Teganumasjön, floder och andra inlandsvatten är inte separat avgränsade. Grå bakgrund är utanför valda kommuner, inte vatten.";T.ja.note="地理検証：6市の自治体コードと柱の中心を確認し、面積の差は国土地理院2025年データに対して最大0.15%。行政区域模型であり、手賀沼や河川などの水域は独立して切り抜いていません。灰色は対象自治体外です。";
+T.en.stl="Download administrative STL";T.sv.stl="Hämta administrativ STL";T.ja.stl="行政区域STLを保存";$("stl").onclick=()=>download(mesh(),city+"_"+$("metric").value+"_"+$("size").value+"mm_ADMIN_ONLY.stl","model/stl");
+$("note").style.borderLeft="3px solid #a34337";$("note").style.paddingLeft="10px";
+document.querySelector("footer").insertAdjacentHTML("beforeend",' · <a href="/local/geography-qa/">Geography QA / 地理検証</a>');
+
 translate();
 </script></html>
