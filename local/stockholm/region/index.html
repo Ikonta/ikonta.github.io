@@ -93,5 +93,12 @@ Object.assign(T.ja,{intro:"ストックホルムと周辺9自治体を比較し�
 $("csv").onclick=()=>download("\ufeffmunicipality,population_2025,median_income_SEK_2024_20_64,postsecondary_percent_2025_25_65,grade9_score_2025,unemployment_percent_2024_20_64\n"+rows.map(r=>r.join(",")).join("\n"),"Stockholm_region.csv","text/csv;charset=utf-8");
 document.querySelector("footer").insertAdjacentHTML("beforeend",' · <a href="https://facket.net/statistik-per-kommun/">Education source</a>');
 
+
+for(const palette of mapColors){palette[0]="#deded9";palette[1]="#bdbbaa"}
+T.en.note="GEOGRAPHIC QA — NOT APPROVED FOR PRINTING. The source polygons include water and have been strongly simplified. Lidingö's polygon covers about 47.72 km² compared with its official land area of 30.69 km². The raised surface is an administrative area, not land. STL export is disabled until a validated land/water mask is available. Use the Stockholm city atlas for the land-only model.";T.sv.note="GEOGRAFISK KONTROLL — EJ GODKÄND FÖR UTSKRIFT. Källpolygonerna innehåller vatten och är kraftigt förenklade. Lidingös polygon täcker cirka 47,72 km², mot officiell landareal 30,69 km². Den upphöjda ytan är administrativt område, inte land. STL-exporten är avstängd tills ett verifierat land- och vattenunderlag finns. Använd Stockholms stadsdelsatlas för landmodellen.";T.ja.note="地理検証：印刷未承認。境界データには水域が含まれ、強く簡略化されています。リーディンゲーのポリゴンは約47.72 km²、公式陸地面積は30.69 km²です。陸域・水域の検証が完了するまでSTL出力を停止します。";
+T.en.stl="STL unavailable — geography under review";T.sv.stl="STL avstängd — geografisk kontroll";T.ja.stl="地理検証中 — STL出力停止";$("stl").disabled=true;$("stl").onclick=null;$("stl").style.opacity=".55";
+$("note").style.borderLeft="3px solid #a34337";$("note").style.paddingLeft="10px";
+document.querySelector("footer").insertAdjacentHTML("beforeend",' · <a href="/local/geography-qa/">Geography QA / 地理検証</a>');
+
 translate();
 </script></html>
