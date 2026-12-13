@@ -301,24 +301,19 @@ function topicOverview(a,branch,topic){
  <div class="topic-overview${first?'':' topic-no-image'}">${first?`<div class="example"><a class="example-link" href="#${first}">${img(contents[first].art,contents[first].caption||contents[first].name)}<div class="legend"><span>${t(contents[first].name)}</span>${arrow}</div></a></div>`:''}<div class="contents"><h2 class="topic-title">${t(label)}</h2><ul class="topic-projects">${ids.map(id=>`<li><a href="#${id}"><span>${t(contents[id].name)}</span>${arrow}</a>${contents[id].note?`<span class="note">${t(contents[id].note)}</span>`:''}</li>`).join('')}</ul></div></div>
  <nav class="topic-siblings" aria-label="${t(branch.title)}"><a href="#${a}/${branch.id}">${t(branch.title)}</a>${branch.groups.filter(([other,keys])=>other!==label&&keys.length).map(([other])=>`<a href="${topicHref(a,branch,other)}">${t(other)}</a>`).join('')}</nav>`
 }
-function researchFeature(id,withBody=false){
+function researchFeature(id){
  const c=contents[id];
- return `<section class="research-feature">${c.art?`<a class="research-feature-image" href="#${id}">${img(c.art,c.caption,true)}</a>`:''}<div class="research-feature-copy"><p class="meta">${t(c.meta||c.note||'')}</p><h3><a href="#${id}">${t(c.title||c.name)} ${arrow}</a></h3>${c.lead?`<p class="lead">${t(c.lead)}</p>`:''}${(withBody?c.body:c.body.slice(0,1)).map(p=>`<p>${t(p)}</p>`).join('')}${withBody?ways(c.links):''}</div></section>`
+ const links=(c.links||[]).filter(([label,href])=>href!=='#research/vh');
+ return `<section class="research-feature" id="research-${id}" tabindex="-1">${c.art?`<div class="research-feature-image">${zoomer(c.art,c.caption)}</div>`:''}<div class="research-feature-copy"><p class="meta">${t(c.meta||c.note||'')}</p><h3>${t(c.title||c.name)}</h3>${c.lead?`<p class="lead">${t(c.lead)}</p>`:''}${c.body.map(p=>`<p>${t(p)}</p>`).join('')}${c.small?`<p class="small">${t(c.small)}</p>`:''}${links.length?ways(links):''}</div></section>`
 }
 function researchCareerStory(id,branch){
  const c=contents[id];
- return `<section class="research-story"><p class="meta">${branch.period}</p><h2>${t(branch.title)}</h2><div class="words"><p class="lead">${t(c.lead)}</p>${id==='industry'?`<figure style="margin:1rem 0 1.5rem" hidden><img src="/assets/images/editorial-v3/shanghai-2003.jpg" alt="${t('Rainy street in Shanghai')}" style="display:block;width:100%;height:auto" onload="this.parentElement.hidden=false"><figcaption>${t('Shanghai, November 2003')}</figcaption></figure>`:''}${c.body.map(p=>`<p>${t(p)}</p>`).join('')}${ways(c.links)}</div></section>`
+ return `<section class="research-story" id="research-${branch.id}" tabindex="-1"><p class="meta">${branch.period}</p><h2>${t(branch.title)}</h2><div class="words"><p class="lead">${t(c.lead)}</p>${id==='industry'?`<figure style="margin:1rem 0 1.5rem" hidden><img src="/assets/images/editorial-v3/shanghai-2003.jpg" alt="${t('Rainy street in Shanghai')}" style="display:block;width:100%;height:auto" onload="this.parentElement.hidden=false"><figcaption>${t('Shanghai, November 2003')}</figcaption></figure>`:''}${c.body.map(p=>`<p>${t(p)}</p>`).join('')}${ways(c.links)}</div></section>`
 }
-function researchOverview(part,topicId){
- const branch=researchBranches.find(b=>b.id===part);
+
+function researchOverview(){
  const header=quietHead(sectionNames.research)+areaPicker("research");
- const nav=`<nav class="maker-branch-nav" aria-label="${t("Research")}">${researchBranches.map(b=>`<a href="#research/${b.id}" ${branch===b?'aria-current="page"':''}>${t(b.title)}</a>`).join('')}</nav>`;
- const japan=`<section class="research-story"><p class="meta">2026</p><h2><a href="#research/vh/japan">${t('Swedish–Japanese collaboration')} ${arrow}</a></h2><p>${t(japanResearch.description)}</p>${researchFeature('contrast',true)}${researchFeature('steam',true)}${researchFeature('data',true)}</section>`;
- if(!branch)return header+`<div class="research-editorial"><section class="research-story"><p class="meta">2007–</p><h2><a href="#research/vh">${t('Vetenskapens Hus')} ${arrow}</a></h2><p>${t(researchBranches[0].description)}</p>${researchFeature('touch')} </section>${japan}${researchCareerStory('industry',researchBranches[1])}${researchCareerStory('medical',researchBranches[2])}</div>`;
- if(part==='pharmaceutical')return header+nav+essay('industry');
- if(part==='academic')return header+nav+essay('medical');
- if(topicId==='japan'||topicId==='data'||topicId==='comparative-education')return header+nav+`<nav class="crumb"><a href="#research/vh">${t('Vetenskapens Hus')}</a></nav><div class="research-editorial">${japan}</div>`;
- return header+nav+`<div class="research-editorial"><section class="research-story"><p class="meta">${branch.period}</p><h2>${t(branch.title)}</h2><div class="words"><p class="lead">${t(contents['vh-development'].lead)}</p><figure style="margin:1rem 0 1.5rem" hidden><img src="/assets/images/editorial-v3/vh-morning.jpg" alt="${t('Morning at Vetenskapens Hus')}" style="width:100%;height:auto;display:block" onload="this.parentElement.hidden=false"><figcaption>${t('Morning at Vetenskapens Hus')}</figcaption></figure>${contents['vh-development'].body.map(p=>`<p>${t(p)}</p>`).join('')}<p>${t("Alongside my work at Vetenskapens Hus, I devote 20% of my working time to research in collaboration with Björn Hedin at KTH.")}</p><p>${t("In 2026, my work at Vetenskapens Hus included a research stay in Japan, combining classroom studies with educational collaboration between Sweden and Japan.")}</p>${ways(contents['vh-development'].links)}</div>${researchFeature('touch',true)}</section>${japan}</div>`;
+ return header+`<div class="research-editorial"><section class="research-story" id="research-vh" tabindex="-1"><p class="meta">2007–</p><h2>${t('Vetenskapens Hus')}</h2><div class="words"><p class="lead">${t(contents['vh-development'].lead)}</p><figure style="margin:1rem 0 1.5rem" hidden><img src="/assets/images/editorial-v3/vh-morning.jpg" alt="${t('Morning at Vetenskapens Hus')}" style="width:100%;height:auto;display:block" onload="this.parentElement.hidden=false"><figcaption>${t('Morning at Vetenskapens Hus')}</figcaption></figure>${contents['vh-development'].body.map(p=>`<p>${t(p)}</p>`).join('')}<p>${t("Alongside my work at Vetenskapens Hus, I devote 20% of my working time to research in collaboration with Björn Hedin at KTH.")}</p><p>${t("In 2026, my work at Vetenskapens Hus included a research stay in Japan, combining classroom studies with educational collaboration between Sweden and Japan.")}</p>${ways(contents['vh-development'].links)}</div>${researchFeature('touch')}</section><section class="research-story" id="research-japan" tabindex="-1"><p class="meta">2026</p><h2>${t('Swedish–Japanese collaboration')}</h2><p>${t(japanResearch.description)}</p>${researchFeature('contrast')}${researchFeature('steam')}${researchFeature('data')}</section>${researchCareerStory('industry',researchBranches[1])}${researchCareerStory('medical',researchBranches[2])}</div>`;
 }
 function makerOverview(part,topicId){
  const live=activeMakerBranches(),branch=live.find(b=>b.id===part);
@@ -631,9 +626,12 @@ function render(changingLanguage=false){
   try{sessionStorage.setItem(prefKey,page)}catch{}
   refreshChrome();
  }
- if(['vh-development','objects'].includes(k)){k='research';part='vh';page=undefined;history.replaceState(null,'','#research/vh');}
- if(k==='research'&&part==='japan'){part='vh';page='japan';history.replaceState(null,'','#research/vh/japan');}
- if(k==='research'&&part==='earlier'){part='pharmaceutical';page=undefined;history.replaceState(null,'','#research/pharmaceutical');}
+ const researchAliases={'vh-development':'vh',objects:'touch',touch:'touch',contrast:'contrast',steam:'steam',data:'data',industry:'pharmaceutical',medical:'academic'};
+ if(Object.hasOwn(researchAliases,k)){part=researchAliases[k];k='research';page=undefined;history.replaceState(null,'','#research/'+part);}
+ if(k==='research'){
+  const dest=part==='earlier'?'pharmaceutical':part==='vh'&&['japan','comparative-education','data'].includes(page)?(page==='data'?'data':'japan'):part==='japan'?'japan':part;
+  if(dest!==part||page){part=dest;page=undefined;history.replaceState(null,'','#research'+(part?'/'+part:''));}
+ }
  if(k==='686_22')k='lith';
  if(k==='P1170250')k='tokyo';
  let known=areas.concat(['work','index','about','archive','reflections',...Object.keys(contents)]);
@@ -668,6 +666,7 @@ function render(changingLanguage=false){
  if(changingLanguage!==true){
   window.scrollTo(0,0);main.focus({preventScroll:true});
   if(route==="reflections"&&part&&reflectionAnchor(part)){const target=$("#ref-"+part);if(target){target.focus({preventScroll:true});target.scrollIntoView({block:"start"})}}
+  if(route==='research'&&part&&['vh','japan','touch','contrast','steam','data','pharmaceutical','academic'].includes(part)){const target=document.getElementById('research-'+part);if(target){target.focus({preventScroll:true});target.scrollIntoView({block:'start'});}}
   if(route==="about"&&part==="contact"){const target=$("#contact");if(target){target.focus({preventScroll:true});target.scrollIntoView({block:"start"})}}
  }
 }
