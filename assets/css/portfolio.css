@@ -793,13 +793,13 @@ body{width:100%;min-width:0}
 .reflections-header{margin:32px 0 34px}.reflections-header h1{font-size:clamp(25px,2.4vw,32px);font-weight:300;letter-spacing:-.03em;line-height:1.2;margin:0 0 7px}.reflections-header>p{margin:0;color:var(--muted);font-size:15px}
 .reflections-layout{display:grid;grid-template-columns:minmax(155px,220px) minmax(0,1fr);gap:clamp(28px,6vw,78px);align-items:start}
 .reflections-toc{position:sticky;top:104px;display:grid;gap:12px;border-top:1px solid var(--line);padding-top:13px;font-size:14px;color:var(--muted);max-height:calc(100svh - 120px);overflow:auto}.reflections-toc h2{font-size:12px;font-weight:400;margin:0 0 4px}.reflections-toc a{line-height:1.4;padding-right:8px}.reflections-toc a[aria-current]{color:var(--ink);text-decoration:underline;text-underline-offset:4px}
-.reflections-stream{max-width:66ch;min-width:0}.reflection-entry{border-top:1px solid var(--line);padding-top:15px;scroll-margin-top:110px}.reflection-entry:focus{outline:none}.reflection-entry+.reflection-entry{margin-top:42px}.reflection-entry h2{font-size:clamp(23px,2.5vw,31px);font-weight:300;line-height:1.25;letter-spacing:-.025em;margin:8px 0 22px}.reflection-entry p{margin:0 0 15px;font-size:16px;line-height:1.7}.reflection-entry .meta{font-size:13px;line-height:1.4;margin:0}.reflection-references{margin-top:24px;color:var(--muted)}.reflection-references h3{font-size:13px;font-weight:400;margin-bottom:8px}.reflection-references p{font-size:13px;line-height:1.5;margin:3px 0}.reflection-related{display:flex;flex-wrap:wrap;gap:12px 24px;margin-top:19px;font-size:14px;color:var(--muted)}.reflection-related a{display:inline-flex;align-items:center;gap:8px}.reflection-related .arr{width:15px}
+.reflections-stream{max-width:66ch;min-width:0}.reflection-entry{border-top:1px solid var(--line);padding-top:15px;scroll-margin-top:110px}.reflection-entry:focus{outline:none}.reflection-entry+.reflection-entry{margin-top:24px}.reflection-entry h2{font-size:clamp(23px,2.5vw,31px);font-weight:300;line-height:1.25;letter-spacing:-.025em;margin:8px 0 22px}.reflection-entry p{margin:0 0 15px;font-size:16px;line-height:1.7}.reflection-entry .meta{font-size:13px;line-height:1.4;margin:0}.reflection-references{margin-top:24px;color:var(--muted)}.reflection-references h3{font-size:13px;font-weight:400;margin-bottom:8px}.reflection-references p{font-size:13px;line-height:1.5;margin:3px 0}.reflection-related{display:flex;flex-wrap:wrap;gap:12px 24px;margin-top:19px;font-size:14px;color:var(--muted)}.reflection-related a{display:inline-flex;align-items:center;gap:8px}.reflection-related .arr{width:15px}
 .index-reflections{margin-top:28px;border-top:1px solid var(--line);padding-top:14px}.index-reflections h2{font-size:21px;font-weight:300;margin-bottom:10px}.index-reflections ul{display:flex;flex-wrap:wrap;gap:10px 24px;font-size:14px}
 @media(min-width:811px){.mast .site-nav{gap:clamp(13px,1.5vw,23px)}}
 @media(max-width:810px){.mast .site-nav{gap:12px 18px}}
-@media(max-width:760px){.reflections-header{margin:23px 0}.reflections-layout{display:block}.reflections-toc{position:static;max-height:none;overflow:visible;margin:0 0 25px;gap:9px}.reflection-entry{scroll-margin-top:18px}.reflection-entry+.reflection-entry{margin-top:30px}.reflection-entry p{font-size:16px;line-height:1.65}}
+@media(max-width:760px){.reflections-header{margin:23px 0}.reflections-layout{display:block}.reflections-toc{position:static;max-height:none;overflow:visible;margin:0 0 25px;gap:9px}.reflection-entry{scroll-margin-top:18px}.reflection-entry+.reflection-entry{margin-top:20px}.reflection-entry p{font-size:16px;line-height:1.65}}
 
-.reflections-published-toc{display:grid;gap:9px;border-top:1px solid var(--line);margin-top:8px;padding-top:13px}.reflections-published-label{font-weight:400;color:var(--ink)}.reflections-published-item{font-size:13px}.published-articles{margin-top:42px}.published-article h3{font-size:21px;font-weight:400;line-height:1.35;margin:7px 0 8px}.published-article>p:not(.meta){font-size:15px;margin-bottom:8px}.published-article .reflection-related{margin-top:12px}.published-article+.published-article{margin-top:24px;padding-top:18px;border-top:1px solid var(--line)}
+.reflections-published-toc{display:grid;gap:9px;border-top:1px solid var(--line);margin-top:8px;padding-top:13px}.reflections-published-label{font-weight:400;color:var(--ink)}.reflections-published-item{font-size:13px}.published-articles{margin-top:24px}.published-article h3{font-size:21px;font-weight:400;line-height:1.35;margin:7px 0 8px}.published-article>p:not(.meta){font-size:15px;margin-bottom:8px}.published-article .reflection-related{margin-top:12px}.published-article+.published-article{margin-top:24px;padding-top:18px;border-top:1px solid var(--line)}
 
 /* Literary reading typography. Headings and navigation remain sans-serif. */
 .reflections-stream{max-width:min(100%,500px)}
@@ -862,7 +862,7 @@ html:lang(ja) .reflection-entry>p+p{text-indent:1em}
 @media(max-width:390px){.mast{column-gap:5px}.mast .signature{font-size:16px}.mast .language{gap:0}.mast .language button{min-width:29px;font-size:11px;padding:0 2px}.mast.menu-ready .menu-toggle{margin:0 -4px 0 0;width:40px;height:44px}}
 
 /* Article permalinks: a quiet utility, separate from the article text. */
-.reflection-share{display:flex;flex-wrap:wrap;justify-content:flex-end;align-items:center;gap:8px 12px;margin-top:18px;color:var(--muted);font-size:13px;font-weight:400;line-height:1.4}
+.reflection-share{display:flex;flex-wrap:wrap;justify-content:flex-end;align-items:center;gap:8px 12px;margin-top:12px;color:var(--muted);font-size:13px;font-weight:400;line-height:1.4}
 .reflection-share button{font:inherit;color:inherit;background:transparent;border:0;padding:8px 0;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
 .reflection-share button:hover{color:var(--ink)}
 .reflection-share button:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
@@ -881,3 +881,6 @@ html:lang(ja) .reflection-entry>p+p{text-indent:1em}
 .rv-sound[aria-pressed="true"] .rv-sound-on,.rv-sound[aria-pressed="false"] .rv-sound-off{display:none}
 .reflection-video .rv-status{font-size:12px;color:var(--muted);margin:4px 0}
 @media(pointer:coarse){.reflection-video-controls button{min-width:44px;min-height:44px}}
+
+/* Avoid reserving space for an empty related-work navigation. */
+.reflection-related:empty{display:none}
