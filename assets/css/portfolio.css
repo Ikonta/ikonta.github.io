@@ -822,3 +822,5 @@ html:lang(ja) .reflection-entry>p+p{text-indent:1em}
 .reflection-diptych figure{margin:0;flex:var(--image-ratio) 1 0;min-width:0}
 .reflection-diptych img{display:block;width:100%;height:auto}
 .reflection-diptych figcaption{font-size:12px;line-height:1.4;margin-top:5px;color:var(--muted)}
+
+.reflection-diptych .reflection-zoom{display:block;width:100%;padding:0;border:0;background:transparent;cursor:zoom-in}.reflection-diptych .reflection-zoom:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
