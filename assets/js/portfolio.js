@@ -418,10 +418,10 @@ function essay(id){
  ${c.art?`<figure>${zoomer(c.art,c.caption)}<figcaption>${t(c.caption)}</figcaption></figure>`:''}
  <header><h1>${t(c.title||c.name)}</h1><p class="meta">${t(c.meta)}</p></header>
  <div class="words">${c.translation&&language!=='sv'?`<p class="lead">${t(c.translation)}</p>`:''}${c.lead?`<p class="lead">${t(c.lead)}</p>`:''}
+ ${id==='industry'?`<figure style="grid-area:auto;margin:1.2rem 0 1.5rem;width:100%" hidden><img src="/assets/images/editorial-v3/shanghai-2003.jpg" alt="${t('Rainy street in Shanghai')}" style="display:block;width:100%;height:auto;max-height:none" onload="this.parentElement.hidden=false"><figcaption>${t('Shanghai, November 2003')}</figcaption></figure>`:''}
  ${c.body.map(p=>`<p>${t(p)}</p>`).join('')}
  ${c.small?`<p class="small">${t(c.small)}</p>`:''}
  ${ways(c.links)}</div>
- ${id==='industry'?`<figure style="grid-column:1/-1;margin:2rem 0 0" hidden><img src="/assets/images/editorial-v3/shanghai-2003.jpg" alt="${t('Rainy street in Shanghai')}" style="display:block;width:100%;height:auto" onload="this.parentElement.hidden=false"><figcaption>${t('Shanghai, November 2003')}</figcaption></figure>`:''}
  ${makerDetails(id)}</article>`
 }
 const gridMark='<svg width="15" height="15" viewBox="0 0 15 15" fill="none" stroke="currentColor" aria-hidden="true"><rect x=".6" y=".6" width="5.3" height="5.3"/><rect x="9.1" y=".6" width="5.3" height="5.3"/><rect x=".6" y="9.1" width="5.3" height="5.3"/><rect x="9.1" y="9.1" width="5.3" height="5.3"/></svg>';
