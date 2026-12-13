@@ -305,12 +305,16 @@ function researchFeature(id,withBody=false){
  const c=contents[id];
  return `<section class="research-feature">${c.art?`<a class="research-feature-image" href="#${id}">${img(c.art,c.caption,true)}</a>`:''}<div class="research-feature-copy"><p class="meta">${t(c.meta||c.note||'')}</p><h3><a href="#${id}">${t(c.title||c.name)} ${arrow}</a></h3>${c.lead?`<p class="lead">${t(c.lead)}</p>`:''}${(withBody?c.body:c.body.slice(0,1)).map(p=>`<p>${t(p)}</p>`).join('')}${withBody?ways(c.links):''}</div></section>`
 }
+function researchCareerStory(id,branch){
+ const c=contents[id];
+ return `<section class="research-story"><p class="meta">${branch.period}</p><h2>${t(branch.title)}</h2><div class="words"><p class="lead">${t(c.lead)}</p>${id==='industry'?`<figure style="margin:1rem 0 1.5rem" hidden><img src="/assets/images/editorial-v3/shanghai-2003.jpg" alt="${t('Rainy street in Shanghai')}" style="display:block;width:100%;height:auto" onload="this.parentElement.hidden=false"><figcaption>${t('Shanghai, November 2003')}</figcaption></figure>`:''}${c.body.map(p=>`<p>${t(p)}</p>`).join('')}${ways(c.links)}</div></section>`
+}
 function researchOverview(part,topicId){
  const branch=researchBranches.find(b=>b.id===part);
  const header=quietHead(sectionNames.research)+areaPicker("research");
  const nav=`<nav class="maker-branch-nav" aria-label="${t("Research")}">${researchBranches.map(b=>`<a href="#research/${b.id}" ${branch===b?'aria-current="page"':''}>${t(b.title)}</a>`).join('')}</nav>`;
  const japan=`<section class="research-story"><p class="meta">2026</p><h2><a href="#research/vh/japan">${t('Swedish–Japanese collaboration')} ${arrow}</a></h2><p>${t(japanResearch.description)}</p>${researchFeature('contrast',true)}${researchFeature('steam',true)}${researchFeature('data',true)}</section>`;
- if(!branch)return header+`<div class="research-editorial"><section class="research-story"><p class="meta">2007–</p><h2><a href="#research/vh">${t('Vetenskapens Hus')} ${arrow}</a></h2><p>${t(researchBranches[0].description)}</p>${researchFeature('touch')} </section>${japan}<section class="research-story"><p class="meta">1998–2006</p><h2><a href="#research/pharmaceutical">${t('Pharmaceutical research')} ${arrow}</a></h2><p>${t(researchBranches[1].description)}</p>${researchFeature('industry')}</section><section class="research-story"><p class="meta">–1998</p><h2><a href="#research/academic">${t('Academic research')} ${arrow}</a></h2><p>${t(researchBranches[2].description)}</p>${researchFeature('medical')}</section></div>`;
+ if(!branch)return header+`<div class="research-editorial"><section class="research-story"><p class="meta">2007–</p><h2><a href="#research/vh">${t('Vetenskapens Hus')} ${arrow}</a></h2><p>${t(researchBranches[0].description)}</p>${researchFeature('touch')} </section>${japan}${researchCareerStory('industry',researchBranches[1])}${researchCareerStory('medical',researchBranches[2])}</div>`;
  if(part==='pharmaceutical')return header+nav+essay('industry');
  if(part==='academic')return header+nav+essay('medical');
  if(topicId==='japan'||topicId==='data'||topicId==='comparative-education')return header+nav+`<nav class="crumb"><a href="#research/vh">${t('Vetenskapens Hus')}</a></nav><div class="research-editorial">${japan}</div>`;
