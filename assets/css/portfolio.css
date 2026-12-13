@@ -884,3 +884,6 @@ html:lang(ja) .reflection-entry>p+p{text-indent:1em}
 
 /* Avoid reserving space for an empty related-work navigation. */
 .reflection-related:empty{display:none}
+
+/* Links within Reflection prose are editorial references, not category navigation. */
+.reflection-entry>p a{color:inherit;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.16em}.reflection-entry>p a:hover{color:var(--muted)}.reflection-entry>p a:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
