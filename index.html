@@ -790,6 +790,7 @@ body{width:100%;min-width:0}
 .mirror-poem{margin:24px auto 0;text-align:center;font-size:16px;line-height:1.55;color:var(--ink)}.mirror-poem span{display:block}
 .mirror-festival{text-align:center;color:var(--muted);font-size:13px;margin:18px 0 0}.mirror-festival svg{width:12px;margin-left:4px}
 @media(max-width:760px){[data-page="mirror"] .plate.solo{height:auto;min-height:0;margin:20px 0}[data-page="mirror"] .plate.solo .zoomer{height:auto}[data-page="mirror"] .plate.trio .zoomer:nth-child(n){flex-basis:auto}}
+.topic-crumb{margin:12px 0 28px}.topic-overview{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,6vw,80px);align-items:start;margin:25px 0}.topic-overview.topic-no-image{grid-template-columns:minmax(0,600px)}.topic-title{font-size:clamp(23px,2.4vw,32px);font-weight:300;line-height:1.2;letter-spacing:-.03em;margin:0 0 20px}.topic-projects li{border-top:1px solid var(--line);padding:10px 0}.topic-projects li a{display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:16px}.topic-projects .note{display:block;font-size:13px;margin-top:3px}.topic-projects .arr{flex-shrink:0;width:15px}.topic-siblings{display:flex;flex-wrap:wrap;gap:12px 25px;border-top:1px solid var(--line);padding:15px 0 0;margin-top:26px;font-size:14px;color:var(--muted)}.maker-branch-topics a:hover,.research-branch-topics a:hover,.group h3 a:hover{text-decoration:underline;text-underline-offset:3px}@media(max-width:760px){.topic-overview{grid-template-columns:1fr;gap:22px}.topic-overview .example{max-width:480px}.topic-crumb{margin-bottom:18px}}
 </style>
 <link rel="icon" href="/assets/images/favicon.svg" type="image/svg+xml">
 <script defer src="/assets/js/ikonta-analytics.js?v=21.18"></script>
@@ -1097,7 +1098,7 @@ const zoomer=(id,caption='',list='')=>`<button class="zoomer" data-zoom="${id}" 
 const go=(href,label,cl='')=>`<a class="${cl}" href="${href}">${t(label)} ${arrow}</a>`;
 const out=(href,label)=>`<a href="${href.replaceAll('&','&amp;')}" target="_blank" rel="noopener noreferrer">${t(label)} ${external}</a>`;
 const ways=links=>`<nav class="ways" aria-label="${t('Related work and sources')}">${links.map(([label,href])=>href.startsWith('#')?go(href,label):out(href,label)).join('')}</nav>`;
-const crumb=(a,desc)=>{const b=branchesFor(a)?.find(b=>b.groups.some(([label])=>label===desc));return `<nav class="crumb" aria-label="${t('You are here')}"><a href="#${a}">${t(sectionNames[a])}</a><span aria-hidden="true">/</span>${b?`<a href="#${a}/${b.id}">${t(b.title)}</a><span aria-hidden="true">/</span>`:''}<span>${t(desc)}</span></nav>`};
+const crumb=(a,desc)=>{const b=branchesFor(a)?.find(b=>b.groups.some(([label])=>label===desc));return `<nav class="crumb" aria-label="${t('You are here')}"><a href="#${a}">${t(sectionNames[a])}</a><span aria-hidden="true">/</span>${b?`<a href="#${a}/${b.id}">${t(b.title)}</a><span aria-hidden="true">/</span>`:''}${b&&topicIds[desc]?`<a href="${topicHref(a,b,desc)}">${t(desc)}</a>`:`<span>${t(desc)}</span>`}</nav>`};
 const quietHead=label=>`<h1 class="sr">${t(label)}</h1>`;
 const areaLink=(a,tag='h2')=>`<${tag} class="area-link">${go('#'+a,sectionNames[a])}</${tag}>`;
 const areaPicker=selected=>`<nav class="switch" aria-label="${t('Fields of work')}">${areas.map(a=>`<a href="#${a}" ${a===selected?'aria-current="page"':''}>${t(sectionNames[a])}</a>`).join('')}</nav>`;
@@ -1110,28 +1111,41 @@ function home(){
  `
 }
 const activeMakerBranches=()=>makerBranches.filter(b=>b.groups.some(([,ids])=>ids.length));
-const makerGroup=(label,ids,noted=true)=>`<section class="group"><h3>${t(label)}</h3><ul>${ids.map(id=>`<li><a href="#${id}"><span>${t(contents[id].name)}</span>${(noted&&contents[id].note)||contents[id].early?`<span class="note">${t(contents[id].note)}</span>`:''}</a></li>`).join('')}</ul></section>`;
+const makerGroup=(label,ids,noted=true,href=null)=>`<section class="group"><h3>${href?`<a href="${href}">${t(label)}</a>`:t(label)}</h3><ul>${ids.map(id=>`<li><a href="#${id}"><span>${t(contents[id].name)}</span>${(noted&&contents[id].note)||contents[id].early?`<span class="note">${t(contents[id].note)}</span>`:''}</a></li>`).join('')}</ul></section>`;
+const topicIds={"Cameras & optics":"cameras","Darkroom equipment":"darkroom","Furniture & objects":"furniture","Photographic tools":"photographic-tools","Technical applications":"technical-applications","Screensavers":"screensavers","Patterns & forms":"patterns","Data visualisation":"data","Comparative education":"comparative-education","Science education":"science-education","Pharmaceutical and medical research":"medical-research"};
+const topicHref=(a,b,label)=>"#"+a+"/"+b.id+"/"+topicIds[label];
 const branchesFor=a=>a==="make"?activeMakerBranches():a==="research"?researchBranches:null;
-const groups=(a,noted=true)=>branchesFor(a)?branchesFor(a).map(b=>`<div class="maker-index-branch"><h3><a href="#${a}/${b.id}">${t(b.title)} ${arrow}</a></h3>${b.groups.filter(([,ids])=>ids.length).map(([label,ids])=>makerGroup(label,ids,noted)).join('')}</div>`).join(''):sections[a].map(([label,ids])=>makerGroup(label,ids,noted)).join('');
-function researchOverview(part){
+const groups=(a,noted=true)=>branchesFor(a)?branchesFor(a).map(b=>`<div class="maker-index-branch"><h3><a href="#${a}/${b.id}">${t(b.title)} ${arrow}</a></h3>${b.groups.filter(([,ids])=>ids.length).map(([label,ids])=>makerGroup(label,ids,noted,topicHref(a,b,label))).join('')}</div>`).join(''):sections[a].map(([label,ids])=>makerGroup(label,ids,noted)).join('');
+function topicOverview(a,branch,topic){
+ const [label,ids]=topic;
+ const first=ids.find(id=>contents[id].art);
+ return quietHead(label)+areaPicker(a)+`<nav class="crumb topic-crumb" aria-label="${t('You are here')}"><a href="#${a}">${t(sectionNames[a])}</a><span aria-hidden="true">/</span><a href="#${a}/${branch.id}">${t(branch.title)}</a><span aria-hidden="true">/</span><span>${t(label)}</span></nav>
+ <div class="topic-overview${first?'':' topic-no-image'}">${first?`<div class="example"><a class="example-link" href="#${first}">${img(contents[first].art,contents[first].caption||contents[first].name)}<div class="legend"><span>${t(contents[first].name)}</span>${arrow}</div></a></div>`:''}<div class="contents"><h2 class="topic-title">${t(label)}</h2><ul class="topic-projects">${ids.map(id=>`<li><a href="#${id}"><span>${t(contents[id].name)}</span>${arrow}</a>${contents[id].note?`<span class="note">${t(contents[id].note)}</span>`:''}</li>`).join('')}</ul></div></div>
+ <nav class="topic-siblings" aria-label="${t(branch.title)}"><a href="#${a}/${branch.id}">${t(branch.title)}</a>${branch.groups.filter(([other,keys])=>other!==label&&keys.length).map(([other])=>`<a href="${topicHref(a,branch,other)}">${t(other)}</a>`).join('')}</nav>`
+}
+function researchOverview(part,topicId){
  const branch=researchBranches.find(b=>b.id===part);
  const header=quietHead(sectionNames.research)+areaPicker("research");
- if(!branch)return header+`<div class="research-branches">${researchBranches.map(b=>`<section class="research-branch-card"><p class="meta">${b.period}</p><h2><a href="#research/${b.id}">${t(b.title)} ${arrow}</a></h2><p>${t(b.description)}</p><div class="research-branch-topics">${b.groups.map(([label])=>`<a href="#research/${b.id}">${t(label)}</a>`).join('')}</div></section>`).join('')}</div>`;
- return header+`<nav class="maker-branch-nav" aria-label="${t("Research")}">${researchBranches.map(b=>`<a href="#research/${b.id}" ${branch===b?'aria-current="page"':''}>${t(b.title)}</a>`).join('')}</nav><div class="overview research research-branch-overview"><div class="example research-branch-context"><p class="meta">${branch.period}</p><h2>${t(branch.title)}</h2><p>${t(branch.description)}</p>${branch.image?`<a class="example-link" href="#${branch.project}">${img(branch.image,branch.caption)}<div class="legend"><span>${t(branch.caption)}</span>${arrow}</div></a>`:''}</div><div class="contents">${branch.groups.map(([label,ids])=>makerGroup(label,ids)).join('')}</div></div>`
+ const topic=branch?.groups.find(([label,ids])=>ids.length&&topicIds[label]===topicId);
+ if(topic)return topicOverview("research",branch,topic);
+ if(!branch)return header+`<div class="research-branches">${researchBranches.map(b=>`<section class="research-branch-card"><p class="meta">${b.period}</p><h2><a href="#research/${b.id}">${t(b.title)} ${arrow}</a></h2><p>${t(b.description)}</p><div class="research-branch-topics">${b.groups.filter(([,ids])=>ids.length).map(([label])=>`<a href="${topicHref("research",b,label)}">${t(label)}</a>`).join('')}</div></section>`).join('')}</div>`;
+ return header+`<nav class="maker-branch-nav" aria-label="${t("Research")}">${researchBranches.map(b=>`<a href="#research/${b.id}" ${branch===b?'aria-current="page"':''}>${t(b.title)}</a>`).join('')}</nav><div class="overview research research-branch-overview"><div class="example research-branch-context"><p class="meta">${branch.period}</p><h2>${t(branch.title)}</h2><p>${t(branch.description)}</p>${branch.image?`<a class="example-link" href="#${branch.project}">${img(branch.image,branch.caption)}<div class="legend"><span>${t(branch.caption)}</span>${arrow}</div></a>`:''}</div><div class="contents">${branch.groups.map(([label,ids])=>makerGroup(label,ids,true,topicHref("research",branch,label))).join('')}</div></div>`
 }
-function makerOverview(part){
+function makerOverview(part,topicId){
  const live=activeMakerBranches(),branch=live.find(b=>b.id===part);
  const header=quietHead(sectionNames.make)+areaPicker("make");
- if(!branch)return header+`<div class="maker-branches">${live.map(b=>`<section class="maker-branch-card"><a class="maker-branch-picture" href="#make/${b.id}">${img(b.image,b.caption)}</a><h2><a href="#make/${b.id}">${t(b.title)} ${arrow}</a></h2><p class="meta">${t(b.description)}</p><div class="maker-branch-topics">${b.groups.filter(([,ids])=>ids.length).map(([label])=>`<a href="#make/${b.id}">${t(label)}</a>`).join('')}</div></section>`).join('')}</div>`;
- return header+`<nav class="maker-branch-nav" aria-label="${t("Makerspace")}">${live.map(b=>`<a href="#make/${b.id}" ${branch===b?'aria-current="page"':''}>${t(b.title)}</a>`).join('')}</nav><div class="overview make maker-branch-overview"><div class="example"><a class="example-link" href="#${branch.groups.flatMap(([,ids])=>ids)[0]}">${img(branch.image,branch.caption)}<div class="legend"><span>${t(branch.caption)}</span>${arrow}</div></a></div><div class="contents">${branch.groups.filter(([,ids])=>ids.length).map(([label,ids])=>makerGroup(label,ids)).join('')}</div></div>`
+ const topic=branch?.groups.find(([label,ids])=>ids.length&&topicIds[label]===topicId);
+ if(topic)return topicOverview("make",branch,topic);
+ if(!branch)return header+`<div class="maker-branches">${live.map(b=>`<section class="maker-branch-card"><a class="maker-branch-picture" href="#make/${b.id}">${img(b.image,b.caption)}</a><h2><a href="#make/${b.id}">${t(b.title)} ${arrow}</a></h2><p class="meta">${t(b.description)}</p><div class="maker-branch-topics">${b.groups.filter(([,ids])=>ids.length).map(([label])=>`<a href="${topicHref("make",b,label)}">${t(label)}</a>`).join('')}</div></section>`).join('')}</div>`;
+ return header+`<nav class="maker-branch-nav" aria-label="${t("Makerspace")}">${live.map(b=>`<a href="#make/${b.id}" ${branch===b?'aria-current="page"':''}>${t(b.title)}</a>`).join('')}</nav><div class="overview make maker-branch-overview"><div class="example"><a class="example-link" href="#${branch.groups.flatMap(([,ids])=>ids)[0]}">${img(branch.image,branch.caption)}<div class="legend"><span>${t(branch.caption)}</span>${arrow}</div></a></div><div class="contents">${branch.groups.filter(([,ids])=>ids.length).map(([label,ids])=>makerGroup(label,ids,true,topicHref("make",branch,label))).join('')}</div></div>`
 }
 function indexPage(){
  return quietHead('Index')+`<nav class="jump" aria-label="${t('Jump to section')}">${areas.map(a=>`<button data-jump="${a}">${t(sectionNames[a])}</button>`).join('')}</nav><div class="catalog">${areas.map(a=>`<section id="list-${a}" tabindex="-1">${areaLink(a)}${groups(a,false)}${a==='photography'?archiveLink():''}</section>`).join('')}</div>`
 }
 const front={photography:['lith','The Highlands',''],make:['pica','PiCa135','A pinhole camera with shift.'],research:['contrast','Learning through contrast','How can a teacher give a lesson a clear structure and still leave room for students’ own ideas?']};
-function areaPage(a,part){
- if(a==='make')return makerOverview(part);
- if(a==='research')return researchOverview(part);
+function areaPage(a,part,topicId){
+ if(a==='make')return makerOverview(part,topicId);
+ if(a==='research')return researchOverview(part,topicId);
  let [key,caption,text]=front[a];
  return quietHead(sectionNames[a])+areaPicker(a)+`<div class="overview ${a}"><div class="example">
  <a class="example-link" href="#${key}">${img(contents[key].art)}<div class="legend"><span>${t(caption)}</span>${arrow}</div></a>
@@ -1364,7 +1378,7 @@ function render(changingLanguage=false){
  else if(route==='archive'){view=archivePage(part,page);title='Photographic archive'}
  else if(route==='about'){view=about();title='About'}
  else if(route==='diptychs'){view=diptychPage(part);title='Diptychs'}
- else if(areas.includes(route)){view=areaPage(route,part);title=sectionNames[route]}
+ else if(areas.includes(route)){view=areaPage(route,part,page);title=sectionNames[route]}
  else{
   title=c.name;
   if(Object.hasOwn(book,route)){
