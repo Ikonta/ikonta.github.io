@@ -782,7 +782,8 @@ body{width:100%;min-width:0}
 /* Opening: photographs and a caption, with no duplicate navigation. */
 #main[data-page="work"] .opening{margin-top:clamp(28px,5vh,58px);margin-bottom:clamp(24px,4vh,46px)}
 #main[data-page="work"]~.foot{margin-top:clamp(24px,4vh,46px)}
-.home-thought{font-size:clamp(18px,2vw,25px);font-weight:300;line-height:1.55;letter-spacing:-.02em;text-align:center;max-width:38ch;text-wrap:balance;margin:clamp(25px,5vh,52px) auto 0;padding:0 12px;color:var(--ink)}html:lang(ja) .home-thought{font-size:clamp(17px,1.8vw,22px);line-height:1.8;letter-spacing:.01em}
+.home-thought{font-size:clamp(18px,1.8vw,23px);font-weight:300;line-height:1.55;letter-spacing:-.02em;text-align:center;max-width:none;text-wrap:pretty;margin:clamp(25px,5vh,52px) auto 0;padding:0 12px;color:var(--ink)}html:lang(ja) .home-thought{font-size:clamp(17px,1.8vw,22px);line-height:1.8;letter-spacing:.01em}
+@media(min-width:761px){.home-thought{white-space:nowrap}}
 </style>
 <link rel="icon" href="/assets/images/favicon.svg" type="image/svg+xml">
 <script defer src="/assets/js/ikonta-analytics.js?v=21.18"></script>
@@ -803,7 +804,7 @@ body{width:100%;min-width:0}
  <div class="opening"><figure class="home-photographs">
  <div class="pair"><img src="/assets/images/editorial-v3/1295-19.jpg" alt="Two figures with parasols on a slope descending to the right." decoding="sync"><img src="/assets/images/editorial-v3/1295-27.jpg" alt="Figures scattered along a ridge rising to the right." decoding="sync"></div>
  <figcaption class="legend">Japan, 2026</figcaption></figure></div>
- <p class="home-thought">The familiar and the unfamiliar need not be opposites.</p>
+ <p class="home-thought"><span aria-hidden="true">— </span>The familiar and the unfamiliar need not be opposites.</p>
  </main>
 <noscript>JavaScript is required to browse this portfolio.</noscript>
 <footer class="foot">
@@ -1092,7 +1093,7 @@ function home(){
  <div class="opening"><figure class="home-photographs">
  <div class="pair">${img('1295-19')}${img('1295-27')}</div>
  <figcaption class="legend">${t('Japan, 2026')}</figcaption></figure></div>
- <p class="home-thought">${t("The familiar and the unfamiliar need not be opposites.")}</p>
+ <p class="home-thought"><span aria-hidden="true">— </span>${t("The familiar and the unfamiliar need not be opposites.")}</p>
  `
 }
 const activeMakerBranches=()=>makerBranches.filter(b=>b.groups.some(([,ids])=>ids.length));
