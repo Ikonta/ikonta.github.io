@@ -816,3 +816,9 @@ html:lang(ja) .reflection-entry>p,html:lang(ja) .published-article>p:not(.meta){
  font-size:16px;line-height:1.75;
 }
 html:lang(ja) .reflection-entry>p+p{text-indent:1em}
+
+/* Illustrations for Reflections: quiet, small diptychs at the scale of the article. */
+.reflection-diptych{display:flex;align-items:flex-start;gap:12px;width:min(100%,340px);margin:0 0 20px}
+.reflection-diptych figure{margin:0;flex:var(--image-ratio) 1 0;min-width:0}
+.reflection-diptych img{display:block;width:100%;height:auto}
+.reflection-diptych figcaption{font-size:12px;line-height:1.4;margin-top:5px;color:var(--muted)}
