@@ -818,7 +818,7 @@ html:lang(ja) .reflection-entry>p,html:lang(ja) .published-article>p:not(.meta){
 html:lang(ja) .reflection-entry>p+p{text-indent:1em}
 
 /* Illustrations for Reflections: square article thumbnails; the lightbox uses the original uncropped images. */
-.reflection-diptych{display:flex;align-items:flex-start;gap:12px;width:min(100%,340px);margin:0 0 20px}
+.reflection-diptych{display:flex;align-items:flex-start;gap:12px;width:100%;margin:0 0 20px}
 .reflection-diptych figure{margin:0;flex:1 1 0;min-width:0}
 .reflection-diptych .reflection-zoom{display:block;width:100%;aspect-ratio:1/1;padding:0;border:0;background:transparent;overflow:hidden;cursor:zoom-in}
 .reflection-diptych .reflection-zoom img{display:block;width:100%;height:100%;aspect-ratio:1/1;object-fit:cover;object-position:center}
