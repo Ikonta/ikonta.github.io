@@ -826,3 +826,5 @@ html:lang(ja) .reflection-entry>p+p{text-indent:1em}
 .reflection-diptych .reflection-zoom:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
 
 .reflection-diptych.reflection-single-image{width:100%}
+.reflection-diptych.reflection-single-image .reflection-zoom{aspect-ratio:2/1}
+.reflection-diptych.reflection-single-image .reflection-zoom img{aspect-ratio:2/1;object-fit:cover;object-position:50% 50%}
