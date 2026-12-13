@@ -1,0 +1,1 @@
+Packa upp ZIP-filen. Ladda upp shanghai-2003.jpg till assets/images/editorial-v3/ i ikonta/ikonta.github.io. Behåll filnamnet. Inga andra filer behöver ersättas om koduppdateringen har genomförts.
