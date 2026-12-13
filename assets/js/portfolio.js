@@ -330,9 +330,29 @@ function reflectionImages(e){
  const i=language==="sv"?1:language==="ja"?2:0;
  return `<div class="reflection-diptych${e.images.length===1?" reflection-single-image":""}">${e.images.map(p=>`<figure style="--image-ratio:${p.width/p.height}"><button type="button" class="zoomer reflection-zoom" data-zoom="${escapeAttr(p.id)}" data-reflection="${escapeAttr(e.id)}" aria-label="${escapeAttr(t("Enlarge")+" · "+p.caption[i])}"><img src="${escapeAttr(p.src)}" width="${p.width}" height="${p.height}" alt="${escapeAttr(p.alt[i])}" loading="lazy" decoding="async"></button><figcaption>${p.caption[i]}</figcaption></figure>`).join('')}</div>`
 }
+Object.assign(translations,{"Play video":["Spela upp","再生"],"Pause video":["Pausa","一時停止"],"Mute video":["Stäng av ljud","消音"],"Unmute video":["Slå på ljud","消音解除"],"Video position":["Position i filmen","再生位置"],"Video unavailable":["Filmen kunde inte spelas upp","動画を再生できません"]});
 function reflectionVideos(e){
  const i=language==="sv"?1:language==="ja"?2:0;
- return (e.videos||[]).map(v=>`<figure class="reflection-video"><video controls playsinline preload="none" width="${Number(v.width)}" height="${Number(v.height)}" aria-label="${escapeAttr(v.caption[i])}" src="${escapeAttr(v.src)}"></video><figcaption>${v.caption[i]}</figcaption></figure>`).join("");
+ return (e.videos||[]).map(v=>`<figure class="reflection-video"><video playsinline disablepictureinpicture disableremoteplayback controlslist="nodownload nofullscreen noremoteplayback" preload="metadata" width="${Number(v.width)}" height="${Number(v.height)}" aria-label="${escapeAttr(v.caption[i])}" src="${escapeAttr(v.src)}"></video><div class="reflection-video-controls"><button type="button" class="rv-play" aria-label="${t("Play video")}">▶</button><input class="rv-seek" type="range" min="0" max="1" step="0.1" value="0" aria-label="${t("Video position")}" disabled><span class="rv-time">0:00</span><button type="button" class="rv-sound" aria-label="${t("Mute video")}" aria-pressed="false"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 9h4l5-4v14l-5-4H3z"/><path class="rv-sound-on" d="M15 8a6 6 0 010 8m3-11a10 10 0 010 14"/><path class="rv-sound-off" d="m16 9 5 6m0-6-5 6"/></svg></button></div><div class="rv-status" role="status" hidden></div><figcaption>${v.caption[i]}</figcaption></figure>`).join("");
+}
+function initReflectionVideos(){
+ const format=s=>{s=Math.max(0,Math.floor(s||0));return Math.floor(s/60)+":"+String(s%60).padStart(2,"0")};
+ main.querySelectorAll(".reflection-video").forEach(figure=>{
+  const video=figure.querySelector("video"),play=figure.querySelector(".rv-play"),seek=figure.querySelector(".rv-seek"),time=figure.querySelector(".rv-time"),sound=figure.querySelector(".rv-sound"),status=figure.querySelector(".rv-status");
+  const syncPlay=()=>{const paused=video.paused||video.ended;play.textContent=paused?"▶":"Ⅱ";play.setAttribute("aria-label",t(paused?"Play video":"Pause video"))};
+  const syncSound=()=>{sound.setAttribute("aria-pressed",String(video.muted));sound.setAttribute("aria-label",t(video.muted?"Unmute video":"Mute video"))};
+  const syncTime=()=>{if(Number.isFinite(video.duration)&&video.duration>0){seek.max=String(video.duration);seek.disabled=false;seek.value=String(video.currentTime);time.textContent=format(video.currentTime)+" / "+format(video.duration)}};
+  const showError=()=>{status.hidden=false;status.textContent=t("Video unavailable");syncPlay()};
+  play.addEventListener("click",()=>{if(video.paused||video.ended){status.hidden=true;video.play().catch(showError)}else video.pause()});
+  sound.addEventListener("click",()=>{video.muted=!video.muted});
+  seek.addEventListener("input",()=>{if(Number.isFinite(video.duration))video.currentTime=Number(seek.value)});
+  ["play","pause","ended"].forEach(event=>video.addEventListener(event,syncPlay));
+  ["loadedmetadata","durationchange","timeupdate"].forEach(event=>video.addEventListener(event,syncTime));
+  video.addEventListener("volumechange",syncSound);
+  video.addEventListener("error",showError);
+  video.addEventListener("contextmenu",event=>event.preventDefault());
+  syncPlay();syncSound();syncTime();
+ });
 }
 function reflectionShare(e){
  return `<footer class="reflection-share"><button type="button" data-copy-reflection="${escapeAttr(e.id)}">${t("Copy link")}</button><span role="status" aria-live="polite"></span></footer>`
@@ -625,6 +645,7 @@ function render(changingLanguage=false){
   else view=essay(route)
  }
  main.dataset.page=route;main.innerHTML=view;
+ if(route==='reflections')initReflectionVideos();
  document.title=t(title)+' — Anders Blomqvist';
  document.querySelectorAll('.mast nav a').forEach(x=>{x.removeAttribute('aria-current');if(x.hash==='#'+route||x.hash==='#'+(c?.area|| (route==="archive"?"photography":"")))x.setAttribute('aria-current','page')});
  if(Object.hasOwn(book,route))drawBook();
