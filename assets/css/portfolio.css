@@ -916,7 +916,7 @@ html:lang(ja) .reflection-entry>p+p{text-indent:1em}
 .research-editorial .research-feature:has(.research-feature-image){grid-template-columns:250px minmax(0,1fr);gap:20px;align-items:start;max-width:7250px}
 .research-editorial .research-feature-image{width:250px;height:250px;aspect-ratio:1/1;overflow:hidden}
 .research-editorial .research-feature-image img{display:block;width:250px;height:250px;object-fit:cover;max-height:none}
-.research-editorial .research-story>.words>figure:not([hidden]){display:flex;align-items:center;gap:14px}
-.research-editorial .research-story>.words>figure img{width:250px!important;height:250px!important;object-fit:cover;flex-shrink:0}
-.research-editorial .research-story>.words>figure figcaption{margin:0}
+.research-editorial .research-story>.words>figure:not(:has(img[src$="/vh-morning.jpg"])):not([hidden]){display:flex;align-items:center;gap:14px}
+.research-editorial .research-story>.words>figure:not(:has(img[src$="/vh-morning.jpg"])) img{width:250px!important;height:250px!important;object-fit:cover;flex-shrink:0}
+.research-editorial .research-story>.words>figure:not(:has(img[src$="/vh-morning.jpg"])) figcaption{margin:0}
 @media(max-width:600px){.research-editorial .research-feature:has(.research-feature-image){grid-template-columns:1fr;gap:14px}.research-editorial .research-feature-image{max-width:100%}}
