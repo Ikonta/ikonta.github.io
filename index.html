@@ -779,6 +779,9 @@ body{width:100%;min-width:0}
 .research-branch-context .example-link{display:block;margin-top:22px}
 #main[data-page="index"] .maker-index-branch>h3{font-size:13px}
 @media(max-width:760px){.home-introduction{gap:0}.home-introduction section{display:block!important;padding:14px 0 16px}.home-introduction p{margin-top:6px;max-width:48ch}.research-branches{grid-template-columns:1fr;gap:24px;margin-top:22px}.research-branch-card h2{margin-bottom:10px}.research-branch-topics{margin-top:12px}}
+/* Opening: photographs and a caption, with no duplicate navigation. */
+#main[data-page="work"] .opening{margin-top:clamp(28px,5vh,58px);margin-bottom:clamp(24px,4vh,46px)}
+#main[data-page="work"]~.foot{margin-top:clamp(24px,4vh,46px)}
 </style>
 <link rel="icon" href="/assets/images/favicon.svg" type="image/svg+xml">
 <script defer src="/assets/js/ikonta-analytics.js?v=21.18"></script>
@@ -799,7 +802,6 @@ body{width:100%;min-width:0}
  <div class="opening"><figure class="home-photographs">
  <div class="pair"><img src="/assets/images/editorial-v3/1295-19.jpg" alt="Two figures with parasols on a slope descending to the right." decoding="sync"><img src="/assets/images/editorial-v3/1295-27.jpg" alt="Figures scattered along a ridge rising to the right." decoding="sync"></div>
  <figcaption class="legend">Japan, 2026</figcaption></figure></div>
- <div class="fields home-fields home-introduction"><section><h2 class="area-link">Photography</h2><p>Photographs, sequences and writing on looking, time and the everyday.</p></section><section><h2 class="area-link">Makerspace</h2><p>Physical design and software, developed in response to practical needs or visual questions.</p></section><section><h2 class="area-link">Research</h2><p>Science education, collaboration in Sweden and Japan, and earlier work in medical research and drug development.</p></section></div>
  </main>
 <noscript>JavaScript is required to browse this portfolio.</noscript>
 <footer class="foot">
@@ -1083,13 +1085,11 @@ const crumb=(a,desc)=>{const b=branchesFor(a)?.find(b=>b.groups.some(([label])=>
 const quietHead=label=>`<h1 class="sr">${t(label)}</h1>`;
 const areaLink=(a,tag='h2')=>`<${tag} class="area-link">${go('#'+a,sectionNames[a])}</${tag}>`;
 const areaPicker=selected=>`<nav class="switch" aria-label="${t('Fields of work')}">${areas.map(a=>`<a href="#${a}" ${a===selected?'aria-current="page"':''}>${t(sectionNames[a])}</a>`).join('')}</nav>`;
-const homeTexts={"photography":"Photographs, sequences and writing on looking, time and the everyday.","make":"Physical design and software, developed in response to practical needs or visual questions.","research":"Science education, collaboration in Sweden and Japan, and earlier work in medical research and drug development."};
 function home(){
  return quietHead("Selected work")+`
  <div class="opening"><figure class="home-photographs">
  <div class="pair">${img('1295-19')}${img('1295-27')}</div>
  <figcaption class="legend">${t('Japan, 2026')}</figcaption></figure></div>
- <div class="fields home-fields home-introduction">${areas.map(a=>`<section><h2 class="area-link">${t(sectionNames[a])}</h2><p>${t(homeTexts[a])}</p></section>`).join('')}</div>
  `
 }
 const activeMakerBranches=()=>makerBranches.filter(b=>b.groups.some(([,ids])=>ids.length));
