@@ -888,46 +888,35 @@ html:lang(ja) .reflection-entry>p+p{text-indent:1em}
 /* Links within Reflection prose are editorial references, not category navigation. */
 .reflection-entry>p a{color:inherit;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.16em}.reflection-entry>p a:hover{color:var(--muted)}.reflection-entry>p a:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
 
-/* Research: chronological editorial overview */
-.research-career{max-width:1000px;margin:clamp(35px,7vh,80px) 0 64px}
-.research-career-row{display:grid;grid-template-columns:110px minmax(0,1.05fr) minmax(0,1.4fr);gap:clamp(20px,4vw,55px);align-items:baseline;border-top:1px solid var(--line);padding:30px 0 35px}
-.research-career-row h2{margin:0;font-size:clamp(23px,2.4vw,32px);line-height:1.2;font-weight:300;letter-spacing:-.03em}
-.research-career-row h2 a{display:inline-flex;align-items:baseline;gap:12px}.research-career-row h2 svg{width:15px;flex-shrink:0}
-.research-career-row p{margin:0;line-height:1.65}.research-career-row p:not(.meta){font-size:16px}
-@media(max-width:760px){.research-career-row{grid-template-columns:1fr;gap:10px;padding:24px 0 30px}.research-career-row p:not(.meta){max-width:42rem}}
-
-/* Editorial research overview: visible projects, readable text and images. */
-.research-editorial{max-width:1000px;margin:clamp(28px,5vh,58px) 0 70px}
-.research-story{border-top:1px solid var(--line);padding:24px 0 36px;margin:0 0 24px}
-.research-story>h2{font-size:clamp(27px,3vw,40px);font-weight:300;letter-spacing:-.035em;line-height:1.15;margin:8px 0 14px}
-.research-story>p:not(.meta),.research-story>.words{max-width:680px;line-height:1.65}
-.research-story>h2 a,.research-feature h3 a{display:inline-flex;align-items:baseline;gap:12px}.research-story>h2 svg,.research-feature h3 svg{width:15px;flex-shrink:0}
-.research-feature{display:grid;grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr);align-items:start;gap:clamp(22px,4vw,48px);margin:28px 0;padding-top:24px;border-top:1px solid var(--line)}
-.research-feature:not(:has(.research-feature-image)){display:block;max-width:680px}.research-feature-image{display:block}.research-feature-image img{display:block;width:100%;height:auto;max-height:420px;object-fit:contain;object-position:left top}.research-feature h3{font-size:clamp(21px,2.1vw,28px);font-weight:300;line-height:1.25;margin:7px 0 12px}.research-feature-copy p:not(.meta){line-height:1.65;margin:10px 0}.research-feature-copy .lead{font-size:18px}.research-story .words figure img{max-width:100%;height:auto}
-@media(max-width:700px){.research-feature{grid-template-columns:1fr;gap:18px}.research-feature-image img{max-height:360px}.research-story{padding-top:20px}}
-
-/* Equal-width editorial image and text columns; square image presentation. */
-.research-feature:has(.research-feature-image){grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}
-.research-feature-image{aspect-ratio:1/1;overflow:hidden}
-.research-feature-image img{width:100%;height:100%;max-height:none;object-fit:cover;object-position:center}
-@media(max-width:700px){.research-feature:has(.research-feature-image){grid-template-columns:1fr}.research-feature-image img{max-height:none}}
-
-/* Compact Research overview: 250 × 250 CSS pixel thumbnails. Original images remain unchanged. */
-.research-editorial .research-feature:has(.research-feature-image){grid-template-columns:250px minmax(0,1fr);gap:20px;align-items:start;max-width:100%}
-.research-editorial .research-feature-image{width:250px;height:250px;aspect-ratio:1/1;overflow:hidden}
-.research-editorial .research-feature-image img{display:block;width:250px;height:250px;object-fit:cover;max-height:none}
-
-
-
-@media(max-width:600px){.research-editorial .research-feature:has(.research-feature-image){grid-template-columns:1fr;gap:14px}.research-editorial .research-feature-image{max-width:100%}}
-
-/* Continuous Research page: stable in-page targets and accessible image zoom. */
+/* Research — three career chapters, continuous editorial reading. */
+.research-editorial{--research-picture:250px;max-width:780px;margin:36px 0 64px;font-size:16px;line-height:1.65}
 .research-editorial [id^="research-"]{scroll-margin-top:24px;min-width:0}
-.research-editorial .research-feature-copy{min-width:0;overflow-wrap:anywhere}
-.research-editorial .research-feature-image .zoomer{display:block;width:100%;height:100%;padding:0;border:0;background:transparent;cursor:zoom-in}
-.research-editorial .research-feature-image .zoomer img{width:100%;height:100%;object-fit:cover}
-@media(max-width:600px){.research-editorial .research-feature-image{width:min(250px,100%);height:auto;aspect-ratio:1}}
-
-/* Career photographs: same full text-column width, original proportions. */
+.research-editorial .research-story{padding:0;margin:0}
+.research-editorial .research-story+.research-story{border-top:1px solid var(--line);margin-top:64px;padding-top:32px}
+.research-story>h2{font-size:clamp(29px,3vw,39px);line-height:1.18;font-weight:300;letter-spacing:-.035em;margin:4px 0 22px}
+.research-editorial .meta{font-size:13px;line-height:1.45;margin:0;color:var(--muted)}
+.research-editorial .words{max-width:none;width:100%;font-size:16px;line-height:1.65}
+.research-editorial .words .lead{font-size:20px;line-height:1.4;font-weight:400;margin:0 0 18px;letter-spacing:-.02em}
 .research-editorial .research-story>.words>figure:not([hidden]){display:block;width:100%;margin:1rem 0 1.5rem}
 .research-editorial .research-story>.words>figure img{display:block;width:100%;height:auto;max-height:none;object-fit:contain}
+.research-editorial figcaption{font-size:13px;margin-top:8px}
+.research-editorial .research-subchapter{margin-top:46px}
+.research-subchapter>header{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 16px}
+.research-subchapter>header h3{font-size:clamp(23px,2.4vw,28px);font-weight:300;letter-spacing:-.025em;line-height:1.25;margin:0}
+.research-subchapter .research-intro{margin:10px 0 0;max-width:65ch}
+.research-editorial .research-feature{display:grid;grid-template-columns:var(--research-picture) minmax(0,1fr);align-items:start;gap:26px;margin:32px 0 0;padding:0;border:0}
+.research-editorial .research-feature:not(:has(.research-feature-image)){display:block}
+.research-feature-copy{min-width:0;overflow-wrap:anywhere}
+.research-feature-copy h3,.research-feature-copy h4{font-size:22px;line-height:1.25;font-weight:400;letter-spacing:-.025em;margin:0 0 4px}
+.research-feature-copy p:not(.meta){margin:12px 0 0;line-height:1.6}
+.research-feature-copy .lead{font-size:16px;line-height:1.5;color:var(--ink)}
+.research-feature-copy .small{font-size:13px;line-height:1.55}
+.research-editorial .research-feature-image{width:var(--research-picture);max-width:100%;aspect-ratio:1;overflow:hidden}
+.research-editorial .research-feature-image .zoomer{display:block;width:100%;height:100%;padding:0;border:0;background:transparent;cursor:zoom-in}
+.research-editorial .research-feature-image img{display:block;width:100%;height:100%;object-fit:cover}
+.research-editorial .ways{display:flex;flex-direction:row;flex-wrap:wrap;align-items:baseline;gap:6px 18px;border:0;margin:17px 0 0;padding:0;font-size:13px;line-height:1.55}
+.research-editorial .ways a{display:inline;white-space:normal;text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:3px}
+.research-editorial .ways a:hover{text-decoration-color:currentColor}
+.research-editorial .ways .arr{display:none}
+html:lang(ja) .research-editorial .words{line-height:1.85}
+@media(max-width:620px){.research-editorial{margin-top:24px}.research-editorial .research-feature{grid-template-columns:1fr;gap:16px;margin-top:30px}.research-editorial .research-story+.research-story{margin-top:48px;padding-top:25px}.research-editorial .research-subchapter{margin-top:36px}.research-editorial .research-feature-image{width:min(250px,100%)}}
