@@ -916,9 +916,9 @@ html:lang(ja) .reflection-entry>p+p{text-indent:1em}
 .research-editorial .research-feature:has(.research-feature-image){grid-template-columns:250px minmax(0,1fr);gap:20px;align-items:start;max-width:100%}
 .research-editorial .research-feature-image{width:250px;height:250px;aspect-ratio:1/1;overflow:hidden}
 .research-editorial .research-feature-image img{display:block;width:250px;height:250px;object-fit:cover;max-height:none}
-.research-editorial .research-story>.words>figure:not(:has(img[src$="/vh-morning.jpg"])):not([hidden]){display:flex;align-items:center;gap:14px}
-.research-editorial .research-story>.words>figure:not(:has(img[src$="/vh-morning.jpg"])) img{width:250px!important;height:250px!important;object-fit:cover;flex-shrink:0}
-.research-editorial .research-story>.words>figure:not(:has(img[src$="/vh-morning.jpg"])) figcaption{margin:0}
+
+
+
 @media(max-width:600px){.research-editorial .research-feature:has(.research-feature-image){grid-template-columns:1fr;gap:14px}.research-editorial .research-feature-image{max-width:100%}}
 
 /* Continuous Research page: stable in-page targets and accessible image zoom. */
@@ -927,3 +927,7 @@ html:lang(ja) .reflection-entry>p+p{text-indent:1em}
 .research-editorial .research-feature-image .zoomer{display:block;width:100%;height:100%;padding:0;border:0;background:transparent;cursor:zoom-in}
 .research-editorial .research-feature-image .zoomer img{width:100%;height:100%;object-fit:cover}
 @media(max-width:600px){.research-editorial .research-feature-image{width:min(250px,100%);height:auto;aspect-ratio:1}}
+
+/* Career photographs: same full text-column width, original proportions. */
+.research-editorial .research-story>.words>figure:not([hidden]){display:block;width:100%;margin:1rem 0 1.5rem}
+.research-editorial .research-story>.words>figure img{display:block;width:100%;height:auto;max-height:none;object-fit:contain}
