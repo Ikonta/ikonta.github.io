@@ -828,3 +828,33 @@ html:lang(ja) .reflection-entry>p+p{text-indent:1em}
 .reflection-diptych.reflection-single-image{width:100%}
 .reflection-diptych.reflection-single-image .reflection-zoom{aspect-ratio:2/1}
 .reflection-diptych.reflection-single-image .reflection-zoom img{aspect-ratio:2/1;object-fit:cover;object-position:50% 50%}
+
+/* Responsive masthead: one desktop row; a disclosure menu where space is limited. */
+.mast .menu-toggle{display:none}
+.mast .menu-cross{display:none}
+.mast.menu-open .menu-bars{display:none}
+.mast.menu-open .menu-cross{display:inline}
+.mast{grid-template-columns:max-content minmax(0,1fr) max-content;grid-template-areas:"name links languages";column-gap:clamp(14px,1.8vw,26px)}
+.mast .signature{grid-area:name;min-width:max-content}
+.mast .site-nav{grid-area:links;min-width:0;justify-self:end;justify-content:flex-end;flex-wrap:wrap;gap:12px clamp(13px,1.5vw,23px)}
+.mast .language{grid-area:languages}
+@media (max-width:1120px), (pointer:coarse) and (max-width:1400px){
+ .mast{position:static;display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"name toggle" "links links" "languages languages";align-items:center;gap:0;padding:13px 0}
+ .mast .signature{font-size:18px;line-height:1.35;min-width:0;max-width:100%;white-space:normal;overflow-wrap:break-word}
+ .mast.menu-ready .menu-toggle{display:grid;grid-area:toggle;place-items:center;justify-self:end;width:44px;height:44px;padding:0;margin:0 -6px 0 0;color:var(--ink)}
+ .mast .menu-toggle:focus-visible{outline:2px solid currentColor;outline-offset:2px}
+ .mast .site-nav{display:grid;grid-template-columns:minmax(0,1fr);justify-self:stretch;justify-content:stretch;gap:0;margin:12px 0 0;padding:0;border-top:1px solid var(--line);font-size:16px}
+ .mast .site-nav a{display:flex;align-items:center;min-height:44px;padding:8px 0;border-bottom:1px solid var(--line);white-space:normal}
+ .mast .site-nav [aria-current]{color:var(--ink)}
+ .mast .site-nav [aria-current]:before{display:none}
+ .mast .site-nav [aria-current]:after{content:'';margin-left:10px;width:5px;height:5px;background:currentColor;border-radius:50%;flex:none}
+ .mast .language{justify-self:start;gap:14px;padding:4px 0 0;margin:7px 0 0}
+ .mast .language:before{display:none}
+ .mast .language button{min-width:44px;height:44px;font-size:13px}
+ .mast.menu-ready:not(.menu-open) .site-nav,.mast.menu-ready:not(.menu-open) .language{display:none}
+ html:lang(ja) .mast .site-nav{font-size:15px}
+ .home-thought{white-space:normal}
+}
+@media (min-width:600px) and (max-width:1120px), (min-width:600px) and (pointer:coarse) and (max-width:1400px){
+ .mast .site-nav{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:24px}
+}
