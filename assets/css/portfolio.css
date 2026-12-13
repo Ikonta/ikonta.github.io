@@ -804,11 +804,11 @@ body{width:100%;min-width:0}
 /* Literary reading typography. Keep navigation, headings and metadata in the portfolio sans-serif. */
 .reflection-entry>p,.published-article>p:not(.meta){
  font-family:Garamond,"EB Garamond","Adobe Garamond Pro","Cormorant Garamond",Georgia,serif;
- font-size:20px;font-weight:400;line-height:1.6;letter-spacing:normal;
+ font-size:16px;font-weight:400;line-height:1;letter-spacing:normal;
 }
 .reflection-entry>p{margin-bottom:19px}
 html:lang(ja) .reflection-entry>p,html:lang(ja) .published-article>p:not(.meta){
  font-family:"Hiragino Mincho ProN","Yu Mincho","Noto Serif CJK JP","MS PMincho",serif;
- font-size:17px;line-height:1.9;
+ font-size:16px;line-height:1;
 }
-@media(max-width:760px){.reflection-entry>p,.published-article>p:not(.meta){font-size:19px;line-height:1.6}}
+@media(max-width:760px){.reflection-entry>p,.published-article>p:not(.meta){font-size:16px;line-height:1}}
