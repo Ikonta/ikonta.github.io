@@ -621,7 +621,7 @@ function setMenu(open,restoreFocus=false){
 }
 menuToggle.addEventListener('click',()=>setMenu(menuToggle.getAttribute('aria-expanded')!=='true'));
 compactMenu.addEventListener('change',()=>{
- const focusInMenu=document.activeElement?.closest('#site-navigation,#site-languages');
+ const focusInMenu=document.activeElement?.closest('#site-navigation');
  setMenu(false,Boolean(focusInMenu));
 });
 mastMenu.classList.add('menu-ready');
@@ -631,7 +631,7 @@ $('.skip').addEventListener('click',e=>{e.preventDefault();main.focus()});
 $('.mast nav').addEventListener('click',e=>{const a=e.target.closest('a');if(!a||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey||e.button!==0)return;setMenu(false);if(a.hash===location.hash){window.scrollTo(0,0);main.focus({preventScroll:true})}});
 $('.mast .signature').addEventListener('click',e=>{if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey||e.button!==0)return;setMenu(false);if(location.hash==='#work'||!location.hash){window.scrollTo(0,0);main.focus({preventScroll:true})}});
 document.addEventListener('click',ev=>{
- if(mastMenu.classList.contains('menu-open')&&!ev.target.closest('.mast'))setMenu(false,Boolean(document.activeElement?.closest('#site-navigation,#site-languages')));
+ if(mastMenu.classList.contains('menu-open')&&!ev.target.closest('.mast'))setMenu(false,Boolean(document.activeElement?.closest('#site-navigation')));
  const sequenceLink=ev.target.closest('a[href^="#"]');
  if(route==="reflections"&&sequenceLink?.hash.startsWith("#reflections/")&&!ev.ctrlKey&&!ev.metaKey&&!ev.shiftKey&&!ev.altKey&&ev.button===0){
   const id=sequenceLink.hash.slice(13);const target=reflectionAnchor(id)?$("#ref-"+id):null;
@@ -641,7 +641,7 @@ document.addEventListener('click',ev=>{
  if(sequenceLink&&!ev.ctrlKey&&!ev.metaKey&&!ev.shiftKey&&Object.hasOwn(book,sequenceLink.hash.slice(1)))delete spreadMemory[sequenceLink.hash.slice(1)];
  const b=ev.target.closest('button');
  if(!b)return;
- if(b.dataset.lang){const restore=mastMenu.classList.contains('menu-open');setMenu(false,restore);chooseLanguage(b.dataset.lang);return}
+ if(b.dataset.lang){setMenu(false);chooseLanguage(b.dataset.lang);return}
  if(b.dataset.jump){const dest=$('#list-'+b.dataset.jump);dest.focus({preventScroll:true});dest.scrollIntoView({block:'start'});return}
  if(b.hasAttribute('data-next'))nextPage(1);
  if(b.hasAttribute('data-back'))nextPage(-1);

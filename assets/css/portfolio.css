@@ -839,7 +839,7 @@ html:lang(ja) .reflection-entry>p+p{text-indent:1em}
 .mast .site-nav{grid-area:links;min-width:0;justify-self:end;justify-content:flex-end;flex-wrap:wrap;gap:12px clamp(13px,1.5vw,23px)}
 .mast .language{grid-area:languages}
 @media (max-width:1120px), (pointer:coarse) and (max-width:1400px){
- .mast{position:static;display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"name toggle" "links links" "languages languages";align-items:center;gap:0;padding:13px 0}
+ .mast{position:static;display:grid;grid-template-columns:minmax(0,1fr) max-content auto;grid-template-areas:"name languages toggle" "links links links";align-items:center;gap:0 10px;padding:13px 0}
  .mast .signature{font-size:18px;line-height:1.35;min-width:0;max-width:100%;white-space:normal;overflow-wrap:break-word}
  .mast.menu-ready .menu-toggle{display:grid;grid-area:toggle;place-items:center;justify-self:end;width:44px;height:44px;padding:0;margin:0 -6px 0 0;color:var(--ink)}
  .mast .menu-toggle:focus-visible{outline:2px solid currentColor;outline-offset:2px}
@@ -848,13 +848,15 @@ html:lang(ja) .reflection-entry>p+p{text-indent:1em}
  .mast .site-nav [aria-current]{color:var(--ink)}
  .mast .site-nav [aria-current]:before{display:none}
  .mast .site-nav [aria-current]:after{content:'';margin-left:10px;width:5px;height:5px;background:currentColor;border-radius:50%;flex:none}
- .mast .language{justify-self:start;gap:14px;padding:4px 0 0;margin:7px 0 0}
+ .mast .language{justify-self:end;gap:2px;padding:0;margin:0}
  .mast .language:before{display:none}
- .mast .language button{min-width:44px;height:44px;font-size:13px}
- .mast.menu-ready:not(.menu-open) .site-nav,.mast.menu-ready:not(.menu-open) .language{display:none}
+ .mast .language button{min-width:32px;height:44px;padding:0 3px;font-size:12px}
+ .mast.menu-ready:not(.menu-open) .site-nav{display:none}
  html:lang(ja) .mast .site-nav{font-size:15px}
  .home-thought{white-space:normal}
 }
 @media (min-width:600px) and (max-width:1120px), (min-width:600px) and (pointer:coarse) and (max-width:1400px){
  .mast .site-nav{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:24px}
 }
+
+@media(max-width:390px){.mast{column-gap:5px}.mast .signature{font-size:16px}.mast .language{gap:0}.mast .language button{min-width:29px;font-size:11px;padding:0 2px}.mast.menu-ready .menu-toggle{margin:0 -4px 0 0;width:40px;height:44px}}
