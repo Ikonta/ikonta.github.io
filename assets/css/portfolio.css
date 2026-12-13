@@ -824,3 +824,5 @@ html:lang(ja) .reflection-entry>p+p{text-indent:1em}
 .reflection-diptych .reflection-zoom img{display:block;width:100%;height:100%;aspect-ratio:1/1;object-fit:cover;object-position:center}
 .reflection-diptych figcaption{font-size:12px;line-height:1.4;margin-top:5px;color:var(--muted)}
 .reflection-diptych .reflection-zoom:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+
+.reflection-diptych.reflection-single-image{width:min(100%,244px)}
