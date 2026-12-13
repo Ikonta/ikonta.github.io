@@ -867,3 +867,6 @@ html:lang(ja) .reflection-entry>p+p{text-indent:1em}
 .reflection-share button:hover{color:var(--ink)}
 .reflection-share button:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
 .reflection-share [role="status"]:empty{display:none}
+
+/* Reflections: native video, preserving the original frame and sound. */
+.reflection-video{margin:0 0 20px;width:100%}.reflection-video video{display:block;width:100%;height:auto;max-height:75vh;background:#171717;object-fit:contain}.reflection-video figcaption{font-size:12px;line-height:1.4;margin-top:5px;color:var(--muted)}
