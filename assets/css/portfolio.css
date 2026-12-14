@@ -1020,3 +1020,6 @@ html:lang(ja) .research-editorial .words{line-height:1.85}
 /* Reflections: repeat the same page controls at the end of each essay. */
 .reflection-pagination-bottom{margin:18px 0 0}.reflection-pagination-top{scroll-margin-top:12px}.reflection-pagination-bottom .reflection-page-count{align-self:center}
 @media(max-width:760px){.reflection-pagination-bottom{margin:13px 0 0}}
+
+/* Poetry in Reflections: preserve the entire photographic frame and lineation. */
+.reflection-original-ratio.reflection-single-image .reflection-zoom,.reflection-original-ratio.reflection-single-image .reflection-zoom img{aspect-ratio:auto;height:auto;object-fit:contain}.reflection-original-ratio.reflection-single-image .reflection-zoom img{width:100%;display:block}.reflection-poem{margin:18px 0 20px}.reflection-poem .reflection-stanza{margin:0 0 17px;line-height:1.75;text-align:left;hyphens:none}.reflection-stanza span{display:block}.reflection-poem .reflection-poem-credit{font-size:12px;color:var(--muted);margin:0;line-height:1.4}
