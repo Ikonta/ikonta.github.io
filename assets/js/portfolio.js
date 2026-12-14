@@ -303,12 +303,12 @@ function topicOverview(a,branch,topic){
 }
 function researchTools(){
  const descriptions=["Municipal data and 3D models","Regional data and STL export","District data and STL export","Compare local data in Sweden and Japan"];
- return `<section class="research-tool-directory" id="research-tools" tabindex="-1"><h2>${t('Tools and results')}</h2><p class="meta">${t('Interactive data models')}</p><div class="research-tool-grid">${contents.data.links.map(([label,href],i)=>`<a href="${escapeAttr(href)}" class="research-tool-link"><strong>${t(label)} ${arrow}</strong><span>${t(descriptions[i])}</span></a>`).join('')}</div></section>`
+ return `<section class="research-tool-directory" id="research-tools" tabindex="-1"><h2>${t('Tools and results')}</h2><p class="meta">${t('Interactive data models')}</p><div class="research-tool-grid">${contents.data.links.filter(([label])=>label!=='Geography QA').map(([label,href],i)=>`<a href="${escapeAttr(href)}" class="research-tool-link"><strong>${t(label)} ${arrow}</strong><span>${t(descriptions[i])}</span></a>`).join('')}</div><div class="research-method">${ways(contents.data.links.filter(([label])=>label==='Geography QA'))}</div></section>`
 }
 function researchFeature(id){
  const c=contents[id];
  const links=(c.links||[]).filter(([label,href])=>href!=='#research/vh'&&href!=='#data'&&label!=='Full project notes');
- return `<section class="research-feature" id="research-${id}" tabindex="-1">${c.art?`<div class="research-feature-image">${zoomer(c.art,c.caption)}</div>`:''}<div class="research-feature-copy">${id==='contrast'?`<p class="meta research-japan-label" id="research-japan" tabindex="-1">${t('Swedish–Japanese collaboration')} · 2026</p>`:''}<h3>${t(c.title||c.name)}</h3><p class="meta">${t(c.meta||c.note||'')}</p>${c.body.map(p=>`<p>${t(p)}</p>`).join('')}${c.small?`<p class="small">${t(c.small)}</p>`:''}${id==='data'?`<p class="research-method">${t('The Japan-wide STL application is not currently available. The local tools above are available.')}</p>`:links.length?ways(links):''}</div></section>`
+ return `<section class="research-feature" id="research-${id}" tabindex="-1">${c.art?`<div class="research-feature-image">${zoomer(c.art,c.caption)}</div>`:''}<div class="research-feature-copy">${id==='contrast'?`<p class="meta research-japan-label" id="research-japan" tabindex="-1">${t('Swedish–Japanese collaboration')} · 2026</p>`:''}<h3>${t(c.title||c.name)}</h3><p class="meta">${t(c.meta||c.note||'')}</p>${c.body.map(p=>`<p>${t(p)}</p>`).join('')}${c.small?`<p class="small">${t(c.small)}</p>`:''}${id==='data'?`<p class="research-method">${t('The Japan-wide STL application is not currently available. The local tools above are available.')}</p>${ways([['Data tools and STL export','#research/tools']])}`:links.length?ways(links):''}</div></section>`
 }
 function researchCareerStory(id,branch){
  const c=contents[id];
