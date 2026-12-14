@@ -391,9 +391,16 @@ async function copyReflectionLink(button){
  }
 }
 function reflectionsPage(part){
+ const selected=reflectionAnchor(part)?part:reflectionEntries[0]?.id;
+ const current=reflectionEntries.findIndex(e=>e.id===selected);
+ const previous=reflectionEntries[current-1],next=reflectionEntries[current+1];
+ const pageLink=(entry,direction,label)=>entry
+  ?`<a class="reflection-page-${direction}" href="#reflections/${entry.id}" aria-label="${escapeAttr(label+' · '+reflectionTitle(entry))}" title="${escapeAttr(reflectionTitle(entry))}">${arrow}<span>${label}</span></a>`
+  :`<span class="reflection-page-${direction} is-disabled" aria-disabled="true">${arrow}<span>${label}</span></span>`;
+ const pager=current<0?'':`<nav class="reflection-pagination" aria-label="${t("Reflections")}">${pageLink(previous,'prev',t('Previous'))}<span class="reflection-page-count">${String(current+1).padStart(2,'0')} / ${String(reflectionEntries.length).padStart(2,'0')}</span>${pageLink(next,'next',t('Next'))}</nav>`;
  return `<header class="reflections-header"><h1>${t("Reflections")}</h1><p>${t("Notes on seeing, making and understanding.")}</p></header>
- <div class="reflections-layout"><nav class="reflections-toc" aria-label="${t("Contents")}"><h2>${t("Contents")}</h2>${reflectionEntries.map(e=>`<a href="#reflections/${e.id}"${e.id===part?' aria-current="location"':''}>${reflectionTitle(e)}</a>`).join('')}<div class="reflections-published-toc"><a class="reflections-published-label" href="#reflections/published-articles"${part==='published-articles'?' aria-current="location"':''}>${t('Published articles')}</a>${publishedArticles.map(a=>`<a class="reflections-published-item" href="#${a.id}" lang="sv">${contents[a.id].title}</a>`).join('')}</div></nav>
- <div class="reflections-stream">${reflectionEntries.map(e=>`<article id="ref-${e.id}" tabindex="-1" class="reflection-entry"><header><p class="meta">${e.date?reflectionDate(e)+' · ':''}${e.topic}</p><h2>${reflectionTitle(e)}</h2></header>${reflectionImages(e)}${reflectionVideos(e)}${e.paragraphs[language].map(p=>`<p>${p}</p>`).join('')}${e.refs.length?`<div class="reflection-references"><h3>${t("Reading")}</h3>${e.refs.map(r=>`<p>${r}</p>`).join('')}</div>`:''}${reflectionShare(e)}</article>`).join('')}${publishedArticlesSection()}</div></div>`
+ <div class="reflections-layout"><nav class="reflections-toc" aria-label="${t("Contents")}"><h2>${t("Contents")}</h2>${reflectionEntries.map(e=>`<a href="#reflections/${e.id}"${e.id===selected?' aria-current="location"':''}>${reflectionTitle(e)}</a>`).join('')}<div class="reflections-published-toc"><a class="reflections-published-label" href="#reflections/published-articles"${selected==='published-articles'?' aria-current="location"':''}>${t('Published articles')}</a>${publishedArticles.map(a=>`<a class="reflections-published-item" href="#${a.id}" lang="sv">${contents[a.id].title}</a>`).join('')}</div></nav>
+ <div class="reflections-stream">${pager}${reflectionEntries.filter(e=>e.id===selected).map(e=>`<article id="ref-${e.id}" tabindex="-1" class="reflection-entry"><header><p class="meta">${e.date?reflectionDate(e)+' · ':''}${e.topic}</p><h2>${reflectionTitle(e)}</h2></header>${reflectionImages(e)}${reflectionVideos(e)}${e.paragraphs[language].map(p=>`<p>${p}</p>`).join('')}${e.refs.length?`<div class="reflection-references"><h3>${t("Reading")}</h3>${e.refs.map(r=>`<p>${r}</p>`).join('')}</div>`:''}${reflectionShare(e)}</article>`).join('')}${selected==='published-articles'?publishedArticlesSection():''}</div></div>`
 }
 function indexPage(){
  return quietHead('Index')+`<nav class="jump" aria-label="${t('Jump to section')}">${areas.map(a=>`<button data-jump="${a}">${t(sectionNames[a])}</button>`).join('')}</nav><div class="catalog">${areas.map(a=>`<section id="list-${a}" tabindex="-1">${areaLink(a)}${groups(a,false)}${a==='photography'?archiveLink():''}</section>`).join('')}</div><section class="index-reflections"><h2 class="area-link">${go('#reflections','Reflections')}</h2><ul>${reflectionEntries.map(e=>`<li><a href="#reflections/${e.id}">${reflectionTitle(e)}</a></li>`).join('')}<li><a href="#reflections/published-articles">${t('Published articles')}</a></li></ul></section>`
@@ -678,7 +685,6 @@ function render(changingLanguage=false){
  if($('.reflection'))initReflection();
  if(changingLanguage!==true){
   window.scrollTo(0,0);main.focus({preventScroll:true});
-  if(route==="reflections"&&part&&reflectionAnchor(part)){const target=$("#ref-"+part);if(target){target.focus({preventScroll:true});target.scrollIntoView({block:"start"})}}
   if(route==='research'&&part&&['vh','japan','touch','contrast','steam','data','tools','pharmaceutical','academic'].includes(part)){const target=document.getElementById('research-'+part);if(target){target.focus({preventScroll:true});target.scrollIntoView({block:'start'});}}
   if(route==="about"&&part==="contact"){const target=$("#contact");if(target){target.focus({preventScroll:true});target.scrollIntoView({block:"start"})}}
  }
@@ -709,9 +715,8 @@ $('.mast .signature').addEventListener('click',e=>{if(e.ctrlKey||e.metaKey||e.sh
 document.addEventListener('click',ev=>{
  if(mastMenu.classList.contains('menu-open')&&!ev.target.closest('.mast'))setMenu(false,Boolean(document.activeElement?.closest('#site-navigation')));
  const sequenceLink=ev.target.closest('a[href^="#"]');
- if(route==="reflections"&&sequenceLink?.hash.startsWith("#reflections/")&&!ev.ctrlKey&&!ev.metaKey&&!ev.shiftKey&&!ev.altKey&&ev.button===0){
-  const id=sequenceLink.hash.slice(13);const target=reflectionAnchor(id)?$("#ref-"+id):null;
-  if(target){ev.preventDefault();history.replaceState(null,"",sequenceLink.hash);document.querySelectorAll(".reflections-toc a").forEach(a=>{if(a.hash===sequenceLink.hash)a.setAttribute("aria-current","location");else a.removeAttribute("aria-current")});target.focus({preventScroll:true});target.scrollIntoView({block:"start"});return}
+ if(route==="reflections"&&sequenceLink?.hash.startsWith("#reflections/")&&sequenceLink.hash===location.hash&&!ev.ctrlKey&&!ev.metaKey&&!ev.shiftKey&&!ev.altKey&&ev.button===0){
+  ev.preventDefault();window.scrollTo(0,0);main.focus({preventScroll:true});return
  }
  if(sequenceLink?.hash==="#about/contact"&&location.hash==="#about/contact"){const target=$("#contact");if(target){target.focus({preventScroll:true});target.scrollIntoView({block:"start"})}}
  if(sequenceLink&&!ev.ctrlKey&&!ev.metaKey&&!ev.shiftKey&&Object.hasOwn(book,sequenceLink.hash.slice(1)))delete spreadMemory[sequenceLink.hash.slice(1)];
@@ -731,6 +736,11 @@ document.addEventListener('keydown',ev=>{
  if(ev.target.closest("input,textarea,select,[contenteditable=true],.mast,.foot,.maker-branch-nav,.topic-siblings"))return;
  const step=ev.key==='ArrowRight'?1:ev.key==='ArrowLeft'?-1:0;
  if(!step)return;
+ if(!dialog.open&&route==='reflections'){
+  if(ev.target.closest('.reflection-video,button')||window.getSelection()?.toString())return;
+  const link=$(step>0?'a.reflection-page-next':'a.reflection-page-prev');
+  if(link){ev.preventDefault();location.hash=link.hash}return
+ }
  if(!dialog.open&&route==='diptychs'){
   const link=$(step>0?'.diptych-next':'.diptych-prev');if(link){ev.preventDefault();location.hash=link.hash}return
  }
