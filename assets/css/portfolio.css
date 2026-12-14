@@ -933,3 +933,16 @@ html:lang(ja) .reflection-entry>p+p{text-indent:1em}
 .research-editorial .ways .arr{display:none}
 html:lang(ja) .research-editorial .words{line-height:1.85}
 @media(max-width:620px){.research-editorial{margin-top:24px}.research-editorial .research-feature{grid-template-columns:1fr;gap:16px;margin-top:30px}.research-editorial .research-story+.research-story{margin-top:48px;padding-top:25px}.research-editorial .research-subchapter{margin-top:36px}.research-editorial .research-feature-image{width:min(250px,100%)}}
+
+/* Research: one full-width career narrative, then a two-column project spread. */
+.research-editorial .research-project-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:40px;row-gap:44px;margin-top:38px;align-items:start}
+.research-editorial .research-project-grid .research-feature{display:flex;flex-direction:column;align-items:flex-start;gap:17px;margin:0;padding:0;min-width:0}
+.research-editorial .research-project-grid .research-feature-image{width:min(250px,100%);height:auto;aspect-ratio:1}
+.research-editorial .research-project-grid .research-feature-copy{width:100%;min-width:0}
+.research-editorial .research-project-grid .research-japan-label{margin:0 0 7px}
+.research-editorial .research-tools{margin-top:20px}
+.research-editorial .research-tools h4{font-size:15px;line-height:1.4;letter-spacing:0;font-weight:500;margin:0 0 8px}
+.research-editorial .research-tools .ways{margin:0;gap:6px 15px;font-size:14px}
+.research-editorial .research-method{font-size:13px;color:var(--muted)}
+.research-editorial .research-method a{text-decoration:underline;text-underline-offset:3px}
+@media(max-width:620px){.research-editorial .research-project-grid{grid-template-columns:1fr;gap:36px;margin-top:30px}}
