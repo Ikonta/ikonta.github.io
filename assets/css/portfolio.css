@@ -946,3 +946,16 @@ html:lang(ja) .research-editorial .words{line-height:1.85}
 .research-editorial .research-method{font-size:13px;color:var(--muted)}
 .research-editorial .research-method a{text-decoration:underline;text-underline-offset:3px}
 @media(max-width:620px){.research-editorial .research-project-grid{grid-template-columns:1fr;gap:36px;margin-top:30px}}
+
+/* Research: tools and documented outputs before career context. */
+.research-tool-directory{margin:0 0 42px;padding:0 0 25px;border-bottom:1px solid var(--line)}
+.research-tool-directory h2{font-size:clamp(24px,2.4vw,31px);font-weight:300;letter-spacing:-.025em;line-height:1.2;margin:0 0 6px}
+.research-tool-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 40px;margin-top:22px}
+.research-tool-link{display:block;min-width:0;padding:0 0 8px;line-height:1.45}
+.research-tool-link strong{display:flex;align-items:center;gap:12px;font-size:19px;font-weight:400;letter-spacing:-.02em}
+.research-tool-link .arr{width:17px;flex-shrink:0}
+.research-tool-link span{display:block;color:var(--muted);font-size:14px;margin-top:4px}
+.research-tool-link:hover strong{text-decoration:underline;text-underline-offset:4px}
+.research-context{margin-top:42px;padding-top:0}
+.research-context h3{font-size:21px;font-weight:400;letter-spacing:-.02em;margin:0 0 12px}
+@media(max-width:620px){.research-tool-grid{grid-template-columns:1fr;gap:12px}.research-tool-directory{margin-bottom:32px}}
