@@ -959,3 +959,9 @@ html:lang(ja) .research-editorial .words{line-height:1.85}
 .research-context{margin-top:42px;padding-top:0}
 .research-context h3{font-size:21px;font-weight:400;letter-spacing:-.02em;margin:0 0 12px}
 @media(max-width:620px){.research-tool-grid{grid-template-columns:1fr;gap:12px}.research-tool-directory{margin-bottom:32px}}
+
+/* Lead research collaboration: Björn Hedin, before the tools directory. */
+.research-editorial .research-lead-project{margin:0 0 42px}
+.research-editorial .research-lead-project .research-feature{margin:0}
+.research-editorial .research-project-grid #research-data{grid-column:1/-1;display:grid;grid-template-columns:var(--research-picture) minmax(0,1fr);gap:26px}
+@media(max-width:620px){.research-editorial .research-project-grid #research-data{grid-template-columns:1fr;gap:16px}.research-editorial .research-lead-project{margin-bottom:32px}}
