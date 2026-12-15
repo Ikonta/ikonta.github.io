@@ -180,13 +180,14 @@ const contents={
   small:"With Dr Kentaro Nagahara, Institute of Science Tokyo. Supported by the Scandinavia–Japan Sasakawa Foundation.",
   links:[["Workshop photographs and project notes",project("japan-learning")]]
  },
- touch:{name:"Research collaboration with Björn Hedin",title:"Learning through touch",note:"20%",meta:"Research with Björn Hedin",area:"research",group:"Vetenskapens Hus",art:"relief-globe",caption:"Relief globe · Björn Hedin",lead:"What becomes easier to reason about when an idea can be held in the hand?",body:["Twenty per cent of my working time is devoted to research in collaboration with Björn Hedin at KTH. We explore how physical representations can support learning and reasoning in science and mathematics, with particular attention to how learners handle objects, make measurements and discuss their observations.","Three-dimensional printed models provide a shared starting point for discussion. Different choices about what to measure and how to interpret the results can make learners’ reasoning visible."],links:[["Relief globes · Björn Hedin","https://hedin.it/relief-globes/"],["Vetenskapens Hus","#research/vh"],["Data into objects","#data"]]},
+ touch:{name:"Research collaboration with Björn Hedin",title:"Learning through touch",note:"20%",meta:"Research with Björn Hedin",area:"research",group:"Vetenskapens Hus",art:"relief-globe",caption:"Relief globe · Björn Hedin",lead:"What becomes easier to reason about when an idea can be held in the hand?",body:["Twenty per cent of my working time is devoted to research in collaboration with Björn Hedin at KTH. We explore how physical representations can support learning and reasoning in science and mathematics, with particular attention to how learners handle objects, make measurements and discuss their observations.","Three-dimensional printed models provide a shared starting point for discussion. Different choices about what to measure and how to interpret the results can make learners’ reasoning visible."],links:[["Björn Hedin · KTH","https://www.kth.se/profile/bjornh"],["Relief globes · Björn Hedin","https://hedin.it/relief-globes/"],["Vetenskapens Hus","#research/vh"],["Data into objects","#data"]]},
  objects:{
   name:"Objects for thinking",note:"Classroom models",meta:"Teaching materials",art:"measuring-geometry",caption:"Exploring the geometry of a physical model",
   lead:"What would you measure first?",
   body:["A printed model can give a group a common starting point. Different choices about where and how to measure it give the class something concrete to discuss."],
   links:[["Mathematics workshops in Japan","#contrast"],["Learning through touch","#touch"]]
  },
+ bioinformatics:{name:"Bioinformatics education",note:"Manuscript in preparation",meta:"Manuscript in preparation",body:["A classroom activity introduces students to biological sequence data, mutations and sequence alignment. The study examines how a practical introduction to bioinformatics can connect molecular biology with computational approaches to scientific research."]},
  data:{
   name:"Data into objects",note:"Maps and models",meta:"Teaching materials",art:"data-into-objects",caption:"3D-printed geographical data models of Japan",lead:"How does the map change when population becomes population density?",
   body:["A column can represent the number of people in an area or the number per square kilometre. Keeping the map and changing the quantity gives a class two different ways to compare the same places.",
@@ -218,6 +219,7 @@ for (const [title,keys] of sections.photography) if(["Single photographs","Publi
 for (const c of Object.values(contents)) if(c.single) Object.assign(c,{area:'photography',group:'Single photographs'});
 for(const a of areas)for(const [group,keys] of sections[a])for(const k of keys)Object.assign(contents[k],{area:a,group});
 for(const [,keys] of japanResearch.groups)for(const k of keys)Object.assign(contents[k],{area:'research',group:'Japan'});
+Object.assign(contents.bioinformatics,{area:'research',group:'Vetenskapens Hus'});
 Object.assign(contents.industry,{area:'research',group:'Pharmaceutical research'});Object.assign(contents.medical,{area:'research',group:'Academic research'});
 
 
@@ -229,6 +231,8 @@ Object.assign(translations,{"Full project notes":["Fullständiga projektanteckni
 for(const [id,path] of Object.entries({pica:"pica135",magazine:"hasselblad-mount",adapters:"camera-adapters",timer:"dev-timer"})) contents[id].links.push(["Full project notes",project(path)]);
 for(const [id,path] of Object.entries({smoliansky:"smoliansky",landscape:"hagkomster",gruppo:"gruppo-f"})) contents[id].links.push(["Full archive entry",root+"photography/archive/"+path+"/"]);
 contents.data.links.push(["Geography QA",root+"local/geography-qa/"]);
+
+Object.assign(translations,{"Current research":["Pågående forskning","進行中の研究"],"Research outputs":["Forskningsresultat","研究成果"],"Recent activity":["Aktuellt","最近の活動"],"Research navigation":["Forskningssidans innehåll","研究ページの目次"],"Documentation":["Dokumentation","活動記録"],"Earlier research":["Tidigare forskning","これまでの研究"],"Bioinformatics education":["Bioinformatikundervisning","バイオインフォマティクス教育"],"Manuscript in preparation":["Manuskript under arbete","論文原稿を準備中"],"A classroom activity introduces students to biological sequence data, mutations and sequence alignment. The study examines how a practical introduction to bioinformatics can connect molecular biology with computational approaches to scientific research.":["En undervisningsaktivitet introducerar elever till biologiska sekvensdata, mutationer och sekvensjämförelser. Studien undersöker hur en praktisk introduktion till bioinformatik kan knyta samman molekylärbiologi och beräkningsbaserade metoder inom forskning.","授業を通して、生徒は生物の配列データ、突然変異、配列アラインメントに触れる。実践的なバイオインフォマティクスの導入が、分子生物学と計算科学的な研究手法をどのように結びつけられるかを検討している。"],"Björn Hedin · KTH":["Björn Hedin · KTH","Björn Hedin · KTH"],"Anders Blomqvist · KTH":["Anders Blomqvist · KTH","Anders Blomqvist · KTH"],"December 2026":["December 2026","2026年12月"],"September 2026":["September 2026","2026年9月"],"June–August 2026":["Juni–augusti 2026","2026年6月〜8月"],"Manuscript work on classroom research and bioinformatics education.":["Manuskriptarbete inom klassrumsforskning och bioinformatikundervisning.","授業研究とバイオインフォマティクス教育に関する論文原稿の作成。"],"Swedish–Japanese STEAM workshops at Vetenskapens Hus.":["Svensk-japanska STEAM-workshops på Vetenskapens Hus.","Vetenskapens Husでの日瑞STEAMワークショップ。"],"Research stay at Institute of Science Tokyo.":["Forskningsvistelse vid Institute of Science Tokyo.","東京科学大学での研究滞在。"],"Research profiles and publications":["Forskarprofiler och publikationer","研究者プロフィールと学術論文"]});
 
 const supported=['en','sv','ja'];
 const prefKey='ikonta.v3.language';
@@ -293,7 +297,7 @@ const makerGroup=(label,ids,noted=true,href=null)=>`<section class="group"><h3>$
 const topicIds={"Cameras & optics":"cameras","Darkroom equipment":"darkroom","Furniture & objects":"furniture","Photographic tools":"photographic-tools","Technical applications":"technical-applications","Screensavers":"screensavers","Patterns & forms":"patterns","Data visualisation":"data","Comparative education":"comparative-education","Science education":"science-education","Pharmaceutical and medical research":"medical-research"};
 const topicHref=(a,b,label)=>"#"+a+"/"+b.id+"/"+topicIds[label];
 const branchesFor=a=>a==="make"?activeMakerBranches():a==="research"?researchBranches:null;
-const groups=(a,noted=true)=>a==='research'?`<div class="maker-index-branch"><h3><a href="#research/vh">${t('Vetenskapens Hus')} ${arrow}</a></h3>${makerGroup('Research',['touch','contrast','steam','data'],noted)}<section class="group"><h3>${t('Data tools and STL export')}</h3>${ways(contents.data.links.filter(([label])=>label!=='Japan Data to STL · Method'))}</section></div><div class="maker-index-branch"><h3><a href="#research/pharmaceutical">${t('Pharmaceutical research')} ${arrow}</a></h3></div><div class="maker-index-branch"><h3><a href="#research/academic">${t('Academic research')} ${arrow}</a></h3></div>`:branchesFor(a)?branchesFor(a).map(b=>`<div class="maker-index-branch"><h3><a href="#${a}/${b.id}">${t(b.title)} ${arrow}</a></h3>${b.groups.filter(([,ids])=>ids.length).map(([label,ids])=>makerGroup(label,ids,noted,topicHref(a,b,label))).join('')}</div>`).join(''):sections[a].map(([label,ids])=>makerGroup(label,ids,noted)).join('');
+const groups=(a,noted=true)=>a==='research'?`<div class="maker-index-branch"><h3><a href="#research/vh">${t('Vetenskapens Hus')} ${arrow}</a></h3>${makerGroup('Research',['touch','contrast','steam','data','bioinformatics'],noted)}<section class="group"><h3>${t('Data tools and STL export')}</h3>${ways(contents.data.links.filter(([label])=>label!=='Japan Data to STL · Method'))}</section></div><div class="maker-index-branch"><h3><a href="#research/pharmaceutical">${t('Pharmaceutical research')} ${arrow}</a></h3></div><div class="maker-index-branch"><h3><a href="#research/academic">${t('Academic research')} ${arrow}</a></h3></div>`:branchesFor(a)?branchesFor(a).map(b=>`<div class="maker-index-branch"><h3><a href="#${a}/${b.id}">${t(b.title)} ${arrow}</a></h3>${b.groups.filter(([,ids])=>ids.length).map(([label,ids])=>makerGroup(label,ids,noted,topicHref(a,b,label))).join('')}</div>`).join(''):sections[a].map(([label,ids])=>makerGroup(label,ids,noted)).join('');
 function topicOverview(a,branch,topic){
  const [label,ids]=topic;
  const first=ids.find(id=>contents[id].art);
@@ -312,12 +316,29 @@ function researchFeature(id){
 }
 function researchCareerStory(id,branch){
  const c=contents[id];
- return `<section class="research-story" id="research-${branch.id}" tabindex="-1"><p class="meta">${branch.period}</p><h2>${t(branch.title)}</h2><div class="words"><p class="lead">${t(c.lead)}</p>${id==='industry'?`<figure style="margin:1rem 0 1.5rem" hidden><img src="/assets/images/editorial-v3/shanghai-2003.jpg" alt="${t('Rainy street in Shanghai')}" style="display:block;width:100%;height:auto" onload="this.parentElement.hidden=false"><figcaption>${t('Shanghai, November 2003')}</figcaption></figure>`:''}${c.body.map(p=>`<p>${t(p)}</p>`).join('')}${ways(c.links)}</div></section>`
+ return `<section class="research-story" id="research-${branch.id}" tabindex="-1"><p class="meta">${branch.period}</p><h3>${t(branch.title)}</h3><div class="words"><p class="lead">${t(c.lead)}</p>${id==='industry'?`<figure style="margin:1rem 0 1.5rem" hidden><img src="/assets/images/editorial-v3/shanghai-2003.jpg" alt="${t('Rainy street in Shanghai')}" style="display:block;width:100%;height:auto" onload="this.parentElement.hidden=false"><figcaption>${t('Shanghai, November 2003')}</figcaption></figure>`:''}${c.body.map(p=>`<p>${t(p)}</p>`).join('')}${ways(c.links)}</div></section>`
+}
+
+
+function researchSectionNav(){
+ const items=[['tools','Tools and results'],['vh','Vetenskapens Hus'],['outputs','Research outputs'],['activity','Recent activity'],['earlier','Earlier research']];
+ return `<nav class="research-page-nav" aria-label="${t('Research navigation')}">${items.map(([id,label])=>`<a href="#research/${id}">${t(label)}</a>`).join('')}</nav>`;
+}
+function researchOutputs(){
+ return `<section class="research-summary-section" id="research-outputs" tabindex="-1"><h2>${t('Research outputs')}</h2><div class="research-output-grid"><div><h3>${t('Research profiles and publications')}</h3>${ways([['Publications on Google Scholar',contents.medical.links[0][1]],['Anders Blomqvist · KTH','https://www.kth.se/profile/anblomq']])}</div><div><h3>${t('Documentation')}</h3>${ways([contents.contrast.links[0],contents.steam.links[0],['Data tools and STL export','#research/tools']])}</div></div></section>`;
+}
+function researchActivity(){
+ const entries=[
+  ['2026-12','December 2026','Manuscript work on classroom research and bioinformatics education.','#research/bioinformatics'],
+  ['2026-09','September 2026','Swedish–Japanese STEAM workshops at Vetenskapens Hus.','#research/steam'],
+  ['2026-06','June–August 2026','Research stay at Institute of Science Tokyo.','#research/contrast']
+ ];
+ return `<section class="research-summary-section" id="research-activity" tabindex="-1"><h2>${t('Recent activity')}</h2><ul class="research-activity-list">${entries.map(([date,label,note,href])=>`<li><time datetime="${date}">${t(label)}</time><a href="${href}">${t(note)} ${arrow}</a></li>`).join('')}</ul></section>`;
 }
 
 function researchOverview(){
  const header=quietHead(sectionNames.research)+areaPicker("research");
- return header+`<div class="research-editorial"><div class="research-lead-project">${researchFeature('touch')}</div>${researchTools()}<section class="research-story" id="research-vh" tabindex="-1"><p class="meta">2007–</p><h2>${t('Vetenskapens Hus')}</h2><div class="words"><p class="lead">${t(contents['vh-development'].lead)}</p><figure style="margin:1rem 0 1.5rem" hidden><img src="/assets/images/editorial-v3/vh-morning.jpg" alt="${t('Morning at Vetenskapens Hus')}" style="width:100%;height:auto;display:block" onload="this.parentElement.hidden=false"><figcaption>${t('Morning at Vetenskapens Hus')}</figcaption></figure>${contents['vh-development'].body.slice(0,1).map(p=>`<p>${t(p)}</p>`).join('')}<p>${t("In 2026, my work at Vetenskapens Hus included a research stay in Japan, combining classroom studies with educational collaboration between Sweden and Japan.")}</p>${ways(contents['vh-development'].links)}</div><div class="research-project-grid">${researchFeature('contrast')}${researchFeature('steam')}${researchFeature('data')}</div><div class="words research-context"><h3>${t('Professional background')}</h3>${contents['vh-development'].body.slice(1).map(p=>`<p>${t(p)}</p>`).join('')}</div></section>${researchCareerStory('industry',researchBranches[1])}${researchCareerStory('medical',researchBranches[2])}</div>`;
+ return header+`<div class="research-editorial">${researchSectionNav()}<div class="research-lead-project"><h2 class="research-kicker">${t('Current research')}</h2>${researchFeature('touch')}</div>${researchTools()}<section class="research-story" id="research-vh" tabindex="-1"><p class="meta">2007–</p><h2>${t('Vetenskapens Hus')}</h2><div class="words"><p class="lead">${t(contents['vh-development'].lead)}</p><figure style="margin:1rem 0 1.5rem" hidden><img src="/assets/images/editorial-v3/vh-morning.jpg" alt="${t('Morning at Vetenskapens Hus')}" style="width:100%;height:auto;display:block" onload="this.parentElement.hidden=false"><figcaption>${t('Morning at Vetenskapens Hus')}</figcaption></figure>${contents['vh-development'].body.slice(0,1).map(p=>`<p>${t(p)}</p>`).join('')}<p>${t("In 2026, my work at Vetenskapens Hus included a research stay in Japan, combining classroom studies with educational collaboration between Sweden and Japan.")}</p>${ways(contents['vh-development'].links)}</div><div class="research-project-grid">${researchFeature('contrast')}${researchFeature('steam')}${researchFeature('data')}${researchFeature('bioinformatics')}</div><div class="words research-context"><h3>${t('Professional background')}</h3>${contents['vh-development'].body.slice(1).map(p=>`<p>${t(p)}</p>`).join('')}</div></section>${researchOutputs()}${researchActivity()}<section class="research-summary-section research-earlier" id="research-earlier" tabindex="-1"><h2>${t('Earlier research')}</h2><div class="research-earlier-grid">${researchCareerStory('industry',researchBranches[1])}${researchCareerStory('medical',researchBranches[2])}</div></section></div>`;
 }
 Object.assign(translations,{"All projects":["Alla projekt","すべてのプロジェクト"]});
 function makerProjectRow(id){
@@ -653,10 +674,10 @@ function render(changingLanguage=false){
   try{sessionStorage.setItem(prefKey,page)}catch{}
   refreshChrome();
  }
- const researchAliases={'vh-development':'vh',objects:'touch',touch:'touch',contrast:'contrast',steam:'steam',data:'data',industry:'pharmaceutical',medical:'academic'};
+ const researchAliases={'vh-development':'vh',objects:'touch',touch:'touch',contrast:'contrast',steam:'steam',data:'data',bioinformatics:'bioinformatics',industry:'pharmaceutical',medical:'academic'};
  if(Object.hasOwn(researchAliases,k)){part=researchAliases[k];k='research';page=undefined;history.replaceState(null,'','#research/'+part);}
  if(k==='research'){
-  const dest=part==='earlier'?'pharmaceutical':part==='vh'&&['japan','comparative-education','data'].includes(page)?(page==='data'?'data':'japan'):part==='japan'?'japan':part;
+  const dest=part==='vh'&&['japan','comparative-education','data'].includes(page)?(page==='data'?'data':'japan'):part==='japan'?'japan':part;
   if(dest!==part||page){part=dest;page=undefined;history.replaceState(null,'','#research'+(part?'/'+part:''));}
  }
  if(k==='686_22')k='lith';
@@ -699,7 +720,7 @@ function render(changingLanguage=false){
     if(start)start.scrollIntoView({block:'start',behavior:'instant'});
    }
   }else window.scrollTo(0,0);
-  if(route==='research'&&part&&['vh','japan','touch','contrast','steam','data','tools','pharmaceutical','academic'].includes(part)){const target=document.getElementById('research-'+part);if(target){target.focus({preventScroll:true});target.scrollIntoView({block:'start'});}}
+  if(route==='research'&&part&&['vh','japan','touch','contrast','steam','data','bioinformatics','tools','outputs','activity','earlier','pharmaceutical','academic'].includes(part)){const target=document.getElementById('research-'+part);if(target){target.focus({preventScroll:true});target.scrollIntoView({block:'start'});}}
   if(route==="about"&&part==="contact"){const target=$("#contact");if(target){target.focus({preventScroll:true});target.scrollIntoView({block:"start"})}}
  }
 }
