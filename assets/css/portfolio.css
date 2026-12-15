@@ -903,7 +903,8 @@ html:lang(ja) .reflection-entry>p+p{text-indent:1em}
 
 /* Research — three career chapters, continuous editorial reading. */
 .research-editorial{--research-picture:250px;max-width:780px;margin:36px 0 64px;font-size:16px;line-height:1.65}
-.research-editorial [id^="research-"]{scroll-margin-top:24px;min-width:0}
+.research-editorial [id^="research-"]{scroll-margin-top:110px;min-width:0}
+@media (max-width:1120px), (pointer:coarse) and (max-width:1400px){.research-editorial [id^="research-"]{scroll-margin-top:24px}}
 .research-editorial .research-story{padding:0;margin:0}
 .research-editorial .research-story+.research-story{border-top:1px solid var(--line);margin-top:64px;padding-top:32px}
 .research-story>h2{font-size:clamp(29px,3vw,39px);line-height:1.18;font-weight:300;letter-spacing:-.035em;margin:4px 0 22px}
@@ -1055,7 +1056,7 @@ html:lang(ja) .research-editorial .words{line-height:1.85}
 .research-earlier-grid .research-story .words .lead{font-size:17px;margin-bottom:12px}
 .research-earlier-grid .research-story .words{font-size:15px}
 @media(max-width:620px){
- .research-page-nav{gap:4px 16px;margin-bottom:20px}
+ .research-page-nav{gap:4px 16px;margin-bottom:20px}.research-page-nav a{min-height:38px;display:inline-flex;align-items:center}
  .research-output-grid,.research-earlier-grid{grid-template-columns:1fr;gap:26px}
  .research-editorial .research-project-grid #research-data{gap:16px}
  .research-activity-list li{grid-template-columns:1fr;gap:3px}
