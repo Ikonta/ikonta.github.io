@@ -125,7 +125,7 @@ a:focus-visible,button:focus-visible{outline:2px solid #495a4a;outline-offset:5p
 .mast [aria-current]:before,.switch [aria-current]:before{content:'';position:absolute;left:-13px;top:calc(50% - 3px);width:6px;height:6px;border-radius:100%;background:#405044}
 main{flex:1}
 .foot{border-top:1px solid var(--line);margin:clamp(55px,9vh,112px) 0 0;padding:19px 0 26px;color:var(--muted);font-size:14px}
-.foot nav{gap:26px}
+.foot{flex-wrap:wrap;gap:12px 20px}.foot nav{gap:clamp(12px,2.4vw,26px);flex-wrap:wrap}
 .foot nav svg{margin-left:3px;position:relative;bottom:1px}
 .arr{transition:transform .18s ease}
 .crumb,.meta,.legend,.small,.note,.numbers,figcaption,.under,.credits{color:var(--muted);font-size:15px;line-height:1.45}
