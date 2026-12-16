@@ -284,11 +284,29 @@ const crumb=(a,desc)=>{if(a==='research'){const href={'Vetenskapens Hus':'#resea
 const quietHead=label=>`<h1 class="sr">${t(label)}</h1>`;
 const areaLink=(a,tag='h2')=>`<${tag} class="area-link">${go('#'+a,sectionNames[a])}</${tag}>`;
 const areaPicker=selected=>`<h2 class="section-title">${t(sectionNames[selected])}</h2>`;
+// A curated cover photograph is chosen once per page load; refresh avoids the last one.
+const homePhotographs=[
+ {id:'686_22',caption:'The Highlands'},
+ {id:'vue0317',caption:'Interactions (lack of)'},
+ {id:'1295-29',caption:'Japan, 2026'}
+];
+let selectedHomePhotograph;
+function chooseHomePhotograph(){
+ if(selectedHomePhotograph)return selectedHomePhotograph;
+ const key='ikonta.homePhotograph';
+ let previous=null;
+ try{previous=sessionStorage.getItem(key)}catch(_){}
+ const options=homePhotographs.filter(photo=>photo.id!==previous);
+ selectedHomePhotograph=options[Math.floor(Math.random()*options.length)];
+ try{sessionStorage.setItem(key,selectedHomePhotograph.id)}catch(_){}
+ return selectedHomePhotograph;
+}
 function home(){
+ const photo=chooseHomePhotograph();
  return quietHead("Selected work")+`
  <div class="opening"><figure class="home-photographs">
- <div class="pair">${img('1295-19')}${img('1295-27')}</div>
- <figcaption class="legend">${t('Japan, 2026')}</figcaption></figure></div>
+ ${img(photo.id)}
+ <figcaption class="legend">${t(photo.caption)}</figcaption></figure></div>
  <p class="home-thought">${t("The familiar and the unfamiliar need not be opposites.")}</p>
  `
 }
