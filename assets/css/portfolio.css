@@ -773,7 +773,7 @@ body{width:100%;min-width:0}
 @media(max-width:760px){.home-introduction{gap:0}.home-introduction section{display:block!important;padding:14px 0 16px}.home-introduction p{margin-top:6px;max-width:48ch}.research-branches{grid-template-columns:1fr;gap:24px;margin-top:22px}.research-branch-card h2{margin-bottom:10px}.research-branch-topics{margin-top:12px}}
 /* Opening: photographs and a caption, with no duplicate navigation. */
 #main[data-page="work"] .opening{width:min(87%,760px,88svh);margin-top:clamp(28px,5vh,58px);margin-bottom:clamp(24px,4vh,46px)}
-.home-photographs>img{width:100%;height:auto;object-fit:contain}
+.home-photographs>img{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:contain;object-position:center}
 @media(max-width:760px){#main[data-page="work"] .opening{width:min(100%,760px,88svh)}}
 #main[data-page="work"]~.foot{margin-top:clamp(24px,4vh,46px)}
 .home-thought{font-size:15px;font-weight:400;line-height:1.55;letter-spacing:0;text-align:center;max-width:none;text-wrap:pretty;margin:clamp(25px,5vh,52px) auto 0;padding:0 12px;color:var(--muted);font-style:normal}html:lang(ja) .home-thought{font-size:14px;line-height:1.8;letter-spacing:.01em;font-style:normal}
