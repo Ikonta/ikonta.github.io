@@ -707,7 +707,7 @@ function render(changingLanguage=false){
  }
  main.dataset.page=route;main.innerHTML=view;
  if(route==='reflections')initReflectionVideos();
- document.title=t(title)+' — Anders Blomqvist';
+ document.title=route==='work'?'Anders Blomqvist':t(title)+' — Anders Blomqvist';
  document.querySelectorAll('.mast nav a').forEach(x=>{x.removeAttribute('aria-current');if(x.hash==='#'+route||x.hash==='#'+(c?.area|| (route==="archive"?"photography":"")))x.setAttribute('aria-current','page')});
  if(Object.hasOwn(book,route))drawBook();
  if($('.reflection'))initReflection();
