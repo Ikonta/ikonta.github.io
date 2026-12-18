@@ -1064,3 +1064,36 @@ html:lang(ja) .research-editorial .words{line-height:1.85}
  .research-activity-list li{grid-template-columns:1fr;gap:3px}
  .research-summary-section{margin-top:35px;padding-top:20px}
 }
+
+/* Reading paths and the 2005 web work */
+.crumb{flex-wrap:wrap;row-gap:5px}
+.crumb a,.article .ways a,.section-return a,.contents .group a>span:first-child,.catalog .group li a>span:first-child{
+ text-decoration:underline;text-underline-offset:.2em;text-decoration-color:#9ba49a;text-decoration-thickness:1px
+}
+.crumb a:hover,.article .ways a:hover,.section-return a:hover,.contents .group a:hover>span:first-child,.catalog .group li a:hover>span:first-child{text-decoration-color:currentColor}
+.crumb a:focus-visible,.section-return a:focus-visible,.open-work:focus-visible{outline:2px solid #536353;outline-offset:4px}
+.section-return{margin-top:42px;border-top:1px solid var(--line);padding-top:12px}
+.section-return a{display:inline-flex;align-items:center;gap:9px;min-height:40px;font-size:16px}
+#main .group[id^="photo-"]{scroll-margin-block:28px}
+#main .group[id^="photo-"]:focus{border-top-color:var(--ink);outline:none}
+#main[data-page="index"] .jump{display:flex;flex-wrap:wrap;gap:6px 21px;margin:12px 0}
+.jump button{min-height:36px;text-decoration:underline;text-underline-offset:4px;text-decoration-color:var(--line)}
+#main .maker-directory-nav span[aria-current],.research-page-nav a[aria-current]{font-weight:500;color:var(--ink);align-self:center;text-decoration-color:currentColor}
+#main .article .open-work{display:inline-flex;gap:15px;align-items:center;background:#394a40;color:#fff;padding:11px 17px;font-size:17px;margin:21px 0 7px;text-decoration:none}
+#main .article .open-work:hover{background:#223128}
+.work-language{display:block;color:var(--muted);font-size:14px}
+[data-page="landscape"] figure a{display:block}
+[data-page="landscape"] figure img{width:100%;height:auto;object-fit:contain}
+[data-page="gruppo"] .article figure{max-width:320px;width:100%;justify-self:center}
+[data-page="gruppo"] .article figure img{width:100%;height:auto;max-height:none}
+[data-page="gruppo"] .article,[data-page="landscape"] .article,[data-page="smoliansky"] .article{margin-top:clamp(28px,5vh,58px)}
+[data-page="gruppo"] .article{grid-template-columns:0.8fr 1.15fr}
+@media(max-width:760px){
+ [data-page="gruppo"] .article{grid-template-columns:1fr}
+ .contents .group li a,.catalog .group li a{min-height:39px}
+ .contents .group .note{flex-shrink:1;max-width:40%}
+ .section-return{margin-top:24px}
+ .article .ways a{min-height:38px}
+ .article .ways a svg{flex-shrink:0}
+ .photo-top .photo-nav{flex-shrink:0}
+}
