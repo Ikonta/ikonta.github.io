@@ -11,7 +11,7 @@ const sections={
  photography:[
   ["Sequences",["japan","berlin","mirror","diptychs","monochrome"]],
   ["Single photographs",["interactions","lith","tokyo","manana"]],
-  ["Published work",["concrete","twenty"]],
+  ["Published work",["concrete","twenty","early-works"]],
   ["Collaborations & interviews",["landscape","gruppo","smoliansky"]]
  ],
  make:makerBranches.flatMap(b=>b.groups.filter(([,ids])=>ids.length)),
@@ -71,6 +71,7 @@ const copyStandInstructions={"en":{"materials":["8 screws 40x6 mm (hex head)","1
 const filmClipDetails={"variants":[{"title":"Universal film clip","desc":"Universal film clip that can be used for 135, 120 and equivalent film.","files":["film clip universal_1.stl","film clip universal_2.stl"],"image":"film-clips-p1140283","caption":"Weighted clips at the lower end of the film"},{"title":"135 film clip","desc":"The other one is made for 135 film and will hold the film by the sprocket holes.","files":["film clip 135_1.stl","film clip 135_2.stl"],"image":"film-clips-p1090987m","caption":"Spring-loaded clip engaging the perforations"},{"title":"Film hanger","desc":"The third version is a film hanger than has minimal contact with your film, e.g. suitable if you are treating film strips. You may use it as hanger and/or as a weight (just make it heavier by adding a heavy screw and nut or equivalent). It may look a bit weak bit but, in my hands, the hooks are robust enough to hold a film and a weight.","files":["film hanger.stl"],"image":"film-clips-p1090988m","caption":"Hanger with a screw and nut as a weight"},{"title":"Film squeegee","desc":"As a bonus I’ve provided a film squeegee. Glue the parts together and fit in a mini windshield wiper. You may alter the height of \"film squeegee_3\" so it holds the wiper firmly.","files":["film squeegee_1.stl","film squeegee_2.stl","film squeegee_3.stl"],"image":"film-clips-p1100016mm","caption":"The film clips, hanger and squeegee"}],"materials":[{"title":"For the clips","items":[{"text":"You need the spring from a clothespin to put the two halves together."},{"text":"Weight, e.g. 16 mm screw/M8","url":"https://www.ebay.co.uk/itm/221301853865"}]},{"title":"For the squeegee","items":[{"text":"Loctite Super Glue"},{"text":"Mini windshield wiper","url":"https://www.biltema.se/bil---mc/bilreservdelar/torkarutrustning/stralkastartorkarblad/torkarbladsats-stralkastare-2000029603"}]}],"settings":[["Printer","Prusa i3 MK3"],["Rafts","Doesn't matter"],["Supports","No"],["Layer height","0.2 mm"],["Infill","20%"],["Material","PETG"]]};
 const mirrorPoem=["Mirror's depths reveal,","Reflections guide self within,","Growth blooms through its gaze."];
 const contents={
+ "early-works":{name:"Early works",note:"1999–2006"},
  "vh-development":{"name":"Educational and organisational development","title":"Vetenskapens Hus","note":"2007–","meta":"Science education and leadership","lead":"From science education to organisational development","body":["Since joining Vetenskapens Hus in 2007, my work has centred on educational development in chemistry and the life sciences, including molecular biology, microbiology and bioinformatics. Drawing on my background in medical and pharmaceutical research, I have developed experiential learning activities that connect contemporary science with experimental work and scientific reasoning.","Alongside educational development, my responsibilities have increasingly involved organisational development, strategic planning and collaboration between schools, universities and industry. Since December 2025, I have served as Deputy Director.","Our Vision 2035 provides a long-term direction for this work, with an emphasis on educational quality, widening participation in STEM and contributing to an innovative, knowledge-driven and sustainable society. International collaboration and the exchange of educational practices are also integral to my work."],"links":[["Vetenskapens Hus","https://www.vetenskapenshus.se/"]]},
  mirror:{name:"The Mirror",note:"Pinhole Fest, 2023",festival:"6th Pavlovka Pinhole Fest · Kyiv, Ukraine · 2023",festivalLink:"https://pinholefest.wordpress.com/autors/"},
 
@@ -205,7 +206,7 @@ const contents={
 // Only the selected entries appear on the two overview pages.
 // Additional singles can join the archive by setting single:true on their entry.
 // Entries tagged digitalColour:true also appear in Digital colour.
-for (const [title,keys] of sections.photography) if(["Single photographs","Published work"].includes(title)) for(const k of keys) contents[k].single=true;
+for (const [title,keys] of sections.photography) if(["Single photographs","Published work"].includes(title)) for(const k of keys) if(k!=='early-works')contents[k].single=true;
 for (const c of Object.values(contents)) if(c.single) Object.assign(c,{area:'photography',group:'Single photographs'});
 for(const a of areas)for(const [group,keys] of sections[a])for(const k of keys)Object.assign(contents[k],{area:a,group});
 for(const [,keys] of japanResearch.groups)for(const k of keys)Object.assign(contents[k],{area:'research',group:'Japan'});
@@ -227,6 +228,50 @@ Object.assign(translations,{"Current research":["Pågående forskning","進行�
 Object.assign(translations,{"Collaborations & interviews": ["Samarbeten och intervjuer", "共同制作とインタビュー"], "Web work · 2005": ["Webbverk · 2005", "ウェブ作品 · 2005"], "Exhibition · 2006": ["Utställning · 2006", "展覧会 · 2006"], "View the work": ["Öppna verket", "作品を見る"], "Swedish and English": ["Svenska och engelska", "スウェーデン語・英語"], "First photograph · Anders Blomqvist": ["Första fotografiet · Anders Blomqvist", "最初の写真 · Anders Blomqvist"], "Photograph from the F12 website · Anders Blomqvist": ["Fotografi från utställningens webbplats · Anders Blomqvist", "F12 のウェブサイトより · Anders Blomqvist"], "Interview with Gunnar Smoliansky": ["Intervjun med Gunnar Smoliansky", "グンナル・スモリアンスキーへのインタビュー"], "Back to": ["Tillbaka till", "戻る"], "All sections": ["Alla avsnitt", "全項目"], "Setup and timer screens": ["Inställningar och tidtagning i bild", "設定とタイマーの画面"], "Research overview": ["Forskningsöversikt", "研究の概要"], "I met Gunnar Smoliansky after the press preview of his exhibition at Kulturhuset in Stockholm in June 2008. We spoke about the darkroom and about photographs that can lie untouched for years.": ["Jag träffade Gunnar Smoliansky efter pressvisningen av hans utställning på Kulturhuset i Stockholm i juni 2008. Vi talade om mörkrummet och om bilder som kan bli liggande i åratal.", "2008年6月、ストックホルムの文化会館での展覧会のプレス内覧会の後、グンナル・スモリアンスキーに会った。暗室のことや、何年も手をつけずにいる写真のことを話した。"], "Smoliansky resisted describing his work as a series of projects. It could take years before he saw what mattered in a photograph.": ["Smoliansky värjde sig mot att beskriva sitt arbete som en rad projekt. Det kunde ta år innan han såg vad som var väsentligt i en bild.", "彼は自分の仕事を一連のプロジェクトとして語ることに抵抗があった。一枚の写真の中で何が大切なのかが見えてくるまでに、何年もかかることがあった。"], "In 2004 Joakim Sebring and I began sending each other prints. His were in colour, mine in black and white.": ["År 2004 började Joakim Sebring och jag skicka fotografiska kopior till varandra. Hans var i färg, mina i svartvitt.", "2004年、ヨアキム・セブリングと私は写真のプリントを送り合うようになった。彼の写真はカラーで、私の写真は白黒だった。"], "The following year we made a website with ten photographs. Joakim wrote the texts and chose the quotation for the epilogue. I designed and programmed the site.": ["Året därpå gjorde vi en webbplats med tio fotografier. Joakim skrev texterna och valde citatet till epilogen. Jag formgav och programmerade webbplatsen.", "翌年、10枚の写真でウェブサイトを制作した。ヨアキムが文章を執筆し、エピローグの引用を選んだ。私はサイトのデザインとプログラミングを担当した。"], "The 2026 restoration preserves the original sequence and lettering. Some texts describe fatal violence.": ["Vid återställningen 2026 bevarades bildföljden och texternas ursprungliga typografi. Några texter skildrar dödligt våld.", "2026年の復元版では、写真の順序と文字の形を原作のまま残した。一部の文章には人の死に至る暴力の描写がある。"], "Galleri Korn, Stockholm · 4–19 March 2006": ["Galleri Korn, Stockholm · 4–19 mars 2006", "ストックホルム、Galleri Korn · 2006年3月4日〜19日"], "“The camera is as much a part of my day as putting on my shoes.”": ["”Kameran är lika självklar som att ta på sig skorna.”", "「靴を履くのと同じくらい、カメラは当たり前の存在だ。」"], "I wrote that in my introduction to 12 fotograf(i)er, a group exhibition at Galleri Korn on Hornsgatan in Stockholm. Each photographer had a page on the exhibition website.": ["Så skrev jag i min presentation inför grupputställningen 12 fotograf(i)er på Galleri Korn på Hornsgatan i Stockholm. På utställningens webbplats hade vi var sin sida.", "ストックホルムのホルンスガータンにあるギャラリー・コルンでのグループ展「12 fotograf(i)er」に寄せて、私はこう書いた。展覧会のウェブサイトには一人ずつ紹介ページがあった。"], "The collaboration continued in Gruppo F. For The F Blog I selected photographs and portfolios and interviewed photographers. In January 2009 we published my conversation with Gunnar Smoliansky.": ["Samarbetet fortsatte i Gruppo F. För The F Blog valde jag ut fotografier och bildserier och intervjuade fotografer. I januari 2009 publicerade vi mitt samtal med Gunnar Smoliansky.", "その後も Gruppo F で活動を続けた。The F Blog では写真や連作を選び、写真家にインタビューした。2009年1月にグンナル・スモリアンスキーとの対話を掲載した。"], "That same month, with Joakim Sebring’s agreement, I returned to our web work Hågkomster av det tysta landskapet on the blog.": ["Samma månad återkom jag med Joakim Sebrings medgivande till vårt webbverk Hågkomster av det tysta landskapet på bloggen.", "同じ月、ヨアキム・セブリングの同意を得て、私たちのウェブ作品「静かな風景の記憶」をブログで再び取り上げた。"]});
 for(const key of ['hagkomster-01','f12-blomqvist'])assets[key]='/assets/images/editorial-v3/'+key+'.jpg';
 contents.timer.links.push(['Setup and timer screens',project('dev-timer')]);
+Object.assign(translations,{
+ 'Early works':['Tidiga arbeten','初期作品'],
+ 'A series of its own':['En egen form','それぞれの形'],
+ 'Original text in English':['Engelskt original','英語の原文'],
+ 'Original text in Swedish':['Svenskt original','スウェーデン語の原文'],
+ 'Sunlight across the floor by an open door':['Solljus över golvet vid en öppen dörr','開いた扉のそばの床に差し込む日差し'],
+ 'Anders Blomqvist in front of a bookcase, Vårberg, 1999':['Anders Blomqvist framför en bokhylla, Vårberg 1999','本棚の前のアンデシュ・ブロムクヴィスト、ヴォールベリ、1999年'],
+ 'An empty table by a café window':['Ett tomt bord vid ett kaféfönster','カフェの窓辺の空いたテーブル'],
+ 'Three consecutive photographs from Ego. In the middle, Vårberg, 1999.':['Tre bilder i följd ur Ego. I mitten Vårberg, 1999.','「Ego」から続く3枚。中央は1999年のヴォールベリ。'],
+ 'I started Abeku in Stockholm in January 1999. Each series had its own layout.':['I januari 1999 startade jag Abeku i Stockholm. Varje bildserie fick sin egen form.','1999年1月、ストックホルムで「Abeku」を始めた。写真のシリーズごとにレイアウトを変えた。'],
+ 'That year Joakim Sebring and I made a website together. His colour photographs and my black and white photographs alternate, each accompanied by one of his texts.':['Det året gjorde Joakim Sebring och jag en webbplats tillsammans. Hans färgbilder och mina svartvita fotografier avlöser varandra. Till varje bild hör en av hans texter.','この年、ヨアキム・セブリングと一緒にウェブサイトを作った。彼のカラー写真と私の白黒写真が交互に並び、一枚ごとに彼の文章が添えられている。'],
+ 'For the exhibition 12 fotograf(i)er at Galleri Korn, each of us had a page on the website. This was my introduction.':['Inför utställningen 12 fotograf(i)er på Galleri Korn fick vi var sin sida på webbplatsen. Så här presenterade jag mig.','ギャラリー・コルンでの展覧会「12 fotograf(i)er」では、出展者一人ひとりにウェブサイトのページがあった。私の自己紹介はこう始まる。'],
+ 'From the F12 website':['Från utställningens webbplats','展覧会のウェブサイトより']
+});
+const egoFrames=['ego-05','ego-06','ego-07'];
+egoFrames.forEach((id,i)=>{
+ assets[id]='/assets/images/editorial-v3/'+id+'.jpg';
+ alt[id]=['Sunlight across the floor by an open door','Anders Blomqvist in front of a bookcase, Vårberg, 1999','An empty table by a café window'][i];
+});
+function earlyWorks(){
+ const quote=(lang,en,sv,ja)=>{
+  const words={en,sv,ja},q=l=>`<blockquote lang="${l}">${l==='ja'?'「':l==='sv'?'”':'“'}${words[l]}${l==='ja'?'」':'”'}</blockquote>`;
+  return q(language)+(language===lang?'':`<details><summary>${t(lang==='sv'?'Original text in Swedish':'Original text in English')}</summary>${q(lang)}</details>`);
+ };
+ const heading=(year,name)=>`<h2><span>${year}</span>${name}</h2>`;
+ return crumb('photography','Published work')+`<article class="early">
+ <h1>${t('Early works')}</h1>
+ <section>${heading('1999','Abeku')}<div>
+ <p>${t('I started Abeku in Stockholm in January 1999. Each series had its own layout.')}</p>
+ ${quote('en',"I regard each title as a separate unit, which you can see by the layout. I simply don't want to be trapped in a certain format.","Jag ser varje titel som en egen helhet. Det märks på layouten. Jag vill helt enkelt inte bli låst vid ett visst format.","一つひとつの題名を独立したまとまりと考えている。レイアウトを見れば、それがわかると思う。決まった形式に縛られたくないのだ。")}
+ </div></section>
+ <figure class="ego-strip">${egoFrames.map(id=>zoomer(id,alt[id],'ego')).join('')}<figcaption>${t('Three consecutive photographs from Ego. In the middle, Vårberg, 1999.')}</figcaption></figure>
+ <section>${heading('2005','Monochromes')}<div>
+ ${quote('en','My ambition is that &quot;Monochromes&quot; will tie the pictures together in a given context, which is often lost when showed one by one at photocommunities.','Min ambition är att Monochromes ska hålla ihop bilderna i ett sammanhang som ofta går förlorat när de visas en och en på fotosajter.','写真共有サイトで一枚ずつ見せると、写真同士のつながりが失われがちだ。「Monochromes」では、写真をひとつの文脈の中に置きたい。')}
+ <p>${t('That year Joakim Sebring and I made a website together. His colour photographs and my black and white photographs alternate, each accompanied by one of his texts.')}</p>
+ ${go('#landscape',contents.landscape.name)}
+ </div></section>
+ <section>${heading('2006','F12 / Gruppo F')}<div>
+ <p>${t('For the exhibition 12 fotograf(i)er at Galleri Korn, each of us had a page on the website. This was my introduction.')}</p>
+ ${quote('sv','I have always liked pictures, watching them take shape and seeing the world through my own eyes and those of others. Carrying a camera is as natural to me as putting on my shoes.','Jag har alltid gillat bilder, att se dem växa fram och se världen genom mina och andras ögon. Kameran är lika självklar som att ta på sig skorna.','写真が好きだった。像が浮かび上がってくるのを見ること、自分やほかの人の目を通して世界を見ることが。カメラを持つのは、靴を履くのと同じくらい自然なことだ。')}
+ ${go('#gruppo',contents.gruppo.meta)}
+ </div></section></article>`+sectionReturn('#photography/published','Published work');
+}
+
 const supported=['en','sv','ja'];
 const prefKey='ikonta.v3.language';
 let language='en';
@@ -480,6 +525,7 @@ function makerDetails(id){
  return `<section class="maker-details"><h2>${t("Construction details")}</h2><div class="maker-image-grid">${picaDetails.map(([k,label])=>`<figure>${zoomer(k,label)}<figcaption>${t(label)}</figcaption></figure>`).join('')}</div><dl class="maker-facts pica-formats">${[["24 × 50 mm","11"],["24 × 36 mm","8"],["24 × 24 mm","5"],["18 × 24 mm","4"],["8.5 × 24 mm","2"]].map(([k,v])=>`<div><dt>${k}</dt><dd>${v} ${t("Clicks")}</dd></div>`).join('')}</dl></section>`
 }
 function essay(id){
+ if(id==='early-works')return earlyWorks();
  const work='/photography/archive/hagkomster/?lang='+(language==='en'?'en':'sv');
  const openWork=id==='landscape'?`<a class="open-work" href="${work}">${t('View the work')} ${arrow}</a><span class="work-language">${t('Swedish and English')}</span>`:'';
  if(id==="adapters")return adapterPage();
@@ -647,7 +693,9 @@ function enlarge(b){
   pics=entry.images.map(p=>p.id);names=entry.images.map(p=>p.caption[langIndex]);pos=pics.indexOf(k);
   $('#ztitle').textContent=reflectionTitle(entry);showLarge();dialog.showModal();document.body.classList.add('in-dialog');return;
  }
- if(Object.hasOwn(book,set)){
+ if(set==='ego'){
+ pics=egoFrames;names=pics.map(id=>alt[id])
+ }else if(Object.hasOwn(book,set)){
   pics=book[set].flat().filter(k=>assets[k]);names=pics.map(k=>set==='berlin'?berlinCaptions[k]:'')
  }else if(set&&$('.printing')){
   pics=[c.art,c.cover];names=[c.name,c.album]
