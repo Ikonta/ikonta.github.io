@@ -591,6 +591,14 @@ function makerDetails(id){
  if(id!=="pica")return '';
  return `<section class="maker-details"><h2>${t("Construction details")}</h2><div class="maker-image-grid">${picaDetails.map(([k,label])=>`<figure>${zoomer(k,label)}<figcaption>${t(label)}</figcaption></figure>`).join('')}</div><dl class="maker-facts pica-formats">${[["24 × 50 mm","11"],["24 × 36 mm","8"],["24 × 24 mm","5"],["18 × 24 mm","4"],["8.5 × 24 mm","2"]].map(([k,v])=>`<div><dt>${k}</dt><dd>${v} ${t("Clicks")}</dd></div>`).join('')}</dl></section>`
 }
+function galleriKornStrip(){
+ const description={
+  sv:'Filmremsa från Galleri Korn. Ruta 7 visar galleriets skylt och ruta 8 en detalj av ett metallräcke.',
+  en:'Film strip from Galleri Korn. Frame 7 shows the gallery sign and frame 8 a detail of a metal railing.',
+  ja:'ギャラリー・コルンのフィルム。7コマ目はギャラリーの看板、8コマ目は金属製の手すりの一部。'
+ };
+ return `<img class="korn-strip" src="/assets/images/editorial-v3/galleri-korn-07-08.webp" width="397" height="176" style="display:block;width:100%;max-width:397px;height:auto;margin:22px 0" alt="${description[language]}">`;
+}
 function essay(id){
  if(id==='early-works')return earlyWorks();
  const work='/photography/archive/hagkomster/?lang='+(language==='en'?'en':'sv');
@@ -602,7 +610,7 @@ function essay(id){
  <header><h1>${t(c.title||c.name)}</h1><p class="meta">${t(c.meta)}</p>${openWork}</header>
  <div class="words">${c.translation&&language!=='sv'?`<p class="lead">${t(c.translation)}</p>`:''}${c.lead?`<p class="lead">${t(c.lead)}</p>`:''}
  ${id==='industry'?`<figure style="grid-area:auto;margin:1.2rem 0 1.5rem;width:100%" hidden><img src="/assets/images/editorial-v3/shanghai-2003.jpg" alt="${t('Rainy street in Shanghai')}" style="display:block;width:100%;height:auto;max-height:none" onload="this.parentElement.hidden=false"><figcaption>${t('Shanghai, November 2003')}</figcaption></figure>`:''}
- ${c.body.map(p=>`<p>${t(p)}</p>`).join('')}
+ ${c.body.map((p,i)=>`<p>${t(p)}</p>${id==='gruppo'&&i===0?galleriKornStrip():''}`).join('')}
  ${c.small?`<p class="small">${t(c.small)}</p>`:''}
  ${ways(c.links)}</div>
  ${makerDetails(id)}</article>`
