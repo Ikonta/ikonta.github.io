@@ -237,6 +237,7 @@ Object.assign(translations,{
  'Anders Blomqvist in front of a bookcase, Vårberg, 1999':['Anders Blomqvist framför en bokhylla, Vårberg 1999','本棚の前のアンデシュ・ブロムクヴィスト、ヴォールベリ、1999年'],
  'An empty table by a café window':['Ett tomt bord vid ett kaféfönster','カフェの窓辺の空いたテーブル'],
  'Three consecutive photographs from Ego. In the middle, Vårberg, 1999.':['Tre bilder i följd ur Ego. I mitten Vårberg, 1999.','「Ego」から続く3枚。中央は1999年のヴォールベリ。'],
+ 'Abeku is how ABQ sounds in Swedish. I used ABQ as shorthand for Anders Blomqvist.':['Namnet Abeku är en fonetisk omskrivning av ABQ, min förkortning av Anders Blomqvist.','Abekuという名前は、私がAnders Blomqvistの略として使っていたABQを、スウェーデン語の発音に合わせて綴ったものです。'],
  'I started Abeku in Stockholm in January 1999. Each series had its own layout.':['I januari 1999 startade jag Abeku i Stockholm. Varje bildserie fick sin egen form.','1999年1月、ストックホルムで「Abeku」を始めた。写真のシリーズごとにレイアウトを変えた。'],
  'That year Joakim Sebring and I made a website together. His colour photographs and my black and white photographs alternate, each accompanied by one of his texts.':['Det året gjorde Joakim Sebring och jag en webbplats tillsammans. Hans färgbilder och mina svartvita fotografier avlöser varandra. Till varje bild hör en av hans texter.','この年、ヨアキム・セブリングと一緒にウェブサイトを作った。彼のカラー写真と私の白黒写真が交互に並び、一枚ごとに彼の文章が添えられている。'],
  'For the exhibition 12 fotograf(i)er at Galleri Korn, each of us had a page on the website. This was my introduction.':['Inför utställningen 12 fotograf(i)er på Galleri Korn fick vi var sin sida på webbplatsen. Så här presenterade jag mig.','ギャラリー・コルンでの展覧会「12 fotograf(i)er」では、出展者一人ひとりにウェブサイトのページがあった。私の自己紹介はこう始まる。'],
@@ -257,6 +258,7 @@ function earlyWorks(){
  <h1>${t('Early works')}</h1>
  <section>${heading('1999','Abeku')}<div>
  <p>${t('I started Abeku in Stockholm in January 1999. Each series had its own layout.')}</p>
+ <p class="meta">${t('Abeku is how ABQ sounds in Swedish. I used ABQ as shorthand for Anders Blomqvist.')}</p>
  ${quote('en',"I regard each title as a separate unit, which you can see by the layout. I simply don't want to be trapped in a certain format.","Jag ser varje titel som en egen helhet. Det märks på layouten. Jag vill helt enkelt inte bli låst vid ett visst format.","一つひとつの題名を独立したまとまりと考えている。レイアウトを見れば、それがわかると思う。決まった形式に縛られたくないのだ。")}
  </div></section>
  <figure class="ego-strip">${egoFrames.map(id=>zoomer(id,alt[id],'ego')).join('')}<figcaption>${t('Three consecutive photographs from Ego. In the middle, Vårberg, 1999.')}</figcaption></figure>
