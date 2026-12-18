@@ -350,32 +350,26 @@ const crumb=(a,desc)=>{if(a==='research'){const href={'Vetenskapens Hus':'#resea
 const quietHead=label=>`<h1 class="sr">${t(label)}</h1>`;
 const areaLink=(a,tag='h2')=>`<${tag} class="area-link">${go('#'+a,sectionNames[a])}</${tag}>`;
 const areaPicker=selected=>`<h2 class="section-title">${t(sectionNames[selected])}</h2>`;
-// A curated cover photograph is chosen once per page load; refresh avoids the last one.
-const homePhotographs=[
- {id:'686_22',caption:'The Highlands'},
- {id:'vue0317',caption:'Interactions (lack of)'},
- {id:'1295-29',caption:'Japan, 2026'}
-];
-let selectedHomePhotograph;
-function chooseHomePhotograph(){
- if(selectedHomePhotograph)return selectedHomePhotograph;
- const key='ikonta.homePhotograph';
- let previous=null;
- try{previous=sessionStorage.getItem(key)}catch(_){}
- const options=homePhotographs.filter(photo=>photo.id!==previous);
- selectedHomePhotograph=options[Math.floor(Math.random()*options.length)];
- try{sessionStorage.setItem(key,selectedHomePhotograph.id)}catch(_){}
- return selectedHomePhotograph;
-}
+// Keep the pair together during navigation and language changes.
+let homePair;
 function home(){
- const photo=chooseHomePhotograph();
+ if(!homePair){
+  const key='ikonta.homeDiptych';
+  let previous;
+  try{previous=sessionStorage.getItem(key)}catch{}
+  const options=diptychWorks.filter(w=>w.title!==previous);
+  homePair=options[Math.floor(Math.random()*options.length)]||diptychWorks[0];
+  try{sessionStorage.setItem(key,homePair.title)}catch{}
+ }
+ const number=diptychWorks.indexOf(homePair)+1;
  return quietHead("Selected work")+`
- <div class="opening"><figure class="home-photographs">
- ${img(photo.id)}
- <figcaption class="legend">${t(photo.caption)}</figcaption></figure></div>
+ <div class="opening"><a class="home-pair" href="#diptychs/${number}" aria-label="${escapeAttr(t('Diptychs')+' · '+homePair.title)}">
+ <span class="home-panels">${homePair.images.map((id,i)=>img(id,homePair.title+' · '+(i?'B':'A'))).join('')}</span>
+ <span class="home-title" lang="en">${homePair.title} ${arrow}</span></a></div>
  <p class="home-thought">${t("The familiar and the unfamiliar need not be opposites.")}</p>
  `
 }
+
 const activeMakerBranches=()=>makerBranches.filter(b=>b.groups.some(([,ids])=>ids.length));
 const photoTopics=['sequences','singles','published','collaborations'];
 const photoTopic=label=>photoTopics[sections.photography.findIndex(([title])=>title===label)];
