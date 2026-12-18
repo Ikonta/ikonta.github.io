@@ -392,7 +392,7 @@ function researchTools(){
 function researchFeature(id){
  const c=contents[id];
  const links=(c.links||[]).filter(([label,href])=>href!=='#research/vh'&&href!=='#data'&&label!=='Full project notes');
- return `<section class="research-feature" id="research-${id}" tabindex="-1">${c.art&&id!=='touch'?`<div class="research-feature-image">${zoomer(c.art,c.caption)}</div>`:''}<div class="research-feature-copy">${id==='contrast'?`<p class="meta research-japan-label" id="research-japan" tabindex="-1">${t('Swedish–Japanese collaboration')} · 2026</p>`:''}<h3>${t(c.title||c.name)}</h3><p class="meta">${t(c.meta||c.note||'')}</p>${c.body.map(p=>`<p>${t(p)}</p>`).join('')}${c.small?`<p class="small">${t(c.small)}</p>`:''}${id==='data'?`<p class="research-method">${t('The Japan-wide STL application is not currently available. The local tools above are available.')}</p>${ways([['Data tools and STL export','#research/tools']])}`:links.length?ways(links):''}</div></section>`
+ return `<section class="research-feature" id="research-${id}" tabindex="-1">${researchIllustration(id)}<div class="research-feature-copy">${id==='contrast'?`<p class="meta research-japan-label" id="research-japan" tabindex="-1">${t('Swedish–Japanese collaboration')} · 2026</p>`:''}<h3>${t(c.title||c.name)}</h3><p class="meta">${t(c.meta||c.note||'')}</p>${c.body.map(p=>`<p>${t(p)}</p>`).join('')}${c.small?`<p class="small">${t(c.small)}</p>`:''}${id==='data'?`<p class="research-method">${t('The Japan-wide STL application is not currently available. The local tools above are available.')}</p>${ways([['Data tools and STL export','#research/tools']])}`:links.length?ways(links):''}</div></section>`
 }
 function researchCareerStory(id,branch){
  const c=contents[id];
@@ -418,7 +418,7 @@ function researchActivity(){
 
 function researchOverview(){
  const header=quietHead(sectionNames.research)+areaPicker("research");
- return header+`<div class="research-editorial">${researchSectionNav()}<div class="research-lead-project"><h2 class="research-kicker">${t('Current research')}</h2>${researchFeature('touch')}</div>${researchTools()}<section class="research-story" id="research-vh" tabindex="-1"><p class="meta">2007–</p><h2>${t('Vetenskapens Hus')}</h2><div class="words"><p class="lead">${t(contents['vh-development'].lead)}</p><figure style="margin:1rem 0 1.5rem" hidden><img src="/assets/images/editorial-v3/vh-morning.jpg" alt="${t('Morning at Vetenskapens Hus')}" style="width:100%;height:auto;display:block" onload="this.parentElement.hidden=false"><figcaption>${t('Morning at Vetenskapens Hus')}</figcaption></figure>${contents['vh-development'].body.slice(0,1).map(p=>`<p>${t(p)}</p>`).join('')}<p>${t("In 2026, my work at Vetenskapens Hus included a research stay in Japan, combining classroom studies with educational collaboration between Sweden and Japan.")}</p>${ways(contents['vh-development'].links)}</div><div class="research-project-grid">${researchFeature('contrast')}${researchFeature('steam')}${researchFeature('data')}${researchFeature('bioinformatics')}</div><div class="words research-context"><h3>${t('Professional background')}</h3>${contents['vh-development'].body.slice(1).map(p=>`<p>${t(p)}</p>`).join('')}</div></section>${researchOutputs()}${researchActivity()}<section class="research-summary-section research-earlier" id="research-earlier" tabindex="-1"><h2>${t('Earlier research')}</h2><div class="research-earlier-grid">${researchCareerStory('industry',researchBranches[1])}${researchCareerStory('medical',researchBranches[2])}</div></section></div>`;
+ return header+`<div class="research-editorial">${researchSectionNav()}<div class="research-lead-project"><h2 class="research-kicker">${t('Current research')}</h2>${researchFeature('touch')}</div>${researchTools()}<section class="research-story" id="research-vh" tabindex="-1"><p class="meta">2007–</p><h2>${t('Vetenskapens Hus')}</h2><div class="words"><p class="lead">${t(contents['vh-development'].lead)}</p><figure style="margin:1rem 0 1.5rem"><img width="901" height="507" src="/assets/images/editorial-v3/vh-morning.jpg" alt="${t('Morning at Vetenskapens Hus')}" style="width:100%;height:auto;display:block" onload="this.parentElement.hidden=false"><figcaption>${t('Morning at Vetenskapens Hus')}</figcaption></figure>${contents['vh-development'].body.slice(0,1).map(p=>`<p>${t(p)}</p>`).join('')}<p>${t("In 2026, my work at Vetenskapens Hus included a research stay in Japan, combining classroom studies with educational collaboration between Sweden and Japan.")}</p>${ways(contents['vh-development'].links)}</div><div class="research-project-grid">${researchFeature('contrast')}${researchFeature('steam')}${researchFeature('data')}${researchFeature('bioinformatics')}</div><div class="words research-context"><h3>${t('Professional background')}</h3>${contents['vh-development'].body.slice(1).map(p=>`<p>${t(p)}</p>`).join('')}</div></section>${researchOutputs()}${researchActivity()}<section class="research-summary-section research-earlier" id="research-earlier" tabindex="-1"><h2>${t('Earlier research')}</h2><div class="research-earlier-grid">${researchCareerStory('industry',researchBranches[1])}${researchCareerStory('medical',researchBranches[2])}</div></section></div>`;
 }
 Object.assign(translations,{"All projects":["Alla projekt","すべてのプロジェクト"]});
 function makerProjectRow(id){
@@ -514,15 +514,60 @@ function reflectionsPage(part){
 function indexPage(){
  return quietHead('Index')+`<nav class="jump" aria-label="${t('Jump to section')}">${areas.concat('reflections').map(a=>`<button data-jump="${a}">${t(sectionNames[a]||"Reflections")}</button>`).join('')}</nav><div class="catalog">${areas.map(a=>`<section id="list-${a}" tabindex="-1">${areaLink(a)}${groups(a,false)}${a==='photography'?archiveLink():''}</section>`).join('')}</div><section class="index-reflections" id="list-reflections" tabindex="-1"><h2 class="area-link">${go('#reflections','Reflections')}</h2><ul>${reflectionEntries.map(e=>`<li><a href="#reflections/${e.id}">${reflectionTitle(e)}</a></li>`).join('')}<li><a href="#reflections/published-articles">${t('Published articles')}</a></li></ul></section>`
 }
-const front={photography:['lith','The Highlands',''],make:['pica','PiCa135','A pinhole camera with shift.'],research:['contrast','Learning through contrast','How can a teacher give a lesson a clear structure and still leave room for students’ own ideas?']};
+const photoCovers={
+ japan:['1295-29',1.45],berlin:['P1090923m',1.45],mirror:['mirror-2',1.19],
+ diptychs:[diptychWorks[0].images,2.06],monochrome:['1229-5',1.44],
+ interactions:['vue0317',1.47],lith:['686_22',1.54],tokyo:['P1170250',1.46],manana:['manana',.714],
+ concrete:['lowlands-concrete-original',1.48],twenty:['aika-203-original',1.41],'early-works':['ego-06',1],
+ landscape:['hagkomster-01',1.192],gruppo:['f12-gallery',1.331],smoliansky:['gunnar-smoliansky-anders-blomqvist',1.4]
+};
+function photoEntry(id){
+ const c=contents[id],[key,ratio]=photoCovers[id],photos=Array.isArray(key)?key:[key];
+ return `<a href="#${id}" class="photo-entry" style="--ratio:${ratio}">
+ <span class="entry-picture">${photos.map(k=>img(k,alt[k]||c.caption||c.name,!['japan','berlin'].includes(id))).join('')}</span>
+ <span class="entry-name"><span>${t(c.name)}</span>${arrow}</span>
+ ${c.note?`<span class="entry-note">${t(c.note)}</span>`:''}</a>`
+}
+function photographyOverview(part){
+ const nav=sections.photography.map(([label],i)=>`<a href="#photography/${photoTopics[i]}" ${part===photoTopics[i]?'aria-current="location"':''}>${t(label)}</a>`).join('');
+ return quietHead(sectionNames.photography)+areaPicker('photography')+`<div class="photo-index">
+ <nav class="research-page-nav" aria-label="${t('Photography')}">${nav}<a class="photo-archive" href="#archive">${gridMark} ${t('Photographic archive')}</a></nav>
+ ${sections.photography.map(([label,ids],i)=>{
+ const rows=i===0?[ids.slice(0,2),ids.slice(2)]:[ids];
+ return `<section class="photo-chapter" id="photo-${photoTopics[i]}" tabindex="-1">
+ <h3>${t(label)}</h3>${rows.map(row=>`<div class="photo-row">${row.map(photoEntry).join('')}</div>`).join('')}</section>`
+ }).join('')}
+ ${sectionReturn('#photography','Photography')}</div>`;
+}
 function areaPage(a,part,topicId){
  if(a==='make')return makerOverview(part,topicId);
- if(a==='research')return researchOverview(part,topicId);
- let [key,caption,text]=front[a];
- return quietHead(sectionNames[a])+areaPicker(a)+`<div class="overview ${a}"><div class="example">
- <a class="example-link" href="#${key}">${img(contents[key].art)}<div class="legend"><span>${t(caption)}</span>${arrow}</div></a>
- ${text?`<p>${t(text)}</p>`:''}${a==='photography'?archiveLink():''}
- </div><div class="contents">${groups(a)}</div></div>`
+ if(a==='research')return researchOverview(part);
+ return photographyOverview(part)
+}
+Object.assign(assets,{
+ 'f12-gallery':'/assets/images/editorial-v3/f12-gallery.jpg',
+ 'kyoto-classroom':'/assets/images/japan-learning/doshisha-junior-high.webp',
+ 'stockholm-workshop':'/assets/images/japan-learning/steam-exchange-stockholm.webp',
+ 'sequence-example':'/assets/images/editorial-v3/sequence-example.svg'
+});
+alt['f12-gallery']='Framed photographs on the floor beside a doorway';
+Object.assign(translations,{
+ 'Framed photographs on the floor beside a doorway':['Inramade fotografier på golvet intill en dörröppning','戸口のそばの床に置かれた額装写真'],
+ 'Examining a model in a mathematics workshop in Japan, 2026':['En modell undersöks under en matematikworkshop i Japan, 2026','数学のワークショップで模型を手に取る様子。日本、2026年'],
+ 'Doshisha Junior High School, Kyoto, 2026':['Doshisha Junior High School, Kyoto, 2026','同志社中学校、京都、2026年'],
+ 'Swedish and Japanese students at Vetenskapens Hus, Stockholm, 2026':['Svenska och japanska elever och studenter på Vetenskapens Hus, Stockholm, 2026','ストックホルムのVetenskapens Husで活動するスウェーデンと日本の生徒・学生、2026年'],
+ 'Illustration of two sequences differing at one position':['Schematisk jämförelse av två sekvenser som skiljer sig åt på en position','1か所が異なる2つの配列の模式図']
+});
+const researchIllustrations={
+ touch:['object-interpretation','Examining a model in a mathematics workshop in Japan, 2026'],
+ contrast:['kyoto-classroom','Doshisha Junior High School, Kyoto, 2026'],
+ steam:['stockholm-workshop','Swedish and Japanese students at Vetenskapens Hus, Stockholm, 2026'],
+ data:['data-into-objects',contents.data.caption],
+ bioinformatics:['sequence-example','Illustration of two sequences differing at one position']
+};
+function researchIllustration(id){
+ const [key,caption]=researchIllustrations[id];
+ return `<figure class="research-feature-image">${zoomer(key,caption)}<figcaption>${t(caption)}</figcaption></figure>`
 }
 const picaDetails=[["pica-detail-closed","Shutter closed"],["pica-detail-cassettes","Cartridge arrangement"],["pica-detail-wire-gate","Film gate and steel-wire feeler"],["pica-detail-shift-board","Shift mechanism"],["pica-detail-formats","Interchangeable formats"],["pica-detail-principle","Centred and shifted pinhole"]];
 function adapterPage(){
@@ -797,6 +842,9 @@ function render(changingLanguage=false){
   title=c.name;
   if(Object.hasOwn(book,route)){
    [mode,frame]=spreadMemory[route]||[(route==='mirror'||route==='berlin'&&matchMedia('(max-width: 760px)').matches)?'single':'spreads',0];
+   if(route==='berlin'&&mode==='single'&&!part&&!spreadMemory[route]&&!assets[book.berlin.flat()[frame]]){
+    frame=Math.max(0,book.berlin.flat().indexOf(photoCovers.berlin[0]));
+   }
    if(changingLanguage!==true&&part){
     const all=book[route].flat();
     const idx=/^[1-9][0-9]*$/.test(part)?Number(part)-1:all.indexOf(part);
@@ -825,13 +873,13 @@ function render(changingLanguage=false){
     if(start)start.scrollIntoView({block:'start',behavior:'instant'});
    }
   }else window.scrollTo(0,0);
-  if(route==='research'&&part&&['vh','japan','touch','contrast','steam','data','bioinformatics','tools','outputs','activity','earlier','pharmaceutical','academic'].includes(part)){const target=document.getElementById('research-'+part);if(target){target.focus({preventScroll:true});target.scrollIntoView({block:'start'});}}
+  if(route==='research'&&part&&['vh','japan','touch','contrast','steam','data','bioinformatics','tools','outputs','activity','earlier','pharmaceutical','academic'].includes(part)){const target=document.getElementById('research-'+(part==='japan'?'contrast':part));if(target){target.focus({preventScroll:true});target.scrollIntoView({block:'start'});}}
   if(route==='early-works'&&part==='series'){
    const grid=document.getElementById('early-series');grid.focus({preventScroll:true});grid.scrollIntoView({block:'start'});
   }
   if(route==='photography'&&photoTopics.includes(part)){
    const group=document.getElementById('photo-'+part);
-   if(group){group.focus({preventScroll:true});group.scrollIntoView({block:'nearest'});}
+   if(group){group.focus({preventScroll:true});group.scrollIntoView({block:'start'});}
   }
   if(route==="about"&&part==="contact"){const target=$("#contact");if(target){target.focus({preventScroll:true});target.scrollIntoView({block:"start"})}}
   const state=history.state;
@@ -867,8 +915,9 @@ $('.mast .signature').addEventListener('click',e=>{if(e.ctrlKey||e.metaKey||e.sh
 document.addEventListener('click',ev=>{
  if(mastMenu.classList.contains('menu-open')&&!ev.target.closest('.mast'))setMenu(false,Boolean(document.activeElement?.closest('#site-navigation')));
  const sequenceLink=ev.target.closest('a[href^="#"]');
- if(sequenceLink?.hash===location.hash&&route==='research'&&!ev.ctrlKey&&!ev.metaKey&&!ev.shiftKey&&ev.button===0){
-   const target=document.getElementById('research-'+location.hash.split('/')[1]);
+ if(sequenceLink?.hash===location.hash&&(route==='research'||route==='photography')&&!ev.ctrlKey&&!ev.metaKey&&!ev.shiftKey&&ev.button===0){
+   const topic=location.hash.split('/')[1];
+   const target=document.getElementById(route==='photography'?'photo-'+topic:'research-'+(topic==='japan'?'contrast':topic));
    if(target){ev.preventDefault();target.focus({preventScroll:true});target.scrollIntoView({block:'start'});return}
  }
  if(route==="reflections"&&sequenceLink?.hash.startsWith("#reflections/")&&sequenceLink.hash===location.hash&&!ev.ctrlKey&&!ev.metaKey&&!ev.shiftKey&&!ev.altKey&&ev.button===0){

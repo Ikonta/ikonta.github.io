@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="780" height="500" viewBox="0 0 780 500">
+<rect width="780" height="500" fill="#e1e6e1"/>
+<g stroke="#82968a" stroke-width="1.5">
+<path d="M102 218v64" stroke-dasharray="4 6"/>
+<path d="M166 218v64" stroke-dasharray="4 6"/>
+<path d="M230 218v64" stroke-dasharray="4 6"/>
+<path d="M294 218v64" stroke-dasharray="4 6"/>
+<path d="M358 218v64" stroke-dasharray="4 6"/>
+<path d="M422 218v64" stroke-dasharray="4 6"/>
+<path d="M486 218v64" stroke-dasharray="4 6"/>
+<path d="M550 218v64" stroke-dasharray="4 6"/>
+<path d="M614 218v64" stroke-dasharray="4 6"/>
+<path d="M678 218v64" stroke-dasharray="4 6"/>
+<path d="M70 127H710 M70 373H710" opacity=".65"/>
+</g>
+<rect x="456" y="106" width="60" height="288" rx="4" fill="#ad5738"/>
+<g font-family="monospace" font-size="46" text-anchor="middle" fill="#204839">
+<text x="102" y="199">G</text>
+<text x="166" y="199">A</text>
+<text x="230" y="199">C</text>
+<text x="294" y="199">T</text>
+<text x="358" y="199">G</text>
+<text x="422" y="199">T</text>
+<text x="486" y="199" fill="#fffae8">A</text>
+<text x="550" y="199">C</text>
+<text x="614" y="199">C</text>
+<text x="678" y="199">T</text>
+<text x="102" y="333">G</text>
+<text x="166" y="333">A</text>
+<text x="230" y="333">C</text>
+<text x="294" y="333">T</text>
+<text x="358" y="333">G</text>
+<text x="422" y="333">T</text>
+<text x="486" y="333" fill="#fffae8">T</text>
+<text x="550" y="333">C</text>
+<text x="614" y="333">C</text>
+<text x="678" y="333">T</text>
+</g></svg>
