@@ -234,20 +234,40 @@ Object.assign(translations,{
  'Original text in English':['Engelskt original','英語の原文'],
  'Original text in Swedish':['Svenskt original','スウェーデン語の原文'],
  'Sunlight across the floor by an open door':['Solljus över golvet vid en öppen dörr','開いた扉のそばの床に差し込む日差し'],
- 'Anders Blomqvist in front of a bookcase, Vårberg, 1999':['Anders Blomqvist framför en bokhylla, Vårberg 1999','本棚の前のアンデシュ・ブロムクヴィスト、ヴォールベリ、1999年'],
+ 'Anders Blomqvist in front of a bookcase':['Anders Blomqvist framför en bokhylla','本棚の前のアンデシュ・ブロムクヴィスト'],
  'An empty table by a café window':['Ett tomt bord vid ett kaféfönster','カフェの窓辺の空いたテーブル'],
- 'Three consecutive photographs from Ego. In the middle, Vårberg, 1999.':['Tre bilder i följd ur Ego. I mitten Vårberg, 1999.','「Ego」から続く3枚。中央は1999年のヴォールベリ。'],
+ 'Three consecutive photographs from Ego.':['Tre bilder i följd ur Ego.','「Ego」から続く3枚。'],
  'Abeku is how ABQ sounds in Swedish. I used ABQ as shorthand for Anders Blomqvist.':['Namnet Abeku är en fonetisk omskrivning av ABQ, min förkortning av Anders Blomqvist.','Abekuという名前は、私がAnders Blomqvistの略として使っていたABQを、スウェーデン語の発音に合わせて綴ったものです。'],
  'I started Abeku in Stockholm in January 1999. Each series had its own layout.':['I januari 1999 startade jag Abeku i Stockholm. Varje bildserie fick sin egen form.','1999年1月、ストックホルムで「Abeku」を始めた。写真のシリーズごとにレイアウトを変えた。'],
- 'That year Joakim Sebring and I made a website together. His colour photographs and my black and white photographs alternate, each accompanied by one of his texts.':['Det året gjorde Joakim Sebring och jag en webbplats tillsammans. Hans färgbilder och mina svartvita fotografier avlöser varandra. Till varje bild hör en av hans texter.','この年、ヨアキム・セブリングと一緒にウェブサイトを作った。彼のカラー写真と私の白黒写真が交互に並び、一枚ごとに彼の文章が添えられている。'],
- 'For the exhibition 12 fotograf(i)er at Galleri Korn, each of us had a page on the website. This was my introduction.':['Inför utställningen 12 fotograf(i)er på Galleri Korn fick vi var sin sida på webbplatsen. Så här presenterade jag mig.','ギャラリー・コルンでの展覧会「12 fotograf(i)er」では、出展者一人ひとりにウェブサイトのページがあった。私の自己紹介はこう始まる。'],
+ 'Joakim Sebring and I made the website together. His colour photographs and my black and white photographs alternate, each accompanied by one of his texts.':['Joakim Sebring och jag gjorde webbplatsen tillsammans. Hans färgbilder och mina svartvita fotografier avlöser varandra. Till varje bild hör en av hans texter.','ヨアキム・セブリングと一緒にウェブサイトを作った。彼のカラー写真と私の白黒写真が交互に並び、一枚ごとに彼の文章が添えられている。'],
+ 'For the exhibition 12 fotograf(i)er at Galleri Korn, each of us had a page on the website. On mine, La luz de la mañana from Mérida appeared alongside these words.':['Inför utställningen 12 fotograf(i)er på Galleri Korn fick vi var sin sida på webbplatsen. På min sida stod de här raderna intill bilden La luz de la mañana från Mérida.','ギャラリー・コルンでの展覧会「12 fotograf(i)er」では、出展者一人ひとりにウェブサイトのページがあった。私のページにはメリダで撮影した「La luz de la mañana」とともに、こう書いた。'],
  'From the F12 website':['Från utställningens webbplats','展覧会のウェブサイトより']
 });
 const egoFrames=['ego-05','ego-06','ego-07'];
 egoFrames.forEach((id,i)=>{
  assets[id]='/assets/images/editorial-v3/'+id+'.jpg';
- alt[id]=['Sunlight across the floor by an open door','Anders Blomqvist in front of a bookcase, Vårberg, 1999','An empty table by a café window'][i];
+ alt[id]=['Sunlight across the floor by an open door','Anders Blomqvist in front of a bookcase','An empty table by a café window'][i];
 });
+const earlySeries=[{"title": "The Landscape of Silence", "place": "Narvik · Tysfjord", "frames": [["silent-01", "Do you remember the time? · Narvik", "Bench by the water"], ["silent-03", "Left behind · Narvik", "Two drums on a jetty"], ["silent-09", "Terminus · Tysfjord", "A solitary pole on the shore"]]}, {"title": "Concrete Orange", "place": "Orlando", "frames": [["orange-02", "Scene #2 · Orlando", "Shopping trolley on the pavement"], ["orange-05", "Scene #5 · Orlando", "Chequered table and empty seats"], ["orange-09", "Scene #9 · Orlando", "Shopping trolley by a road"]]}, {"title": "The New York Stories", "place": "New York", "frames": [["nyc-03", "Solitude · Upper East Side", "A figure on a walkway above the street"], ["nyc-13", "Different minds · Wall Street", "Two men in strong sunlight"], ["nyc-17", "Subway blues · 14th Street", "Passengers on a platform"]]}, {"title": "Toycam in New York", "place": "Kodak", "frames": [["kodak-02", "Brooklyn Bridge · Brooklyn", "Netting on the bridge"], ["kodak-05", "School of Visual Arts · SoHo", "Street corner seen at an angle"], ["kodak-07", "The Happy Cloud · Manhattan", "White cloud above a high-rise"]]}, {"title": "A glimpse of life", "place": "Shanghai · Stockholm · St. Petersburg", "frames": [["people-01", "New Geo · Shanghai", "Umbrella in a night street"], ["people-04", "Geometry · Åkeshov", "A figure beside a tiled wall"], ["people-12", "Resurrect me · St. Petersburg", "Silhouette in the metro"]]}, {"title": "Holga", "place": "Hässelby · Riddersvik · Vindö", "frames": [["holga-02", "Brilliant Trees · Hässelby", "Light through a canopy of leaves"], ["holga-04", "Resting Stone · Riddersvik", "Sunlight in a clearing"], ["holga-05", "Exposed Barn · Vindö", "Sunlight on a timber wall"]]}, {"title": "Shapes & Rhythms", "place": "Gotland · Göteborg · Hässelby", "frames": [["ymo-01", "Angles · Gotland", "Diagonal shadows on stone"], ["ymo-04", "Co-op · Göteborg", "Street sign and square window"], ["ymo-07", "M · Hässelby", "Three globe lamps and their shadows"]]}, {"title": "Daisy · Douglas DC-3", "place": "Tullinge flygfält", "frames": [["daisy-01", "Study #1 · Tullinge", "Aircraft nose seen from below"], ["daisy-03", "Study #3 · Tullinge", "Curve of the wing"], ["daisy-06", "Study #6 · Tullinge", "Curtain and cabin window"]]}, {"title": "El país sonriente", "place": "Mérida · Cozumel", "frames": [["mexico-01", "El callejón · Mérida", "A narrow street beside a worn wall"], ["mexico-04", "La luz de la mañana · Mérida", "Pedestrian and parked car seen from above"], ["mexico-08", "El anochecer · Cozumel", "Evening sky over the waterfront"]]}];
+Object.assign(translations,{"Bench by the water": ["Bänk vid vattnet", "水辺のベンチ"], "Two drums on a jetty": ["Två tunnor på en brygga", "桟橋のドラム缶二つ"], "A solitary pole on the shore": ["En ensam stolpe vid stranden", "岸に立つ一本の電柱"], "Shopping trolley on the pavement": ["Kundvagn på trottoaren", "歩道のショッピングカート"], "Chequered table and empty seats": ["Rutigt bord och tomma sittplatser", "市松模様のテーブルと空席"], "Shopping trolley by a road": ["Kundvagn vid en väg", "道端のショッピングカート"], "A figure on a walkway above the street": ["En person på en gångbro", "歩道橋に立つ人"], "Two men in strong sunlight": ["Två män i skarpt solljus", "強い日差しの中の二人の男性"], "Passengers on a platform": ["Resenärer på perrongen", "ホームの乗客"], "Netting on the bridge": ["Nät över gångbanan", "橋に張られた網"], "Street corner seen at an angle": ["Gathörn på sned", "斜めに写った街角"], "White cloud above a high-rise": ["Vitt moln över ett höghus", "高層ビルの上の白い雲"], "Umbrella in a night street": ["Paraply på en gata i nattljus", "夜の通りの傘"], "A figure beside a tiled wall": ["En person vid en kaklad vägg", "タイルの壁のそばにいる人"], "Silhouette in the metro": ["Silhuett i tunnelbanan", "地下鉄のシルエット"], "Light through a canopy of leaves": ["Ljus genom ett lövverk", "木漏れ日"], "Sunlight in a clearing": ["Solljus i en glänta", "陽の当たる草地"], "Sunlight on a timber wall": ["Solljus på en trävägg", "木の壁に差す日"], "Diagonal shadows on stone": ["Diagonala skuggor på sten", "石に落ちる斜めの影"], "Street sign and square window": ["Vägskylt och fyrkantigt fönster", "道路標識と四角い窓"], "Three globe lamps and their shadows": ["Tre klotlampor och deras skuggor", "三つの球形照明と影"], "Aircraft nose seen from below": ["Flygplansnos sedd underifrån", "下から見た機首"], "Curve of the wing": ["Vingens rundning", "翼の曲線"], "Curtain and cabin window": ["Gardin och kabinfönster", "客室の窓とカーテン"], "A narrow street beside a worn wall": ["Smal gata vid en sliten mur", "古びた壁沿いの路地"], "Pedestrian and parked car seen from above": ["Fotgängare och parkerad bil sedda uppifrån", "上から見た歩行者と駐車中の車"], "Evening sky over the waterfront": ["Kvällshimmel över kajen", "岸辺の夕空"]});
+Object.assign(translations,{
+ 'Nine series from Monochromes':['Nio serier ur Monochromes','「Monochromes」から9シリーズ'],
+ 'Nine series, three photographs from each. Select a photograph to see its title and location.':['Nio serier med tre bilder ur varje. Välj en bild för att se den i större format med titel och plats.','9シリーズから3枚ずつを選んだ。写真を選ぶと、作品名と撮影地を添えて拡大表示します。'],
+ 'Left behind, from Narvik, opens Hågkomster av det tysta landskapet.':['Bilden Left behind från Narvik inleder Hågkomster av det tysta landskapet.','ナルヴィクで撮影した「Left behind」は「Hågkomster av det tysta landskapet」の最初の一枚でもある。'],
+ 'Shanghai · Stockholm · St. Petersburg':['Shanghai · Stockholm · Sankt Petersburg','上海・ストックホルム・サンクトペテルブルク'],
+ 'Tullinge flygfält':['Tullinge flygfält','トゥリンゲ飛行場']
+});
+for(const r of earlySeries)for(const [id,,description] of r.frames){
+ assets[id]='/assets/images/editorial-v3/early/'+id+'.jpg';alt[id]=description;
+}
+function earlyGallery(){
+ return `<div id="early-series" tabindex="-1" aria-label="${t('Nine series from Monochromes')}" role="region">
+ ${earlySeries.map(r=>`<div class="early-row">
+ <header><h3>${r.title}</h3><span>${t(r.place)}</span></header>
+ ${r.frames.map(([id,note,description])=>`<button type="button" class="zoomer" data-zoom="${id}" data-note="${escapeAttr(note)}" aria-label="${escapeAttr(t('Enlarge')+' · '+note)}">${img(id,description,true)}</button>`).join('')}
+ </div>`).join('')}</div>`;
+}
+
 function earlyWorks(){
  const quote=(lang,en,sv,ja)=>{
   const words={en,sv,ja},q=l=>`<blockquote lang="${l}">${l==='ja'?'「':l==='sv'?'”':'“'}${words[l]}${l==='ja'?'」':'”'}</blockquote>`;
@@ -256,19 +276,25 @@ function earlyWorks(){
  const heading=(year,name)=>`<h2><span>${year}</span>${name}</h2>`;
  return crumb('photography','Published work')+`<article class="early">
  <h1>${t('Early works')}</h1>
+ <a class="to-series" href="#early-works/series">${t('Nine series from Monochromes')} ↓</a>
  <section>${heading('1999','Abeku')}<div>
  <p>${t('I started Abeku in Stockholm in January 1999. Each series had its own layout.')}</p>
  <p class="meta">${t('Abeku is how ABQ sounds in Swedish. I used ABQ as shorthand for Anders Blomqvist.')}</p>
  ${quote('en',"I regard each title as a separate unit, which you can see by the layout. I simply don't want to be trapped in a certain format.","Jag ser varje titel som en egen helhet. Det märks på layouten. Jag vill helt enkelt inte bli låst vid ett visst format.","一つひとつの題名を独立したまとまりと考えている。レイアウトを見れば、それがわかると思う。決まった形式に縛られたくないのだ。")}
  </div></section>
- <figure class="ego-strip">${egoFrames.map(id=>zoomer(id,alt[id],'ego')).join('')}<figcaption>${t('Three consecutive photographs from Ego. In the middle, Vårberg, 1999.')}</figcaption></figure>
+ <figure class="ego-strip">${egoFrames.map(id=>zoomer(id,alt[id],'ego')).join('')}<figcaption>${t('Three consecutive photographs from Ego.')}</figcaption></figure>
  <section>${heading('2005','Monochromes')}<div>
  ${quote('en','My ambition is that &quot;Monochromes&quot; will tie the pictures together in a given context, which is often lost when showed one by one at photocommunities.','Min ambition är att Monochromes ska hålla ihop bilderna i ett sammanhang som ofta går förlorat när de visas en och en på fotosajter.','写真共有サイトで一枚ずつ見せると、写真同士のつながりが失われがちだ。「Monochromes」では、写真をひとつの文脈の中に置きたい。')}
- <p>${t('That year Joakim Sebring and I made a website together. His colour photographs and my black and white photographs alternate, each accompanied by one of his texts.')}</p>
+ <p>${t('Nine series, three photographs from each. Select a photograph to see its title and location.')}</p>
+ </div></section>
+ ${earlyGallery()}
+ <section>${heading('2005','Hågkomster')}<div>
+ <p>${t('Left behind, from Narvik, opens Hågkomster av det tysta landskapet.')}</p>
+ <p>${t('Joakim Sebring and I made the website together. His colour photographs and my black and white photographs alternate, each accompanied by one of his texts.')}</p>
  ${go('#landscape',contents.landscape.name)}
  </div></section>
  <section>${heading('2006','F12 / Gruppo F')}<div>
- <p>${t('For the exhibition 12 fotograf(i)er at Galleri Korn, each of us had a page on the website. This was my introduction.')}</p>
+ <p>${t('For the exhibition 12 fotograf(i)er at Galleri Korn, each of us had a page on the website. On mine, La luz de la mañana from Mérida appeared alongside these words.')}</p>
  ${quote('sv','I have always liked pictures, watching them take shape and seeing the world through my own eyes and those of others. Carrying a camera is as natural to me as putting on my shoes.','Jag har alltid gillat bilder, att se dem växa fram och se världen genom mina och andras ögon. Kameran är lika självklar som att ta på sig skorna.','写真が好きだった。像が浮かび上がってくるのを見ること、自分やほかの人の目を通して世界を見ることが。カメラを持つのは、靴を履くのと同じくらい自然なことだ。')}
  ${go('#gruppo',contents.gruppo.meta)}
  </div></section></article>`+sectionReturn('#photography/published','Published work');
@@ -695,6 +721,11 @@ function enlarge(b){
   pics=entry.images.map(p=>p.id);names=entry.images.map(p=>p.caption[langIndex]);pos=pics.indexOf(k);
   $('#ztitle').textContent=reflectionTitle(entry);showLarge();dialog.showModal();document.body.classList.add('in-dialog');return;
  }
+ const series=route==='early-works'&&earlySeries.find(r=>r.frames.some(([id])=>id===k));
+ if(series){
+  pics=series.frames.map(f=>f[0]);names=series.frames.map(f=>f[1]);pos=pics.indexOf(k);
+  $('#ztitle').textContent=series.title;showLarge();dialog.showModal();document.body.classList.add('in-dialog');return;
+ }
  if(set==='ego'){
  pics=egoFrames;names=pics.map(id=>alt[id])
  }else if(Object.hasOwn(book,set)){
@@ -801,6 +832,9 @@ function render(changingLanguage=false){
    }
   }else window.scrollTo(0,0);
   if(route==='research'&&part&&['vh','japan','touch','contrast','steam','data','bioinformatics','tools','outputs','activity','earlier','pharmaceutical','academic'].includes(part)){const target=document.getElementById('research-'+part);if(target){target.focus({preventScroll:true});target.scrollIntoView({block:'start'});}}
+  if(route==='early-works'&&part==='series'){
+   const grid=document.getElementById('early-series');grid.focus({preventScroll:true});grid.scrollIntoView({block:'start'});
+  }
   if(route==='photography'&&photoTopics.includes(part)){
    const group=document.getElementById('photo-'+part);
    if(group){group.focus({preventScroll:true});group.scrollIntoView({block:'nearest'});}
