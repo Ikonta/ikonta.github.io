@@ -350,22 +350,14 @@ const crumb=(a,desc)=>{if(a==='research'){const href={'Vetenskapens Hus':'#resea
 const quietHead=label=>`<h1 class="sr">${t(label)}</h1>`;
 const areaLink=(a,tag='h2')=>`<${tag} class="area-link">${go('#'+a,sectionNames[a])}</${tag}>`;
 const areaPicker=selected=>`<h2 class="section-title">${t(sectionNames[selected])}</h2>`;
-// Keep the pair together during navigation and language changes.
-let homePair;
 function home(){
- if(!homePair){
-  const key='ikonta.homeDiptych';
-  let previous;
-  try{previous=sessionStorage.getItem(key)}catch{}
-  const options=diptychWorks.filter(w=>w.title!==previous);
-  homePair=options[Math.floor(Math.random()*options.length)]||diptychWorks[0];
-  try{sessionStorage.setItem(key,homePair.title)}catch{}
- }
- const number=diptychWorks.indexOf(homePair)+1;
+ const descriptions={
+  en:['Snowy shoreline and birds on misty water.','The shore disappears into fog. Birds remain on the water.'],
+  sv:['Snötäckt strand och fåglar på vattnet i dimman.','Stranden försvinner i dimman. Fåglarna är kvar på vattnet.'],
+  ja:['雪に覆われた岸と霧の中の水鳥。','岸は霧に消え、水面に鳥が残る。']
+ };
  return quietHead("Selected work")+`
- <div class="opening"><a class="home-pair" href="#diptychs/${number}" aria-label="${escapeAttr(t('Diptychs')+' · '+homePair.title)}">
- <span class="home-panels">${homePair.images.map((id,i)=>img(id,homePair.title+' · '+(i?'B':'A'))).join('')}</span>
- <span class="home-title" lang="en">${homePair.title} ${arrow}</span></a></div>
+ <div class="opening"><div class="home-panels">${['diptych-4A','diptych-4B'].map((id,i)=>img(id,descriptions[language][i])).join('')}</div></div>
  <p class="home-thought">${t("The familiar and the unfamiliar need not be opposites.")}</p>
  `
 }
