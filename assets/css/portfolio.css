@@ -1200,3 +1200,10 @@ html:lang(ja) .research-editorial .words{line-height:1.85}
  .photo-row .entry-name .arr{align-self:flex-start;margin-top:4px}
  .photo-row:has(>:nth-child(3):last-child) .photo-entry:nth-child(3){width:min(100%,360px);margin:auto}
 }
+
+/* Colour, Japan 2026 */
+.colour-sequence{display:grid;gap:clamp(54px,13svh,148px);margin:clamp(28px,5svh,60px) auto;width:min(100%,112svh,1280px)}
+.colour-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.75%;align-items:start}
+.colour-pair .zoomer{display:block;width:100%;aspect-ratio:3/4;padding:0}
+#main .colour-pair img{display:block;width:100%;height:auto;max-height:none;object-fit:contain}
+@media(max-width:600px){.colour-sequence{width:100%;gap:52px}}

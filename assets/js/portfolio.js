@@ -9,7 +9,7 @@ const researchBranches=[{"id":"vh","title":"Vetenskapens Hus","period":"2007–"
 const japanResearch={"id":"japan","title":"Japan","period":"2026","description":"Swedish–Japanese collaboration in mathematics and science education, including classroom studies, shared workshops and geographical data models.","image":"object-interpretation","caption":"A model in a mathematics workshop, Japan, 2026","project":"contrast","groups":[["Data visualisation",["data"]],["Comparative education",["contrast","steam"]]]};
 const sections={
  photography:[
-  ["Sequences",["japan","berlin","mirror","diptychs","monochrome"]],
+  ["Sequences",["japan","berlin","mirror","diptychs","monochrome","colour"]],
   ["Single photographs",["interactions","lith","tokyo","manana"]],
   ["Published work",["concrete","twenty","early-works"]],
   ["Collaborations & interviews",["landscape","gruppo","smoliansky"]]
@@ -83,6 +83,7 @@ const contents={
  body:[],
  links:[["Model and parts on Printables","https://www.printables.com/model/840048-macrocopy-stand"]]
  },
+ colour:{name:"Colour",note:"Japan, 2026"},
  diptychs:{name:"Diptychs",note:"Four diptychs"},
  interactions:{
   name:"Interactions (lack of)",art:"vue0317",note:"",
@@ -506,7 +507,30 @@ function reflectionsPage(part){
 function indexPage(){
  return quietHead('Index')+`<nav class="jump" aria-label="${t('Jump to section')}">${areas.concat('reflections').map(a=>`<button data-jump="${a}">${t(sectionNames[a]||"Reflections")}</button>`).join('')}</nav><div class="catalog">${areas.map(a=>`<section id="list-${a}" tabindex="-1">${areaLink(a)}${groups(a,false)}${a==='photography'?archiveLink():''}</section>`).join('')}</div><section class="index-reflections" id="list-reflections" tabindex="-1"><h2 class="area-link">${go('#reflections','Reflections')}</h2><ul>${reflectionEntries.map(e=>`<li><a href="#reflections/${e.id}">${reflectionTitle(e)}</a></li>`).join('')}<li><a href="#reflections/published-articles">${t('Published articles')}</a></li></ul></section>`
 }
+const colourPairs=[
+ ['colour-yellow-tiles','colour-blue-arrow'],
+ ['colour-green-leaves','colour-red-leaf']
+];
+const colourLabels=[
+ ['Yellow paving and grey stone beside a wooden fence','Gula plattor och grå sten vid ett trästaket','木塀のそばの黄色い点字ブロックと灰色の石畳'],
+ ['Blue arrow and green curve on asphalt','Blå pil och grön kurva på asfalt','アスファルトの上の青い矢印と緑の曲線'],
+ ['Two green leaves in shallow water','Två gröna blad i grunt vatten','浅い水の中の二枚の緑の葉'],
+ ['A red leaf on grey ground','Ett rött blad på grå mark','灰色の地面に落ちた赤い葉']
+];
+colourPairs.flat().forEach((id,i)=>{
+ const [en,sv,ja]=colourLabels[i];
+ translations[en]=[sv,ja];
+ for(const suffix of i<2?['','-small']:['']){
+  assets[id+suffix]='/assets/images/editorial-v3/'+id+suffix+'.webp';
+  alt[id+suffix]=en;
+ }
+});
+function colourPage(){
+ return `<div class="booktop"><div class="crumb"><a href="#photography">${t('Photography')}</a><span aria-hidden="true">/</span><h1>Colour</h1><span>Japan, 2026</span></div></div>
+ <div class="colour-sequence">${colourPairs.map((pair,i)=>`<div class="colour-pair" id="colour-${i+1}">${pair.map(id=>zoomer(id,'','colour')).join('')}</div>`).join('')}</div>`+sectionReturn('#photography/sequences','Sequences');
+}
 const photoCovers={
+ colour:[colourPairs[0].map(id=>id+'-small'),1.545],
  japan:['1295-29',1.45],berlin:['P1090923m',1.45],mirror:['mirror-2',1.19],
  diptychs:[diptychWorks[0].images,2.06],monochrome:['1229-5',1.44],
  interactions:['vue0317',1.47],lith:['686_22',1.54],tokyo:['P1170250',1.46],manana:['manana',.714],
@@ -525,7 +549,7 @@ function photographyOverview(part){
  return quietHead(sectionNames.photography)+areaPicker('photography')+`<div class="photo-index">
  <nav class="research-page-nav" aria-label="${t('Photography')}">${nav}<a class="photo-archive" href="#archive">${gridMark} ${t('Photographic archive')}</a></nav>
  ${sections.photography.map(([label,ids],i)=>{
- const rows=i===0?[ids.slice(0,2),ids.slice(2)]:[ids];
+ const rows=i===0?[ids.slice(0,3),ids.slice(3)]:[ids];
  return `<section class="photo-chapter" id="photo-${photoTopics[i]}" tabindex="-1">
  <h3>${t(label)}</h3>${rows.map(row=>`<div class="photo-row">${row.map(photoEntry).join('')}</div>`).join('')}</section>`
  }).join('')}
@@ -612,7 +636,7 @@ const singleKeys=Object.keys(contents).filter(k=>contents[k].single);
 const collections=[
  {key:'singles',name:'Single photographs',items:singleKeys.map(id=>({id,title:contents[id].name,image:contents[id].art}))},
  {key:'colour',name:'Digital colour',items:singleKeys.filter(id=>contents[id].digitalColour).map(id=>({id,title:contents[id].name,image:contents[id].art}))},
- {key:'diptychs',name:'Diptychs',items:diptychWorks.map((w,i)=>({id:'diptychs/'+(i+1),title:w.title,image:w.images[0],pair:w.images[1]}))},
+ {key:'diptychs',name:'Diptychs',items:diptychWorks.map((w,i)=>({id:'diptychs/'+(i+1),title:w.title,image:w.images[0],pair:w.images[1]})).concat(colourPairs.map(([image,pair],i)=>({id:'colour/'+(i+1),title:'Colour · '+(i+1),image,pair})))},
  ...Object.keys(book).map(seq=>({key:seq,name:contents[seq].name,items:book[seq].flat().map((img,i)=>({id:seq+'/'+(i+1),image:img,title:seq==='berlin'?berlinCaptions[img]:undefined}))}))
 ].filter(c=>c.items.length);
 const pageSize=12;
@@ -765,7 +789,9 @@ function enlarge(b){
   pics=series.frames.map(f=>f[0]);names=series.frames.map(f=>f[1]);pos=pics.indexOf(k);
   $('#ztitle').textContent=series.title;showLarge();dialog.showModal();document.body.classList.add('in-dialog');return;
  }
- if(set==='ego'){
+ if(set==='colour'){
+ pics=colourPairs.flat();names=pics.map(()=>'');
+ }else if(set==='ego'){
  pics=egoFrames;names=pics.map(id=>alt[id])
  }else if(Object.hasOwn(book,set)){
   pics=book[set].flat().filter(k=>assets[k]);names=pics.map(k=>set==='berlin'?berlinCaptions[k]:'')
@@ -836,6 +862,7 @@ function render(changingLanguage=false){
  else if(route==='archive'){view=archivePage(part,page);title='Photographic archive'}
  else if(route==='about'){view=about();title='About'}
  else if(route==='reflections'){view=reflectionsPage(part);title='Reflections'}
+ else if(route==='colour'){view=colourPage();title='Colour'}
  else if(route==='diptychs'){view=diptychPage(part);title='Diptychs'}
  else if(areas.includes(route)){view=areaPage(route,part,page);title=sectionNames[route]}
  else{
@@ -874,6 +901,7 @@ function render(changingLanguage=false){
    }
   }else window.scrollTo(0,0);
   if(route==='research'&&part&&['vh','japan','touch','contrast','steam','data','bioinformatics','tools','outputs','activity','earlier','pharmaceutical','academic'].includes(part)){const target=document.getElementById('research-'+(part==='japan'?'contrast':part));if(target){target.focus({preventScroll:true});target.scrollIntoView({block:'start'});}}
+  if(route==='colour'&&part==='2')$('#colour-2').scrollIntoView({block:'center'});
   if(route==='early-works'&&part==='series'){
    const grid=document.getElementById('early-series');grid.focus({preventScroll:true});grid.scrollIntoView({block:'start'});
   }
