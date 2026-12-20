@@ -9,9 +9,9 @@ const researchBranches=[{"id":"vh","title":"Vetenskapens Hus","period":"2007–"
 const japanResearch={"id":"japan","title":"Japan","period":"2026","description":"Swedish–Japanese collaboration in mathematics and science education, including classroom studies, shared workshops and geographical data models.","image":"object-interpretation","caption":"A model in a mathematics workshop, Japan, 2026","project":"contrast","groups":[["Data visualisation",["data"]],["Comparative education",["contrast","steam"]]]};
 const sections={
  photography:[
-  ["Sequences",["japan","berlin","mirror","diptychs","monochrome","colour"]],
+  ["Sequences",["japan","berlin","mirror","diptychs","monochrome","colour","early-works"]],
   ["Single photographs",["interactions","lith","tokyo","manana"]],
-  ["Published work",["concrete","twenty","early-works"]],
+  ["Published work",["concrete","twenty"]],
   ["Collaborations & interviews",["landscape","gruppo","smoliansky"]]
  ],
  make:makerBranches.flatMap(b=>b.groups.filter(([,ids])=>ids.length)),
@@ -207,7 +207,7 @@ const contents={
 // Only the selected entries appear on the two overview pages.
 // Additional singles can join the archive by setting single:true on their entry.
 // Entries tagged digitalColour:true also appear in Digital colour.
-for (const [title,keys] of sections.photography) if(["Single photographs","Published work"].includes(title)) for(const k of keys) if(k!=='early-works')contents[k].single=true;
+for (const [title,keys] of sections.photography) if(["Single photographs","Published work"].includes(title)) for(const k of keys) contents[k].single=true;
 for (const c of Object.values(contents)) if(c.single) Object.assign(c,{area:'photography',group:'Single photographs'});
 for(const a of areas)for(const [group,keys] of sections[a])for(const k of keys)Object.assign(contents[k],{area:a,group});
 for(const [,keys] of japanResearch.groups)for(const k of keys)Object.assign(contents[k],{area:'research',group:'Japan'});
@@ -275,7 +275,7 @@ function earlyWorks(){
   return q(language)+(language===lang?'':`<details><summary>${t(lang==='sv'?'Original text in Swedish':'Original text in English')}</summary>${q(lang)}</details>`);
  };
  const heading=(year,name)=>`<h2><span>${year}</span>${name}</h2>`;
- return crumb('photography','Published work')+`<article class="early">
+ return crumb('photography','Sequences')+`<article class="early">
  <h1>${t('Early works')}</h1>
  <a class="to-series" href="#early-works/series">${t('Nine series from Monochromes')} ↓</a>
  <section>${heading('1999','Abeku')}<div>
@@ -298,7 +298,7 @@ function earlyWorks(){
  <p>${t('For the exhibition 12 fotograf(i)er at Galleri Korn, each of us had a page on the website. On mine, La luz de la mañana from Mérida appeared alongside these words.')}</p>
  ${quote('sv','I have always liked pictures, watching them take shape and seeing the world through my own eyes and those of others. Carrying a camera is as natural to me as putting on my shoes.','Jag har alltid gillat bilder, att se dem växa fram och se världen genom mina och andras ögon. Kameran är lika självklar som att ta på sig skorna.','写真が好きだった。像が浮かび上がってくるのを見ること、自分やほかの人の目を通して世界を見ることが。カメラを持つのは、靴を履くのと同じくらい自然なことだ。')}
  ${go('#gruppo',contents.gruppo.meta)}
- </div></section></article>`+sectionReturn('#photography/published','Published work');
+ </div></section></article>`+sectionReturn('#photography/sequences','Sequences');
 }
 
 const supported=['en','sv','ja'];
