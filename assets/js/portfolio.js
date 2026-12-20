@@ -540,30 +540,32 @@ function colourPage(){
  <div class="colour-sequence">${colourPairs.map((pair,i)=>`<div class="colour-pair" id="colour-${i+1}">${pair.map(id=>zoomer(id,'','colour')).join('')}</div>`).join('')}</div>`+sectionReturn('#photography/sequences','Sequences');
 }
 const photoCovers={
- colour:[colourPairs[0].map(id=>id+'-small'),1.545],
- japan:['1295-29',1.45],berlin:['P1090923m',1.45],mirror:['mirror-2',1.19],
- diptychs:[diptychWorks[0].images,2.06],monochrome:['1229-5',1.44],
- interactions:['vue0317',1.47],lith:['686_22',1.54],tokyo:['P1170250',1.46],manana:['manana',.714],
- concrete:['lowlands-concrete-original',1.48],twenty:['aika-203-original',1.41],'early-works':['ego-06',1],
- landscape:['hagkomster-01',1.192],gruppo:['f12-gallery',1.331],smoliansky:['gunnar-smoliansky-anders-blomqvist',1.4]
+ colour:colourPairs[0].map(id=>id+'-small'),
+ japan:'1295-29',berlin:'P1090923m',mirror:'mirror-2',
+ diptychs:diptychWorks[0].images,monochrome:'1229-5',
+ interactions:'vue0317',lith:'686_22',tokyo:'P1170250',manana:'manana',
+ concrete:'lowlands-concrete-original',twenty:'aika-203-original','early-works':'ego-06',
+ landscape:'hagkomster-01',gruppo:'f12-gallery',smoliansky:'gunnar-smoliansky-anders-blomqvist'
 };
+translations['All categories']=['Alla kategorier','すべてのカテゴリー'];
 function photoEntry(id){
- const c=contents[id],[key,ratio]=photoCovers[id],photos=Array.isArray(key)?key:[key];
- return `<a href="#${id}" class="photo-entry" style="--ratio:${ratio}">
- <span class="entry-picture">${photos.map(k=>img(k,alt[k]||c.caption||c.name,!['japan','berlin'].includes(id))).join('')}</span>
- <span class="entry-name"><span>${t(c.name)}</span>${arrow}</span>
- ${c.note?`<span class="entry-note">${t(c.note)}</span>`:''}</a>`
+ const c=contents[id],photos=[].concat(photoCovers[id]);
+ return `<article class="maker-project-row"><a href="#${id}" class="maker-project-main">
+ <span class="maker-project-thumb">${photos.map(k=>img(k,alt[k]||c.caption||c.name,true)).join('')}</span>
+ <span class="maker-project-copy"><strong>${t(c.name)}</strong>${c.note?`<span class="maker-project-note">${t(c.note)}</span>`:''}</span>${arrow}</a></article>`;
 }
 function photographyOverview(part){
- const nav=sections.photography.map(([label],i)=>`<a href="#photography/${photoTopics[i]}" ${part===photoTopics[i]?'aria-current="location"':''}>${t(label)}</a>`).join('');
- return quietHead(sectionNames.photography)+areaPicker('photography')+`<div class="photo-index">
- <nav class="research-page-nav" aria-label="${t('Photography')}">${nav}<a class="photo-archive" href="#archive">${gridMark} ${t('Photographic archive')}</a></nav>
- ${sections.photography.map(([label,ids],i)=>{
- const rows=i===0?[ids.slice(0,3),ids.slice(3)]:[ids];
- return `<section class="photo-chapter" id="photo-${photoTopics[i]}" tabindex="-1">
- <h3>${t(label)}</h3>${rows.map(row=>`<div class="photo-row">${row.map(photoEntry).join('')}</div>`).join('')}</section>`
- }).join('')}
- ${sectionReturn('#photography','Photography')}</div>`;
+ const active=photoTopics.indexOf(part);
+ const nav=sections.photography.map(([label],i)=>`<a href="#photography/${photoTopics[i]}" ${i===active?'aria-current="page"':''}>${t(label)} ${arrow}</a>`).join('');
+ const chapters=sections.photography.map(([label,ids],i)=>active>=0&&i!==active?'':`
+ <section class="maker-directory-branch"><header><h2>${t(label)}</h2></header>
+ ${ids.map(photoEntry).join('')}</section>`).join('');
+ return quietHead(sectionNames.photography)+areaPicker('photography')+`
+ <nav class="maker-directory-nav" aria-label="${t('Photography')}">
+ <a href="#photography" ${active<0?'aria-current="page"':''}>${t('All categories')}</a>${nav}
+ <a href="#archive">${gridMark} ${t('Photographic archive')}</a></nav>
+ <div class="photo-directory maker-directory${active>=0?' maker-directory-single':''}">${chapters}</div>
+ ${sectionReturn('#photography',active>=0?'All categories':'Photography')}`;
 }
 function areaPage(a,part,topicId){
  if(a==='make')return makerOverview(part,topicId);
@@ -881,7 +883,7 @@ function render(changingLanguage=false){
   if(Object.hasOwn(book,route)){
    [mode,frame]=spreadMemory[route]||[(route==='mirror'||route==='berlin'&&matchMedia('(max-width: 760px)').matches)?'single':'spreads',0];
    if(route==='berlin'&&mode==='single'&&!part&&!spreadMemory[route]&&!assets[book.berlin.flat()[frame]]){
-    frame=Math.max(0,book.berlin.flat().indexOf(photoCovers.berlin[0]));
+    frame=Math.max(0,book.berlin.flat().indexOf(photoCovers.berlin));
    }
    if(changingLanguage!==true&&part){
     const all=book[route].flat();
@@ -915,10 +917,6 @@ function render(changingLanguage=false){
   if(route==='colour'&&part==='2')$('#colour-2').scrollIntoView({block:'center'});
   if(route==='early-works'&&part==='series'){
    const grid=document.getElementById('early-series');grid.focus({preventScroll:true});grid.scrollIntoView({block:'start'});
-  }
-  if(route==='photography'&&photoTopics.includes(part)){
-   const group=document.getElementById('photo-'+part);
-   if(group){group.focus({preventScroll:true});group.scrollIntoView({block:'start'});}
   }
   if(route==="about"&&part==="contact"){const target=$("#contact");if(target){target.focus({preventScroll:true});target.scrollIntoView({block:"start"})}}
   const state=history.state;
@@ -956,7 +954,8 @@ document.addEventListener('click',ev=>{
  const sequenceLink=ev.target.closest('a[href^="#"]');
  if(sequenceLink?.hash===location.hash&&(route==='research'||route==='photography')&&!ev.ctrlKey&&!ev.metaKey&&!ev.shiftKey&&ev.button===0){
    const topic=location.hash.split('/')[1];
-   const target=document.getElementById(route==='photography'?'photo-'+topic:'research-'+(topic==='japan'?'contrast':topic));
+   if(route==='photography'){ev.preventDefault();window.scrollTo(0,0);main.focus({preventScroll:true});return}
+   const target=document.getElementById('research-'+(topic==='japan'?'contrast':topic));
    if(target){ev.preventDefault();target.focus({preventScroll:true});target.scrollIntoView({block:'start'});return}
  }
  if(route==="reflections"&&sequenceLink?.hash.startsWith("#reflections/")&&sequenceLink.hash===location.hash&&!ev.ctrlKey&&!ev.metaKey&&!ev.shiftKey&&!ev.altKey&&ev.button===0){
