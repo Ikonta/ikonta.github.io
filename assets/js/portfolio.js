@@ -574,7 +574,7 @@ function areaPage(a,part,topicId){
 }
 Object.assign(assets,{
  'f12-gallery':'/assets/images/editorial-v3/f12-gallery.jpg',
- 'tsukuba-classroom':'/assets/images/japan-learning/tsukuba-classroom.webp',
+ 'school-class':'/assets/images/japan-learning/school-class.webp',
  'stockholm-workshop':'/assets/images/japan-learning/steam-exchange-stockholm.webp',
  'sequence-example':'/assets/images/editorial-v3/sequence-example.svg'
 });
@@ -582,13 +582,13 @@ alt['f12-gallery']='Framed photographs on the floor beside a doorway';
 Object.assign(translations,{
  'Framed photographs on the floor beside a doorway':['Inramade fotografier på golvet intill en dörröppning','戸口のそばの床に置かれた額装写真'],
  'Examining a model in a mathematics workshop in Japan, 2026':['En modell undersöks under en matematikworkshop i Japan, 2026','数学のワークショップで模型を手に取る様子。日本、2026年'],
- 'Tsukuba, Japan, 2026':['Tsukuba, Japan, 2026','つくば、2026年'],
+ 'A school class in Japan, 2026':['En skolklass i Japan, 2026','日本の学校の授業風景、2026年'],
  'Swedish and Japanese students at Vetenskapens Hus, Stockholm, 2026':['Svenska och japanska elever och studenter på Vetenskapens Hus, Stockholm, 2026','ストックホルムのVetenskapens Husで活動するスウェーデンと日本の生徒・学生、2026年'],
  'Illustration of two sequences differing at one position':['Schematisk jämförelse av två sekvenser som skiljer sig åt på en position','1か所が異なる2つの配列の模式図']
 });
 const researchIllustrations={
  touch:['object-interpretation','Examining a model in a mathematics workshop in Japan, 2026'],
- contrast:['tsukuba-classroom','Tsukuba, Japan, 2026'],
+ contrast:['school-class','A school class in Japan, 2026'],
  steam:['stockholm-workshop','Swedish and Japanese students at Vetenskapens Hus, Stockholm, 2026'],
  data:['data-into-objects',contents.data.caption],
  bioinformatics:['sequence-example','Illustration of two sequences differing at one position']
