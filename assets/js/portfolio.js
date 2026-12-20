@@ -423,9 +423,9 @@ function makerProjectRow(id){
 function analogGroup(brief=false){
  const link='<a href="https://www.facebook.com/groups/3dprinting.and.analog.photography" target="_blank" rel="noopener noreferrer" lang="en" style="text-decoration:underline;text-underline-offset:3px;color:var(--ink)">3D printing and analog photography '+external+'</a>';
  const intro={
- en:`I founded the Facebook group ${link} and still serve as an administrator.`,
- sv:`Jag startade Facebookgruppen ${link} och är fortfarande administratör.`,
- ja:`Facebookグループ「${link}」を立ち上げ、今も管理者を務めています。`
+ en:`${brief?"I":"On 27 May 2018, I"} founded the Facebook group ${link} and still serve as an administrator.`,
+ sv:`${brief?"Jag startade":"Den 27 maj 2018 startade jag"} Facebookgruppen ${link} och är fortfarande administratör.`,
+ ja:`${brief?"":"2018年5月27日に"}Facebookグループ「${link}」を立ち上げ、今も管理者を務めています。`
  }[language];
  const size={en:'In December 2026, the private group had nearly 13,000 members.',sv:'I december 2026 hade den privata gruppen närmare 13 000 medlemmar.',ja:'2026年12月時点で、この非公開グループには約1万3千人のメンバーがいました。'}[language];
  return brief?`<p>${intro}</p>`:`<section class="maker-directory-group"><h3>Facebook</h3><p class="meta">${intro} ${size}</p></section>`;
