@@ -554,23 +554,59 @@ function photoEntry(id){
  <span class="maker-project-thumb">${photos.map(k=>img(k,alt[k]||c.caption||c.name,true)).join('')}</span>
  <span class="maker-project-copy"><strong>${t(c.name)}</strong>${c.note?`<span class="maker-project-note">${t(c.note)}</span>`:''}</span>${arrow}</a></article>`;
 }
-function photographyOverview(part){
+const chosen=['japan','berlin','mirror','diptychs','colour','monochrome','early-works'];
+const localTitle=id=>id==='diptychs'?t('Diptychs'):t(contents[id].name);
+const langText=(en,sv,ja)=>({en,sv,ja})[language];
+const overviewName=()=>langText('Selection','Urval','セレクション');
+const urlFor=id=>'#photography/view/'+id;
+const selectionFrames={
+ japan:book.japan,berlin:book.berlin.flat().filter(k=>assets[k]).map(k=>[k]),
+ diptychs:diptychWorks.map(w=>w.images),colour:colourPairs,mirror:book.mirror.flat().map(k=>[k]),
+ monochrome:book.monochrome.flat().map(k=>[k]),'early-works':[egoFrames,...earlySeries.map(r=>r.frames.map(f=>f[0]))]
+};
+const covers=[['1295-29'],['P1090923m'],['mirror-2'],diptychWorks[1].images,photoCovers.colour,['1229-5'],['ego-06']];
+function selectionPage(part,id){
+ const current=part==='view'?chosen.indexOf(id):-1;
+ const option=(hash,label,active)=>`<a href="${hash}" ${active?'aria-current="page"':''}>${label}</a>`;
+ const toggle=`<nav class="chooser" aria-label="${t('Photography')}">${option('#photography',overviewName(),!part||part==='view')}${option('#photography/list',langText('Photo index','Fotoindex','写真一覧'),!!part&&part!=='view')}</nav>`;
+ if(current<0&&part&&part!=='view')return photographyOverview(part,toggle);
+ const link=(key,label)=>`<a href="${urlFor(key)}">${label}</a>`;
+ if(current<0)return quietHead('Photography')+`<div class="selectbar">${areaPicker('photography')}${toggle}</div>
+ <div class="salon">${chosen.map((key,i)=>`<a class="worktile tile-${key}" href="${urlFor(key)}"><span class="tiles">${covers[i].map(k=>img(k,alt[k]||localTitle(key))).join('')}</span><span class="tiletitle">${localTitle(key)}</span></a>`).join('')}</div>
+ <nav class="morework">${go('#photography/list',langText('All works','Alla verk','すべての作品'))}${go('#archive',t('Photographic archive'))}</nav>`;
+ const c=contents[id],previous=chosen[current-1],next=chosen[current+1];
+ const back=`<a href="#photography">${overviewName()}</a>`;
+ const navigation=`<nav class="turns">${previous?link(previous,'← '+localTitle(previous)):'<span></span>'}${back}${next?link(next,localTitle(next)+' →'):'<span></span>'}</nav>`;
+ const intro=`<div class="seriesbar"><a href="#photography">← ${t('Photography')}</a><h1>${localTitle(id)}</h1></div>`;
+ const print=(keys,n)=>{
+ let caption=id==='diptychs'?diptychWorks[n].title:id==='berlin'?berlinCaptions[keys[0]]:id==='early-works'?(n===0?'Ego':earlySeries[n-1].title):'';
+ return `<figure class="mounted"><div class="prints n${keys.length}">${keys.map(k=>zoomer(k,'','selection-'+id)).join('')}</div>${caption?`<figcaption>${caption}</figcaption>`:''}</figure>`
+ };
+ let notes=c.text?.[language]||[];
+ let meta=id==='mirror'?c.festival:id==='berlin'?t(c.exhibition):id==='colour'?'Japan, 2026':id==='early-works'?'1999–2006':'';
+ if(id==='early-works')notes=[t('I started Abeku in Stockholm in January 1999. Each series had its own layout.')];
+ let related=id==='japan'?go('#reflections/a-sense-of-belonging',langText('A sense of belonging','En känsla av tillhörighet','帰属の感覚')):id==='early-works'?go('#early-works',langText('More about Early works','Mer om Early works','初期作品について')):'';
+ return intro+`<article class="viewing v-${id}">${selectionFrames[id].map(print).join('')}</article>
+ ${meta||notes.length||related?`<div class="afterword">${notes.map(x=>`<p>${x}</p>`).join('')}${meta?`<p class="meta">${meta}</p>`:''}${related}</div>`:''}${navigation}`;
+}
+
+function photographyOverview(part,toggle){
  const active=photoTopics.indexOf(part);
  const nav=sections.photography.map(([label],i)=>`<a href="#photography/${photoTopics[i]}" ${i===active?'aria-current="page"':''}>${t(label)} ${arrow}</a>`).join('');
  const chapters=sections.photography.map(([label,ids],i)=>active>=0&&i!==active?'':`
  <section class="maker-directory-branch"><header><h2>${t(label)}</h2></header>
  ${ids.map(photoEntry).join('')}</section>`).join('');
- return quietHead(sectionNames.photography)+areaPicker('photography')+`
+ return quietHead(sectionNames.photography)+`<div class="selectbar">${areaPicker('photography')}${toggle}</div>
  <nav class="maker-directory-nav" aria-label="${t('Photography')}">
- <a href="#photography" ${active<0?'aria-current="page"':''}>${t('All categories')}</a>${nav}
+ <a href="#photography/list" ${active<0?'aria-current="page"':''}>${t('All categories')}</a>${nav}
  <a href="#archive">${gridMark} ${t('Photographic archive')}</a></nav>
  <div class="photo-directory maker-directory${active>=0?' maker-directory-single':''}">${chapters}</div>
- ${sectionReturn('#photography',active>=0?'All categories':'Photography')}`;
+ ${sectionReturn(active>=0?'#photography/list':'#photography',active>=0?'All categories':overviewName())}`;
 }
 function areaPage(a,part,topicId){
  if(a==='make')return makerOverview(part,topicId);
  if(a==='research')return researchOverview(part);
- return photographyOverview(part)
+ return selectionPage(part,topicId)
 }
 Object.assign(assets,{
  'f12-gallery':'/assets/images/editorial-v3/f12-gallery.jpg',
@@ -802,6 +838,14 @@ function enlarge(b){
   pics=series.frames.map(f=>f[0]);names=series.frames.map(f=>f[1]);pos=pics.indexOf(k);
   $('#ztitle').textContent=series.title;showLarge();dialog.showModal();document.body.classList.add('in-dialog');return;
  }
+ if(set?.startsWith('selection-')){
+  const id=set.slice(10);
+  pics=selectionFrames[id].flat();
+  names=pics.map(i=>id==='berlin'?berlinCaptions[i]:id==='early-works'?earlySeries.flatMap(r=>r.frames).find(f=>f[0]===i)?.[1]||'Ego':'');
+  pos=pics.indexOf(k);
+  $('#ztitle').textContent=localTitle(id);
+  showLarge();dialog.showModal();document.body.classList.add('in-dialog');return;
+ }
  if(set==='colour'){
  pics=colourPairs.flat();names=pics.map(()=>'');
  }else if(set==='ego'){
@@ -900,6 +944,7 @@ function render(changingLanguage=false){
  if(c?.group==='Collaborations & interviews')view+=sectionReturn('#photography/collaborations',c.group);
  main.dataset.page=route;main.innerHTML=view;
  if(route==='reflections')initReflectionVideos();
+ if(route==='photography'&&part==='view'&&chosen.includes(page))title=localTitle(page);
  document.title=route==='work'?'Anders Blomqvist':t(title)+' — Anders Blomqvist';
  document.querySelectorAll('.mast nav a').forEach(x=>{x.removeAttribute('aria-current');if(x.hash==='#'+route||x.hash==='#'+(c?.area|| (route==="archive"?"photography":"")))x.setAttribute('aria-current','page')});
  if(Object.hasOwn(book,route))drawBook();
