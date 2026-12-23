@@ -552,7 +552,7 @@ function photoEntry(id){
  const c=contents[id],photos=[].concat(photoCovers[id]);
  return `<article class="maker-project-row"><a href="#${id}" class="maker-project-main">
  <span class="maker-project-thumb">${photos.map(k=>img(k,alt[k]||c.caption||c.name,true)).join('')}</span>
- <span class="maker-project-copy"><strong>${t(c.name)}</strong>${c.note?`<span class="maker-project-note">${t(c.note)}</span>`:''}</span>${arrow}</a></article>`;
+ <span class="maker-project-copy"><strong>${t(c.name)}</strong>${c.note?`<span class="maker-project-note">${id==='landscape'?'Joakim Sebring · ':''}${t(c.note)}</span>`:''}</span>${arrow}</a></article>`;
 }
 const chosen=['japan','berlin','mirror','diptychs','colour','monochrome','early-works'];
 const localTitle=id=>id==='diptychs'?t('Diptychs'):t(contents[id].name);
@@ -946,7 +946,8 @@ function render(changingLanguage=false){
  if(route==='reflections')initReflectionVideos();
  if(route==='photography'&&part==='view'&&chosen.includes(page))title=localTitle(page);
  document.title=route==='work'?'Anders Blomqvist':t(title)+' — Anders Blomqvist';
- document.querySelectorAll('.mast nav a').forEach(x=>{x.removeAttribute('aria-current');if(x.hash==='#'+route||x.hash==='#'+(c?.area|| (route==="archive"?"photography":"")))x.setAttribute('aria-current','page')});
+ syncSection(c?.area||(route==='archive'?'photography':route));
+ document.querySelectorAll('.mast nav > a').forEach(x=>{x.removeAttribute('aria-current');if(x.hash==='#'+route||x.hash==='#'+(c?.area|| (route==="archive"?"photography":"")))x.setAttribute('aria-current','page')});
  if(Object.hasOwn(book,route))drawBook();
  if($('.reflection'))initReflection();
  if(changingLanguage!==true){
@@ -974,7 +975,72 @@ function render(changingLanguage=false){
 /* Compact navigation at narrow widths and on touch devices. */
 const mastMenu=$('.mast'), menuToggle=$('#menu-toggle');
 const compactMenu=matchMedia('(max-width: 1120px), (pointer: coarse) and (max-width: 1400px)');
+/* Section disclosures use ordinary links, including an explicit overview. */
+const sectionNav=$('#site-navigation');
+function menuContents(key){
+ const link=(hash,title)=>`<a href="${hash}"${location.hash===hash?' aria-current="page"':''}>${title}</a>`;
+ const group=(title,links)=>`<div class="directory-set"><h3>${t(title)}</h3>${links.join('')}</div>`;
+ const project=id=>link('#'+id,t(contents[id].name));
+ const column=(...sets)=>'<div>'+sets.join('')+'</div>';
+ let top,cols;
+ if(key==='photography'){
+  const photo=i=>{
+   const [label,ids]=sections.photography[i];
+   return group(label,(i===0?chosen:ids).map(id=>id==='landscape'?link('#landscape','Joakim Sebring<small>'+t(contents[id].name)+'</small>'):i===0?link(urlFor(id),localTitle(id)):project(id)));
+  };
+  top=[link('#photography',overviewName()),link('#photography/list',langText('Photo index','Fotoindex','写真一覧')),link('#archive',t('Photographic archive'))];
+  cols=[column(photo(3)),column(photo(0)),column(photo(1),photo(2))];
+ }else if(key==='make'){
+  const branches=activeMakerBranches();
+  top=[link('#make',t('All projects')),...branches.map(b=>link('#make/'+b.id,t(b.title)))];
+  const sets=branches.flatMap(b=>b.groups.filter(([,ids])=>ids.length).map(([name,ids])=>group(name,ids.map(project))));
+  cols=[column(sets[0]),column(...sets.slice(1,3)),column(...sets.slice(3))];
+ }else{
+  const section=(id,title)=>link('#research/'+id,t(title||contents[id].name));
+  top=[link('#research',t('Research overview')),section('outputs','Research outputs'),section('activity','Recent activity')];
+  cols=[group('Current research',[section('touch'),section('contrast',langText('Japan · Learning through contrast','Japan · Lärande genom kontrast','日本 · 対比から学ぶ')),section('steam'),section('bioinformatics')]),
+   column(group('Vetenskapens Hus',[section('vh',contents['vh-development'].name)]),group('Tools and results',[section('tools','Interactive data models'),section('data')])),
+   group('Earlier research',[section('pharmaceutical','Drug discovery at Medivir'),section('academic','Neuropeptide Y and the Y1 receptor')])];
+ }
+ return '<div class="directory-top">'+top.join('')+'</div><div class="directory-columns">'+cols.join('')+'</div>';
+}
+let expandedSection=null;
+function hideSection(restore=false){
+ if(!expandedSection)return;
+ const btn=expandedSection;
+ expandedSection=null;
+ btn.setAttribute('aria-expanded','false');
+ btn.nextElementSibling.hidden=true;
+ if(restore)btn.focus({preventScroll:true});
+}
+for(const a of [...sectionNav.querySelectorAll('a')].slice(0,3)){
+ const key=a.hash.slice(1),wrap=document.createElement('div'),btn=document.createElement('button'),panel=document.createElement('div');
+ wrap.className='directory';
+ btn.type='button';btn.className='directory-toggle';btn.dataset.ui=a.dataset.ui;
+ btn.textContent=a.textContent;btn.id='toggle-'+key;btn.setAttribute('aria-expanded','false');
+ panel.hidden=true;panel.id='directory-'+key;panel.className='directory-panel';
+ btn.setAttribute('aria-controls',panel.id);
+ panel.setAttribute('aria-labelledby',btn.id);panel.setAttribute('role','group');
+ a.replaceWith(wrap);wrap.append(btn,panel);
+ function openSection(){
+  hideSection();panel.innerHTML=menuContents(key);
+  panel.hidden=false;expandedSection=btn;btn.setAttribute('aria-expanded','true');
+  panel.scrollTop=0;
+  if(compactMenu.matches&&btn.getBoundingClientRect().top<0)btn.scrollIntoView({block:'start'});
+ }
+ btn.addEventListener('click',()=>expandedSection===btn?hideSection():openSection());
+ btn.addEventListener('keydown',e=>{
+  if(e.key==='ArrowDown'){e.preventDefault();openSection();panel.querySelector('a').focus()}
+ });
+}
+function syncSection(key){
+ sectionNav.querySelectorAll('.directory-toggle').forEach(btn=>btn.classList.toggle('is-here',btn.id==='toggle-'+key));
+}
+document.addEventListener('click',e=>{if(expandedSection&&!expandedSection.parentNode.contains(e.target))hideSection()});
+document.addEventListener('focusin',e=>{if(expandedSection&&!(compactMenu.matches?sectionNav:expandedSection.parentNode).contains(e.target))hideSection()});
+
 function setMenu(open,restoreFocus=false){
+ if(!open)hideSection();
  const expanded=Boolean(open&&compactMenu.matches);
  mastMenu.classList.toggle('menu-open',expanded);
  menuToggle.setAttribute('aria-expanded',String(expanded));
@@ -1019,6 +1085,7 @@ document.addEventListener('click',ev=>{
  if(b.dataset.zoom)enlarge(b)
 });
 document.addEventListener('keydown',ev=>{
+ if(ev.key==='Escape'&&expandedSection){ev.preventDefault();hideSection(true);return}
  if(ev.key==='Escape'&&mastMenu.classList.contains('menu-open')&&!dialog.open){ev.preventDefault();setMenu(false,true);return}
  if(ev.ctrlKey||ev.altKey||ev.metaKey||ev.shiftKey)return;
  if(ev.target.closest("input,textarea,select,[contenteditable=true],.mast,.foot,.maker-branch-nav,.topic-siblings"))return;
