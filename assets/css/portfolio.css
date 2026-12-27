@@ -1268,3 +1268,9 @@ main[data-page="photography"] .morework{flex-wrap:wrap}
 .habitat-photos img{display:block;width:100%;height:auto;max-height:none;object-fit:contain}
 .habitat-works figcaption{margin-top:.5rem}
 @media(max-width:600px){.habitat-photos{grid-template-columns:1fr}}
+
+/* Slideshow documentation, preserving the complete supplied frame. */
+.exhibition-document{grid-area:auto;margin:1.2rem 0 1.5rem;width:100%;max-width:100%}
+.exhibition-document .zoomer{display:block;width:100%;margin:0;padding:0}
+.exhibition-document img{display:block;width:100%;height:auto;max-height:none;object-fit:contain}
+.exhibition-document figcaption{margin-top:.5rem}
