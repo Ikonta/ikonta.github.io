@@ -1260,3 +1260,11 @@ html:lang(ja) .research-editorial .words{line-height:1.85}
 .exhibition-list li{padding:.65rem 0;border-bottom:1px solid var(--line);line-height:1.55}
 .exhibition-list li a{text-decoration:underline;text-underline-offset:3px}
 main[data-page="photography"] .morework{flex-wrap:wrap}
+
+/* Habitat: show the complete pinhole negatives without cropping. */
+.habitat-works{margin:1.2rem 0 1.5rem;grid-area:auto;max-width:100%}
+.habitat-photos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-items:start}
+.habitat-photos .zoomer{display:block;width:100%;margin:0;padding:0}
+.habitat-photos img{display:block;width:100%;height:auto;max-height:none;object-fit:contain}
+.habitat-works figcaption{margin-top:.5rem}
+@media(max-width:600px){.habitat-photos{grid-template-columns:1fr}}
