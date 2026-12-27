@@ -515,7 +515,7 @@ function reflectionsPage(part){
  <div class="reflections-stream">${pager()}${reflectionEntries.filter(e=>e.id===selected).map(e=>`<article id="ref-${e.id}" tabindex="-1" class="reflection-entry"><header><p class="meta">${e.date?reflectionDate(e)+' · ':''}${t(e.topic)}</p><h2>${reflectionTitle(e)}</h2></header>${reflectionImages(e)}${reflectionVideos(e)}${reflectionPoem(e)}${e.paragraphs[language].map(p=>`<p>${p}</p>`).join('')}${e.refs.length?`<div class="reflection-references"><h3>${t("Reading")}</h3>${e.refs.map(r=>`<p>${r}</p>`).join('')}</div>`:''}${reflectionShare(e)}</article>`).join('')}${selected==='published-articles'?publishedArticlesSection():pager(true)}</div></div>`
 }
 function indexPage(){
- return quietHead('Index')+`<nav class="jump" aria-label="${t('Jump to section')}">${areas.concat('reflections').map(a=>`<button data-jump="${a}">${t(sectionNames[a]||"Reflections")}</button>`).join('')}</nav><div class="catalog">${areas.map(a=>`<section id="list-${a}" tabindex="-1">${areaLink(a)}${groups(a,false)}${a==='photography'?archiveLink():''}</section>`).join('')}</div><section class="index-reflections" id="list-reflections" tabindex="-1"><h2 class="area-link">${go('#reflections','Reflections')}</h2><ul>${reflectionEntries.map(e=>`<li><a href="#reflections/${e.id}">${reflectionTitle(e)}</a></li>`).join('')}<li><a href="#reflections/published-articles">${t('Published articles')}</a></li></ul></section>`
+ return quietHead('Index')+`<nav class="jump" aria-label="${t('Jump to section')}">${areas.concat('reflections').map(a=>`<button data-jump="${a}">${t(sectionNames[a]||"Reflections")}</button>`).join('')}</nav><div class="catalog">${areas.map(a=>`<section id="list-${a}" tabindex="-1">${areaLink(a)}${groups(a,false)}${a==='photography'?archiveLink()+go('#photography/exhibitions','Exhibitions'):''}</section>`).join('')}</div><section class="index-reflections" id="list-reflections" tabindex="-1"><h2 class="area-link">${go('#reflections','Reflections')}</h2><ul>${reflectionEntries.map(e=>`<li><a href="#reflections/${e.id}">${reflectionTitle(e)}</a></li>`).join('')}<li><a href="#reflections/published-articles">${t('Published articles')}</a></li></ul></section>`
 }
 const colourPairs=[
  ['colour-yellow-tiles','colour-blue-arrow'],
@@ -565,7 +565,31 @@ const selectionFrames={
  monochrome:book.monochrome.flat().map(k=>[k]),'early-works':[egoFrames,...earlySeries.map(r=>r.frames.map(f=>f[0]))]
 };
 const covers=[['1295-29'],['P1090923m'],['mirror-2'],diptychWorks[1].images,photoCovers.colour,['1229-5'],['ego-06']];
+
+/* Photographic background and exhibition record. Titles retain their original wording. */
+const exhibitionRows=[[2025,"NJ Pinhole Club Exhibition – Slideshow","Unique Photo, Philadelphia, USA","Unique Photo, Philadelphia, USA","Unique Photo、フィラデルフィア、米国"],[2024,"Summan av tiden","Galleri Sandelin, Stockholm, Sweden","Galleri Sandelin, Stockholm","Galleri Sandelin、ストックホルム、スウェーデン"],[2024,"Pavlovka Pinhole Fest – Habitat","Kyiv, Ukraine","Kyiv, Ukraina","キーウ、ウクライナ"],[2023,"ToyCamera","Galleri Sandelin, Sweden","Galleri Sandelin, Sverige","Galleri Sandelin、スウェーデン"],[2023,"Pavlovka Pinhole Fest – The Mirror","Kyiv, Ukraine","Kyiv, Ukraina","キーウ、ウクライナ"],[2023,"Planket","Stockholm","Stockholm","ストックホルム"],[2022,"Planket 40 år","Stockholm","Stockholm","ストックホルム"],[2022,"Pavlovka Pinhole Fest","Kyiv, Ukraine","Kyiv, Ukraina","キーウ、ウクライナ"],[2009,"Fotokompaniet","Gothenburg, Sweden","Göteborg","ヨーテボリ、スウェーデン"],[2006,"F12 / 12 fotograf(i)er","Galleri Korn, Stockholm","Galleri Korn, Stockholm","Galleri Korn、ストックホルム"],[2002,"ToyCamera","Tarzana, California, USA","Tarzana, Kalifornien, USA","ターザナ、カリフォルニア州、米国"],[1994,"Fotoplanket","Uppsala","Uppsala","ウプサラ"],[1994,"Nyfiken","Uppsala Library","Uppsala bibliotek","ウプサラ図書館"],[1993,"Kaffe","Upplandsmuseet, Uppsala","Upplandsmuseet, Uppsala","Upplandsmuseet、ウプサラ"],[1986,"Fotoplanket","Uppsala","Uppsala","ウプサラ"],[1984,"Planket","Sandviken","Sandviken","サンドヴィーケン"]];
+Object.assign(translations,{"Exhibitions":["Utställningar","展覧会"],"Photographic background":["Fotografisk bakgrund","写真活動の背景"],"Earlier exhibition notes":["Tidigare utställningstexter","過去の展覧会ノート"],"Participation confirmed; presentation not yet verified.":["Deltagandet är bekräftat av arrangören; själva visningen är ännu inte verifierad.","主催者による参加確認済み。実際の展示は未確認。"],"Photograph · Abandoned (Philadelphia, 2025)":["Fotografi · Abandoned (Philadelphia, 2025)","写真 · Abandoned（フィラデルフィア、2025年）"],"Exhibition notes · The Mirror":["Utställningstext · The Mirror","展覧会ノート · The Mirror"],"Exhibition history, including invited, fee-based and open-submission presentations. Inclusion does not imply jury selection.":["Utställningshistorik som omfattar personliga inbjudningar, deltagande mot avgift och öppna bidrag. Listan innebär inte att deltagandet genomgående varit jurybedömt.","招待、参加費を伴う出展、公募による発表を含む展覧会歴。すべてが審査による選出であったことを意味するものではありません。"],"NJ Pinhole Club slideshow (YouTube)":["NJ Pinhole Clubs bildspel (YouTube)","NJ Pinhole Club スライドショー（YouTube）"],"Catalogue · The New West (2008)":["Förlagskatalog · The New West (2008)","出版社カタログ · The New West（2008年）"],"Despair":["Förtvivlan","絶望"],"Grief":["Sorg","悲しみ"],"Hope":["Hopp","希望"],"Selected photographic work":["Utvalda fotografier","写真作品セレクション"],"Abandoned was photographed on film with PiCa135, a pinhole camera I designed and 3D-printed. It was included in the 2025 NJ Pinhole Club slideshow alongside all submitted images.":["Abandoned fotograferades analogt med PiCa135, en hålkamera som jag själv konstruerat och 3D-printat. Bilden visades i NJ Pinhole Clubs bildspel 2025 tillsammans med samtliga inkomna bidrag.","Abandoned は、自作の3Dプリント製ピンホールカメラ PiCa135 でフィルム撮影した作品。2025年の NJ Pinhole Club のスライドショーで、全応募作品とともに上映された。"]});
+contents.mirror.text={"en":["Summary of the 2023 artist statement: Pinhole photography slows the pace of walking in nature. Thoughts about work and everyday life gradually give way to sensory impressions. Looking at the photographs years later can bring back something of the photographer’s state of mind at the time."],"sv":["Sammanfattning av utställningstexten från 2023: Hålkamerafotografin sänker tempot under vandringar i naturen. Tankar på arbete och vardagsliv får gradvis ge plats åt sinnesintrycken. När fotografierna betraktas flera år senare kan något av fotografens dåvarande sinnesstämning återupplevas."],"ja":["2023年の作家ステートメントの要約：自然の中を歩きながらピンホールカメラで撮影すると、歩みがゆっくりになる。仕事や日常の思いは次第に感覚を通して得られる印象に取って代わられる。数年後に写真を見返すと、撮影時の心の状態の一端がよみがえることがある。"]};
+contents.pica.body.push("Abandoned was photographed on film with PiCa135, a pinhole camera I designed and 3D-printed. It was included in the 2025 NJ Pinhole Club slideshow alongside all submitted images.");
+contents.pica.links.splice(2,0,["Photograph · Abandoned (Philadelphia, 2025)","#photography/exhibitions/abandoned"]);
+function exhibitionPage(detail){
+ const placeIndex={en:2,sv:3,ja:4}[language];
+ const text=(en,sv,ja)=>langText(en,sv,ja);
+ const record=exhibitionRows.filter(r=>!detail||detail!=='abandoned'||r[0]===2025).map(r=>{
+  const link=r[0]===2025?'#photography/exhibitions/abandoned':r[0]===2006?'#gruppo':r[1]==='Summan av tiden'?'#berlin':r[1].endsWith('The Mirror')?'#mirror':null;
+  const title=link?'<a href="'+link+'">'+r[1]+'</a>':r[1];
+  return '<li><strong>'+r[0]+'</strong> · '+title+'<br><span class="meta">'+r[placeIndex]+'</span>'+(r[1].endsWith('Habitat')?'<br><small>'+t('Participation confirmed; presentation not yet verified.')+'</small>':'')+'</li>';
+ }).join('');
+ const abandoned='<section><h2>Abandoned · 2025</h2><p>'+t(contents.pica.body.at(-1))+'</p>'+ways([['NJ Pinhole Club slideshow (YouTube)','https://youtu.be/Or-YtdKjpkY'],['Camera · PiCa135','#pica']])+'</section>';
+ return crumb('photography','Exhibitions')+'<article class="article no-image"><header><h1>'+t('Exhibitions')+'</h1></header><div class="words">'+(detail==='abandoned'?abandoned:(
+ '<section><h2>'+t('Photographic background')+'</h2><p>'+text('I am self-taught and developed my first Tri-X roll in 1977. I work with both film and digital photography, and have a particular interest in the analogue image. I initiated the Gruppo F photographic collective in the 2000s and develop my own photographic tools and cameras, including 3D-printed designs.','Jag är självlärd och framkallade min första Tri-X-rulle 1977. Jag arbetar både analogt och digitalt, med ett särskilt intresse för det analoga uttrycket. Jag tog initiativ till fotografkollektivet Gruppo F under 2000-talet och utvecklar egna fotografiska verktyg och kameror, bland annat med 3D-utskrift.','独学で写真を学び、1977年に初めてTri-Xフィルムを現像した。フィルムとデジタルの両方で撮影し、特にアナログ写真の表現に関心がある。2000年代に写真家グループ Gruppo F を立ち上げ、3Dプリントなどを用いて独自の撮影機材やカメラを開発している。')+'</p>'+analogGroup(true)+ways([['F12 / Gruppo F','#gruppo'],['Camera · PiCa135','#pica']])+'<blockquote lang="en">“No place is boring, if you’ve had a good night’s sleep and have a pocket full of unexposed film.”</blockquote><p class="meta">— Robert Adams · '+out('https://ep.turbifycdn.com/ty/cdn/artbook/DAPSpring2008Catalog.pdf#page=18','Catalogue · The New West (2008)')+'</p></section>'+
+ '<section><h2>'+t('Exhibitions')+'</h2><p>'+t('Exhibition history, including invited, fee-based and open-submission presentations. Inclusion does not imply jury selection.')+'</p><ul class="exhibition-list">'+record+'</ul><p>'+text('Tarzana (2002): personal invitation. Kyiv (2022–2024): international pinhole festival with a participation fee. Contact with curator Yuliia Belska.','Tarzana (2002): personlig inbjudan. Kyiv (2022–2024): internationell hålkamerafestival med deltagaravgift. Kontakt med kurator Yuliia Belska.','ターザナ（2002年）：個人的な招待。キーウ（2022〜2024年）：参加費を伴う国際ピンホール写真祭。キュレーターの Yuliia Belska と連絡を取った。')+'</p></section>'+abandoned+
+ '<section><h2>'+t('Earlier exhibition notes')+'</h2><h3>Pavlovka · 2022</h3><p>'+text('Three photographs formed an emotional progression against the background of the war in Ukraine.','Tre fotografier bildade en emotionell progression mot bakgrund av kriget i Ukraina.','ウクライナでの戦争を背景に、3点の写真が感情の移り変わりを表現した。')+'</p><p><em>Abandoned</em> · '+t('Despair')+'<br><em>Road</em> · '+t('Grief')+'<br><em>Spring</em> · '+t('Hope')+'</p><h3>Pavlovka · The Mirror · 2023</h3><p>'+contents.mirror.text[language][0]+'</p>'+ways([['The Mirror','#mirror']])+'<h3>Pavlovka · Habitat · 2024</h3><p class="meta">'+t('Participation confirmed; presentation not yet verified.')+'</p><p lang="en">Low branches whisper,<br>Shelter, water, life they bring—<br>Nature cradles home.</p></section>'
+ ))+'</div></article>'+sectionReturn(detail==='abandoned'?'#photography/exhibitions':'#photography',detail==='abandoned'?'Exhibitions':'Photography');
+}
+
 function selectionPage(part,id){
+ if(part==='exhibitions')return exhibitionPage(id);
  const current=part==='view'?chosen.indexOf(id):-1;
  const option=(hash,label,active)=>`<a href="${hash}" ${active?'aria-current="page"':''}>${label}</a>`;
  const toggle=`<nav class="chooser" aria-label="${t('Photography')}">${option('#photography',overviewName(),!part||part==='view')}${option('#photography/list',langText('Photo index','Fotoindex','写真一覧'),!!part&&part!=='view')}</nav>`;
@@ -573,7 +597,7 @@ function selectionPage(part,id){
  const link=(key,label)=>`<a href="${urlFor(key)}">${label}</a>`;
  if(current<0)return quietHead('Photography')+`<div class="selectbar">${areaPicker('photography')}${toggle}</div>
  <div class="salon">${chosen.map((key,i)=>`<a class="worktile tile-${key}" href="${urlFor(key)}"><span class="tiles">${covers[i].map(k=>img(k,alt[k]||localTitle(key))).join('')}</span><span class="tiletitle">${localTitle(key)}</span></a>`).join('')}</div>
- <nav class="morework">${go('#photography/list',langText('All works','Alla verk','すべての作品'))}${go('#archive',t('Photographic archive'))}</nav>`;
+ <nav class="morework">${go('#photography/list',langText('All works','Alla verk','すべての作品'))}${go('#archive',t('Photographic archive'))}${go('#photography/exhibitions','Exhibitions')}</nav>`;
  const c=contents[id],previous=chosen[current-1],next=chosen[current+1];
  const back=`<a href="#photography">${overviewName()}</a>`;
  const navigation=`<nav class="turns">${previous?link(previous,'← '+localTitle(previous)):'<span></span>'}${back}${next?link(next,localTitle(next)+' →'):'<span></span>'}</nav>`;
@@ -585,7 +609,7 @@ function selectionPage(part,id){
  let notes=c.text?.[language]||[];
  let meta=id==='mirror'?c.festival:id==='berlin'?t(c.exhibition):id==='colour'?'Japan, 2026':id==='early-works'?'1999–2006':'';
  if(id==='early-works')notes=[t('I started Abeku in Stockholm in January 1999. Each series had its own layout.')];
- let related=id==='japan'?go('#reflections/a-sense-of-belonging',langText('A sense of belonging','En känsla av tillhörighet','帰属の感覚')):id==='early-works'?go('#early-works',langText('More about Early works','Mer om Early works','初期作品について')):'';
+ let related=id==='japan'?go('#reflections/a-sense-of-belonging',langText('A sense of belonging','En känsla av tillhörighet','帰属の感覚')):id==='early-works'?go('#early-works',langText('More about Early works','Mer om Early works','初期作品について')):id==='mirror'?go('#photography/exhibitions','Exhibition notes · The Mirror'):'';
  return intro+`<article class="viewing v-${id}">${selectionFrames[id].map(print).join('')}</article>
  ${meta||notes.length||related?`<div class="afterword">${notes.map(x=>`<p>${x}</p>`).join('')}${meta?`<p class="meta">${meta}</p>`:''}${related}</div>`:''}${navigation}`;
 }
@@ -599,7 +623,7 @@ function photographyOverview(part,toggle){
  return quietHead(sectionNames.photography)+`<div class="selectbar">${areaPicker('photography')}${toggle}</div>
  <nav class="maker-directory-nav" aria-label="${t('Photography')}">
  <a href="#photography/list" ${active<0?'aria-current="page"':''}>${t('All categories')}</a>${nav}
- <a href="#archive">${gridMark} ${t('Photographic archive')}</a></nav>
+ <a href="#archive">${gridMark} ${t('Photographic archive')}</a><a href="#photography/exhibitions">${t('Exhibitions')} ${arrow}</a></nav>
  <div class="photo-directory maker-directory${active>=0?' maker-directory-single':''}">${chapters}</div>
  ${sectionReturn(active>=0?'#photography/list':'#photography',active>=0?'All categories':overviewName())}`;
 }
@@ -756,6 +780,7 @@ function about(){
  return `<article class="about no-image article"><header><h1>Anders Blomqvist</h1><p class="meta">${t("Based in Stockholm.")}</p></header>
  <div class="words"><p>${t("I have been taking photographs since 1977 and am self-taught. Photography helps me notice things I might otherwise overlook. Images, research findings and experiences can take on new meanings over time.")}</p>
  ${analogGroup(true)}
+ ${ways([['Exhibitions','#photography/exhibitions']])}
  <p>${t("My professional life has spanned medical research, pharmaceutical development and science education. I now work at Vetenskapens Hus in Stockholm, and in recent years I have taken a particular interest in how Swedish and Japanese teaching cultures meet.")}</p>
  <p>${t("I value simplicity, precision and attention to detail. The unassuming deserves as much care as the remarkable.")}</p>
  <section class="about-contact" id="contact" tabindex="-1"><h2>${t("Contact")}</h2><nav aria-label="${t("Contact")}">${out("https://www.linkedin.com/in/andersblomqvist/","General enquiries via LinkedIn")}${out("https://www.kth.se/profile/anblomq","Professional enquiries via KTH")}</nav></section>
@@ -788,7 +813,7 @@ function bookPage(){
  ${c.text?noteButton():''}
  <div class="pager"><button data-back aria-label="${t('Previous')}">${arrow}</button><span id="count" aria-live="polite"></span><button data-next aria-label="${t('Next')}">${arrow}</button></div></div>
  ${c.exhibition?`<p class="sequence-exhibition">${t(c.exhibition)}<br>${t("Lith prints. Reproductions of the original prints will replace the current images.")}</p>`:''}
- ${route==='mirror'?`<div class="mirror-poem" lang="en">${mirrorPoem.map(line=>`<span>${line}</span>`).join('')}</div><p class="mirror-festival">${out(c.festivalLink,c.festival)}</p>`:''}
+ ${route==='mirror'?`<div class="mirror-poem" lang="en">${mirrorPoem.map(line=>`<span>${line}</span>`).join('')}</div><p class="mirror-festival">${out(c.festivalLink,c.festival)} · ${go('#photography/exhibitions','Exhibition notes · The Mirror')}</p>`:''}
  ${c.text?notePanel():''}</article>`
 }
 function drawBook(){
@@ -945,6 +970,7 @@ function render(changingLanguage=false){
  main.dataset.page=route;main.innerHTML=view;
  if(route==='reflections')initReflectionVideos();
  if(route==='photography'&&part==='view'&&chosen.includes(page))title=localTitle(page);
+ if(route==='photography'&&part==='exhibitions')title=page==='abandoned'?'Abandoned':'Exhibitions';
  document.title=route==='work'?'Anders Blomqvist':t(title)+' — Anders Blomqvist';
  syncSection(c?.area||(route==='archive'?'photography':route));
  document.querySelectorAll('.mast nav > a').forEach(x=>{x.removeAttribute('aria-current');if(x.hash==='#'+route||x.hash==='#'+(c?.area|| (route==="archive"?"photography":"")))x.setAttribute('aria-current','page')});
@@ -988,7 +1014,7 @@ function menuContents(key){
    const [label,ids]=sections.photography[i];
    return group(label,(i===0?chosen:ids).map(id=>id==='landscape'?link('#landscape','Joakim Sebring<small>'+t(contents[id].name)+'</small>'):i===0?link(urlFor(id),localTitle(id)):project(id)));
   };
-  top=[link('#photography',overviewName()),link('#photography/list',langText('Photo index','Fotoindex','写真一覧')),link('#archive',t('Photographic archive'))];
+  top=[link('#photography',overviewName()),link('#photography/list',langText('Photo index','Fotoindex','写真一覧')),link('#archive',t('Photographic archive')),link('#photography/exhibitions',t('Exhibitions'))];
   cols=[column(photo(3)),column(photo(0)),column(photo(1),photo(2))];
  }else if(key==='make'){
   const branches=activeMakerBranches();

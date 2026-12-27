@@ -1254,3 +1254,9 @@ html:lang(ja) .research-editorial .words{line-height:1.85}
  .directory-set h3{margin:16px 0 3px}
  .directory-top{display:block}
 }
+
+/* Exhibition record: retain the existing article grid and typography. */
+.exhibition-list{list-style:none;padding:0;margin:1.25rem 0 1.75rem}
+.exhibition-list li{padding:.65rem 0;border-bottom:1px solid var(--line);line-height:1.55}
+.exhibition-list li a{text-decoration:underline;text-underline-offset:3px}
+main[data-page="photography"] .morework{flex-wrap:wrap}
