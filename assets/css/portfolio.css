@@ -1287,3 +1287,15 @@ main[data-page="photography"] .morework{flex-wrap:wrap}
  #main .research-editorial [id^="research-"],#main #early-series{scroll-margin-top:60px}
 }
 .home-panels img.home-kamakura{max-width:100%;width:100%;height:100%;object-fit:contain}
+
+/* A white print edge, scaled down for small reproductions. */
+#main img, #zframe img {
+  --frame: clamp(5px, .75vw, 11px);
+  padding: var(--frame);
+  background: linear-gradient(white,white) center / var(--mat-size,100% 100%) no-repeat;
+}
+#main :is(.tiles,.diptych-pair,.home-panels,.prints.n2,.prints.n3,.early-row,.reflection-diptych) img {
+  --frame: clamp(3px,.5vw,7px);
+}
+#main .home-panels img.home-kamakura { --frame: clamp(5px,.75vw,11px) }
+#main :is(.thumb,.maker-project-thumb,.diptych-thumb) img { --frame: 2px }

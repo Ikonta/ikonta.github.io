@@ -1183,3 +1183,29 @@ document.addEventListener('touchend',ev=>{
 refreshChrome();
 render();
 
+// Match the mat to the actual print when object-fit leaves space in its slot.
+function sizePrintMat(image, width, height){
+ if(!image.naturalWidth || !width || !height)return;
+ const aspect=image.naturalWidth/image.naturalHeight;
+ const dx=Math.max(0,width-height*aspect);
+ const dy=Math.max(0,height-width/aspect);
+ if(Math.max(dx,dy)<1 || getComputedStyle(image).objectFit!=='contain'){
+  image.style.removeProperty('--mat-size');
+  return;
+ }
+ image.style.setProperty('--mat-size',`calc(100% - ${dx}px) calc(100% - ${dy}px)`);
+}
+if('ResizeObserver' in window){
+ const mats=new ResizeObserver(entries=>{
+  for(const {target,contentRect} of entries)sizePrintMat(target,contentRect.width,contentRect.height);
+ });
+ const watchPrint=image=>{
+  if(!image.matches('#main img, #zframe img'))return;
+  mats.unobserve(image);
+  mats.observe(image);
+ };
+ document.addEventListener('load',event=>{
+  if(event.target instanceof HTMLImageElement)watchPrint(event.target);
+ },true);
+ document.querySelectorAll('#main img, #zframe img').forEach(watchPrint);
+}
