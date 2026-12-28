@@ -1007,18 +1007,16 @@ function render(changingLanguage=false){
 /* Compact navigation at narrow widths and on touch devices. */
 const mastMenu=$('.mast'), menuToggle=$('#menu-toggle');
 const compactMenu=matchMedia('(max-width: 1120px), (pointer: coarse) and (max-width: 1400px)');
-/* Section disclosures use ordinary links, including an explicit overview. */
-const sectionNav=$('#site-navigation');
 function menuContents(key){
- const link=(hash,title)=>`<a href="${hash}"${location.hash===hash?' aria-current="page"':''}>${title}</a>`;
- const group=(title,links)=>`<div class="directory-set"><h3>${t(title)}</h3>${links.join('')}</div>`;
+ const link=(hash,title)=>`<a href="${hash}"${currentEntry(key)===hash?' aria-current="page"':''}>${title}</a>`;
+ const group=(title,links)=>`<div class="directory-set"><h2>${t(title)}</h2>${links.join('')}</div>`;
  const project=id=>link('#'+id,t(contents[id].name));
  const column=(...sets)=>'<div>'+sets.join('')+'</div>';
  let top,cols;
  if(key==='photography'){
   const photo=i=>{
    const [label,ids]=sections.photography[i];
-   return group(label,(i===0?chosen:ids).map(id=>id==='landscape'?link('#landscape','Joakim Sebring<small>'+t(contents[id].name)+'</small>'):i===0?link(urlFor(id),localTitle(id)):project(id)));
+   return group(label,(i===0?chosen:ids).map(id=>id==='landscape'?link('#landscape','Joakim Sebring'):i===0?link(urlFor(id),localTitle(id)):project(id)));
   };
   top=[link('#photography',overviewName()),link('#photography/list',langText('Photo index','Fotoindex','写真一覧')),link('#archive',t('Photographic archive')),link('#photography/exhibitions',t('Exhibitions'))];
   cols=[column(photo(3)),column(photo(0)),column(photo(1),photo(2))];
@@ -1036,43 +1034,58 @@ function menuContents(key){
  }
  return '<div class="directory-top">'+top.join('')+'</div><div class="directory-columns">'+cols.join('')+'</div>';
 }
-let expandedSection=null;
-function hideSection(restore=false){
- if(!expandedSection)return;
- const btn=expandedSection;
- expandedSection=null;
- btn.setAttribute('aria-expanded','false');
- btn.nextElementSibling.hidden=true;
- if(restore)btn.focus({preventScroll:true});
-}
-for(const a of [...sectionNav.querySelectorAll('a')].slice(0,3)){
- const key=a.hash.slice(1),wrap=document.createElement('div'),btn=document.createElement('button'),panel=document.createElement('div');
- wrap.className='directory';
- btn.type='button';btn.className='directory-toggle';btn.dataset.ui=a.dataset.ui;
- btn.textContent=a.textContent;btn.id='toggle-'+key;btn.setAttribute('aria-expanded','false');
- panel.hidden=true;panel.id='directory-'+key;panel.className='directory-panel';
- btn.setAttribute('aria-controls',panel.id);
- panel.setAttribute('aria-labelledby',btn.id);panel.setAttribute('role','group');
- a.replaceWith(wrap);wrap.append(btn,panel);
- function openSection(){
-  hideSection();panel.innerHTML=menuContents(key);
-  panel.hidden=false;expandedSection=btn;btn.setAttribute('aria-expanded','true');
-  panel.scrollTop=0;
-  if(compactMenu.matches&&btn.getBoundingClientRect().top<0)btn.scrollIntoView({block:'start'});
+const catalogue=$('#catalogue'),catalogueButton=$('#catalogue button'),catalogueLinks=$('#catalogue-links');
+const narrowCatalogue=matchMedia('(max-width: 959px)');
+function currentEntry(key){
+ const [slug,part,sub]=location.hash.slice(1).split('/');
+ if(key==='photography'){
+  if(slug==='archive')return '#archive';
+  if(chosen.includes(slug))return urlFor(slug);
+  if(slug==='photography'&&part==='exhibitions')return '#photography/exhibitions';
+  if(slug==='photography'&&photoTopics.includes(part))return '#photography/list';
+  if(slug==='photography'&&part==='view')return urlFor(sub);
  }
- btn.addEventListener('click',()=>expandedSection===btn?hideSection():openSection());
- btn.addEventListener('keydown',e=>{
-  if(e.key==='ArrowDown'){e.preventDefault();openSection();panel.querySelector('a').focus()}
- });
+ return '#'+slug+(part&&slug===key?'/'+part:'');
+}
+function closeCatalogue(){
+ catalogue.classList.remove('revealed');
+ catalogueButton.setAttribute('aria-expanded','false');
+ catalogueLinks.hidden=narrowCatalogue.matches;
 }
 function syncSection(key){
- sectionNav.querySelectorAll('.directory-toggle').forEach(btn=>btn.classList.toggle('is-here',btn.id==='toggle-'+key));
+ closeCatalogue();
+ catalogue.hidden=!areas.includes(key);
+ if(catalogue.hidden){catalogueLinks.replaceChildren();return}
+ const label=t(sectionNames[key]);
+ catalogue.setAttribute('aria-label',label);
+ catalogueButton.textContent=label+' · '+langText('Contents','Innehåll','目次');
+ catalogueLinks.innerHTML=menuContents(key);
+ const active=catalogueLinks.querySelector('[aria-current]');
+ catalogueLinks.scrollTop=0;
+ if(active&&!narrowCatalogue.matches){
+  const delta=active.getBoundingClientRect().bottom-catalogueLinks.getBoundingClientRect().bottom;
+  if(delta>0)catalogueLinks.scrollTop=delta+20;
+ }
 }
-document.addEventListener('click',e=>{if(expandedSection&&!expandedSection.parentNode.contains(e.target))hideSection()});
-document.addEventListener('focusin',e=>{if(expandedSection&&!(compactMenu.matches?sectionNav:expandedSection.parentNode).contains(e.target))hideSection()});
+catalogueButton.addEventListener('click',()=>{
+ if(catalogue.classList.contains('revealed'))return closeCatalogue();
+ catalogue.classList.add('revealed');
+ catalogueButton.setAttribute('aria-expanded','true');
+ catalogueLinks.hidden=false;
+ catalogueLinks.scrollTop=0;
+});
+catalogueLinks.addEventListener('click',e=>{
+ const a=e.target.closest('a');
+ if(!a||e.ctrlKey||e.shiftKey||e.altKey||e.metaKey)return;
+ closeCatalogue();
+ if(a.hash===location.hash&&!(route==='research'&&a.hash.includes('/'))){
+  main.focus({preventScroll:true});window.scrollTo(0,0);
+ }
+});
+narrowCatalogue.addEventListener('change',closeCatalogue);
 
 function setMenu(open,restoreFocus=false){
- if(!open)hideSection();
+ if(open)closeCatalogue();
  const expanded=Boolean(open&&compactMenu.matches);
  mastMenu.classList.toggle('menu-open',expanded);
  menuToggle.setAttribute('aria-expanded',String(expanded));
@@ -1117,7 +1130,7 @@ document.addEventListener('click',ev=>{
  if(b.dataset.zoom)enlarge(b)
 });
 document.addEventListener('keydown',ev=>{
- if(ev.key==='Escape'&&expandedSection){ev.preventDefault();hideSection(true);return}
+ if(ev.key==='Escape'&&catalogue.classList.contains('revealed')){ev.preventDefault();closeCatalogue();catalogueButton.focus();return}
  if(ev.key==='Escape'&&mastMenu.classList.contains('menu-open')&&!dialog.open){ev.preventDefault();setMenu(false,true);return}
  if(ev.ctrlKey||ev.altKey||ev.metaKey||ev.shiftKey)return;
  if(ev.target.closest("input,textarea,select,[contenteditable=true],.mast,.foot,.maker-branch-nav,.topic-siblings"))return;
