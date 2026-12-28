@@ -1183,7 +1183,8 @@ html:lang(ja) .research-editorial .words{line-height:1.85}
 .chooser a[aria-current],.chooser a:hover,.turns a:hover,.morework a:hover,.seriesbar a:hover,.worktile:hover .tiletitle,.worktile:focus-visible .tiletitle,.afterword a{text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:1px;color:var(--ink)}
 
 .salon{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(48px,7vw,92px) clamp(28px,5vw,68px)}
-.tile-mirror{grid-column:1/-1}
+.tile-klaipeda{width:64%;justify-self:center}
+.tile-klaipeda .tiles{aspect-ratio:4/5}
 .tiles,.prints{display:flex;justify-content:center;align-items:center;gap:2%;width:100%}
 .tiles{aspect-ratio:1.5}
 
@@ -1215,7 +1216,7 @@ html:lang(ja) .research-editorial .words{line-height:1.85}
 .turns,.morework{font-size:14px;gap:8px}
 .viewing{gap:60px}.afterword{font-size:18px}
 }
-.tile-mirror{width:60%;justify-self:center}
+.tile-mirror{width:95%;justify-self:center}
 .tile-mirror .tiles{aspect-ratio:2048/1724}
 .tile-early-works{width:69%;justify-self:center}
 .tile-early-works .tiles{aspect-ratio:1}

@@ -9,7 +9,7 @@ const researchBranches=[{"id":"vh","title":"Vetenskapens Hus","period":"2007–"
 const japanResearch={"id":"japan","title":"Japan","period":"2026","description":"Swedish–Japanese collaboration in mathematics and science education, including classroom studies, shared workshops and geographical data models.","image":"object-interpretation","caption":"A model in a mathematics workshop, Japan, 2026","project":"contrast","groups":[["Data visualisation",["data"]],["Comparative education",["contrast","steam"]]]};
 const sections={
  photography:[
-  ["Sequences",["japan","berlin","mirror","diptychs","monochrome","colour","early-works"]],
+  ["Sequences",["japan","berlin","klaipeda","mirror","diptychs","monochrome","colour","early-works"]],
   ["Single photographs",["interactions","lith","tokyo","manana"]],
   ["Published work",["concrete","twenty"]],
   ["Collaborations & interviews",["landscape","gruppo","smoliansky"]]
@@ -71,6 +71,7 @@ const copyStandInstructions={"en":{"materials":["8 screws 40x6 mm (hex head)","1
 const filmClipDetails={"variants":[{"title":"Universal film clip","desc":"Universal film clip that can be used for 135, 120 and equivalent film.","files":["film clip universal_1.stl","film clip universal_2.stl"],"image":"film-clips-p1140283","caption":"Weighted clips at the lower end of the film"},{"title":"135 film clip","desc":"The other one is made for 135 film and will hold the film by the sprocket holes.","files":["film clip 135_1.stl","film clip 135_2.stl"],"image":"film-clips-p1090987m","caption":"Spring-loaded clip engaging the perforations"},{"title":"Film hanger","desc":"The third version is a film hanger than has minimal contact with your film, e.g. suitable if you are treating film strips. You may use it as hanger and/or as a weight (just make it heavier by adding a heavy screw and nut or equivalent). It may look a bit weak bit but, in my hands, the hooks are robust enough to hold a film and a weight.","files":["film hanger.stl"],"image":"film-clips-p1090988m","caption":"Hanger with a screw and nut as a weight"},{"title":"Film squeegee","desc":"As a bonus I’ve provided a film squeegee. Glue the parts together and fit in a mini windshield wiper. You may alter the height of \"film squeegee_3\" so it holds the wiper firmly.","files":["film squeegee_1.stl","film squeegee_2.stl","film squeegee_3.stl"],"image":"film-clips-p1100016mm","caption":"The film clips, hanger and squeegee"}],"materials":[{"title":"For the clips","items":[{"text":"You need the spring from a clothespin to put the two halves together."},{"text":"Weight, e.g. 16 mm screw/M8","url":"https://www.ebay.co.uk/itm/221301853865"}]},{"title":"For the squeegee","items":[{"text":"Loctite Super Glue"},{"text":"Mini windshield wiper","url":"https://www.biltema.se/bil---mc/bilreservdelar/torkarutrustning/stralkastartorkarblad/torkarbladsats-stralkastare-2000029603"}]}],"settings":[["Printer","Prusa i3 MK3"],["Rafts","Doesn't matter"],["Supports","No"],["Layer height","0.2 mm"],["Infill","20%"],["Material","PETG"]]};
 const mirrorPoem=["Mirror's depths reveal,","Reflections guide self within,","Growth blooms through its gaze."];
 const contents={
+ klaipeda:{name:"Klaipėda",note:"Lithuania · 2025",art:"klaipeda-854-14"},
  "early-works":{name:"Early works",note:"1999–2006"},
  "vh-development":{"name":"Educational and organisational development","title":"Vetenskapens Hus","note":"2007–","meta":"Science education and leadership","lead":"From science education to organisational development","body":["Since joining Vetenskapens Hus in 2007, my work has centred on educational development in chemistry and the life sciences, including molecular biology, microbiology and bioinformatics. Drawing on my background in medical and pharmaceutical research, I have developed experiential learning activities that connect contemporary science with experimental work and scientific reasoning.","Alongside educational development, my responsibilities have increasingly involved organisational development, strategic planning and collaboration between schools, universities and industry. Since December 2025, I have served as Deputy Director.","Our Vision 2035 provides a long-term direction for this work, with an emphasis on educational quality, widening participation in STEM and contributing to an innovative, knowledge-driven and sustainable society. International collaboration and the exchange of educational practices are also integral to my work."],"links":[["Vetenskapens Hus","https://www.vetenskapenshus.se/"]]},
  mirror:{name:"The Mirror",note:"Pinhole Fest, 2023",festival:"6th Pavlovka Pinhole Fest · Kyiv, Ukraine · 2023",festivalLink:"https://pinholefest.wordpress.com/autors/"},
@@ -383,7 +384,7 @@ function home(){
 const activeMakerBranches=()=>makerBranches.filter(b=>b.groups.some(([,ids])=>ids.length));
 const photoTopics=['sequences','singles','published','collaborations'];
 const photoTopic=label=>photoTopics[sections.photography.findIndex(([title])=>title===label)];
-const makerGroup=(label,ids,noted=true,href=null)=>`<section class="group" ${photoTopic(label)?'tabindex="-1" id="photo-'+photoTopic(label)+'"':''}><h3>${href?`<a href="${href}">${t(label)}</a>`:t(label)}</h3><ul>${ids.map(id=>`<li><a href="#${id}"><span>${t(contents[id].name)}</span>${(noted&&contents[id].note)||contents[id].early?`<span class="note">${t(contents[id].note)}</span>`:''}</a></li>`).join('')}</ul></section>`;
+const makerGroup=(label,ids,noted=true,href=null)=>`<section class="group" ${photoTopic(label)?'tabindex="-1" id="photo-'+photoTopic(label)+'"':''}><h3>${href?`<a href="${href}">${t(label)}</a>`:t(label)}</h3><ul>${ids.map(id=>`<li><a href="${id==='klaipeda'?urlFor(id):'#'+id}"><span>${t(contents[id].name)}</span>${(noted&&contents[id].note)||contents[id].early?`<span class="note">${t(contents[id].note)}</span>`:''}</a></li>`).join('')}</ul></section>`;
 const topicIds={"Cameras & optics":"cameras","Darkroom equipment":"darkroom","Furniture & objects":"furniture","Photographic tools":"photographic-tools","Technical applications":"technical-applications","Screensavers":"screensavers","Patterns & forms":"patterns","Data visualisation":"data","Comparative education":"comparative-education","Science education":"science-education","Pharmaceutical and medical research":"medical-research"};
 const topicHref=(a,b,label)=>"#"+a+"/"+b.id+"/"+topicIds[label];
 const branchesFor=a=>a==="make"?activeMakerBranches():a==="research"?researchBranches:null;
@@ -556,7 +557,26 @@ function colourPage(){
  return `<div class="booktop"><div class="crumb"><a href="#photography">${t('Photography')}</a><span aria-hidden="true">/</span><h1>Colour</h1><span>Japan, 2026</span></div></div>
  <div class="colour-sequence">${colourPairs.map((pair,i)=>`<div class="colour-pair" id="colour-${i+1}">${pair.map(id=>zoomer(id,'','colour')).join('')}</div>`).join('')}</div>`+sectionReturn('#photography/sequences','Sequences');
 }
+const klaipeda=[
+ ['854-11','Harbour cranes beyond a fence and overhanging branches.','Hamnkranar bakom ett staket och överhängande grenar.','枝と塀の向こうに見える港のクレーン。'],
+ ['854-13','A covered car and a tanker on the quay.','En övertäckt bil och en tankvagn på kajen.','岸壁に並ぶカバーをかけた車とタンク車。'],
+ ['854-14','A cover follows the contours of a parked car.','Ett överdrag följer den parkerade bilens konturer.','駐車した車の輪郭に沿うカバー。'],
+ ['855-16','Steps between two buildings in an empty courtyard.','Trappsteg mellan två byggnader på en tom gård.','人のいない中庭で二つの建物の間に続く階段。'],
+ ['855-17','A concrete wall suspended above a passage.','En betongvägg ovanför en passage.','通路の上に張り出すコンクリートの壁。'],
+ ['855-19','A row of empty seats.','En rad tomma stolar.','一列に並んだ空席。'],
+ ['859-12','A blank billboard among trees and flowers.','En tom reklamskylt bland träd och blommor.','木々と花に囲まれた白い看板。'],
+ ['855-6','Footprints in wet sand at the water’s edge.','Fotspår i våt sand vid vattenbrynet.','波打ち際の濡れた砂に残る足跡。'],
+ ['859-3','Light on the waves beneath a low horizon.','Ljus på vågorna under en låg horisont.','低い水平線の下で波に反射する光。']
+].map(([frame,en,sv,ja])=>{
+ const key='klaipeda-'+frame;
+ assets[key]='/photography/klaipeda/'+frame+'.webp';
+ alt[key]=en;
+ translations[en]=[sv,ja];
+ return [key];
+});
+translations['Lithuania · 2025']=['Litauen · 2025','リトアニア · 2025'];
 const photoCovers={
+ klaipeda:'klaipeda-854-14',
  colour:colourPairs[0].map(id=>id+'-small'),
  japan:'1295-29',berlin:'P1090923m',mirror:'mirror-2',
  diptychs:diptychWorks[0].images,monochrome:'1229-5',
@@ -567,21 +587,22 @@ const photoCovers={
 translations['All categories']=['Alla kategorier','すべてのカテゴリー'];
 function photoEntry(id){
  const c=contents[id],photos=[].concat(photoCovers[id]);
- return `<article class="maker-project-row"><a href="#${id}" class="maker-project-main">
+ return `<article class="maker-project-row"><a href="${id==='klaipeda'?urlFor(id):'#'+id}" class="maker-project-main">
  <span class="maker-project-thumb">${photos.map(k=>img(k,alt[k]||c.caption||c.name,true)).join('')}</span>
  <span class="maker-project-copy"><strong>${t(c.name)}</strong>${c.note?`<span class="maker-project-note">${id==='landscape'?'Joakim Sebring · ':''}${t(c.note)}</span>`:''}</span>${arrow}</a></article>`;
 }
-const chosen=['japan','berlin','mirror','diptychs','colour','monochrome','early-works'];
+const chosen=['japan','berlin','klaipeda','mirror','diptychs','colour','monochrome','early-works'];
 const localTitle=id=>id==='diptychs'?t('Diptychs'):t(contents[id].name);
 const langText=(en,sv,ja)=>({en,sv,ja})[language];
 const overviewName=()=>langText('Selection','Urval','セレクション');
 const urlFor=id=>'#photography/view/'+id;
 const selectionFrames={
+ klaipeda,
  japan:book.japan,berlin:book.berlin.flat().filter(k=>assets[k]).map(k=>[k]),
  diptychs:diptychWorks.map(w=>w.images),colour:colourPairs,mirror:book.mirror.flat().map(k=>[k]),
  monochrome:book.monochrome.flat().map(k=>[k]),'early-works':[egoFrames,...earlySeries.map(r=>r.frames.map(f=>f[0]))]
 };
-const covers=[['1295-29'],['P1090923m'],['mirror-2'],diptychWorks[1].images,photoCovers.colour,['1229-5'],['ego-06']];
+const covers=[['1295-29'],['P1090923m'],[photoCovers.klaipeda],['mirror-2'],diptychWorks[1].images,photoCovers.colour,['1229-5'],['ego-06']];
 
 /* Photographic background and exhibition record. Titles retain their original wording. */
 const exhibitionRows=[[2025,"NJ Pinhole Club Exhibition – Slideshow","Unique Photo, Philadelphia, USA","Unique Photo, Philadelphia, USA","Unique Photo、フィラデルフィア、米国"],[2024,"Summan av tiden","Galleri Sandelin, Stockholm, Sweden","Galleri Sandelin, Stockholm","Galleri Sandelin、ストックホルム、スウェーデン"],[2024,"Pavlovka Pinhole Fest – Habitat","Kyiv, Ukraine","Kyiv, Ukraina","キーウ、ウクライナ"],[2023,"ToyCamera","Galleri Sandelin, Sweden","Galleri Sandelin, Sverige","Galleri Sandelin、スウェーデン"],[2023,"Pavlovka Pinhole Fest – The Mirror","Kyiv, Ukraine","Kyiv, Ukraina","キーウ、ウクライナ"],[2023,"Planket","Stockholm","Stockholm","ストックホルム"],[2022,"Planket 40 år","Stockholm","Stockholm","ストックホルム"],[2022,"Pavlovka Pinhole Fest","Kyiv, Ukraine","Kyiv, Ukraina","キーウ、ウクライナ"],[2009,"Fotokompaniet","Gothenburg, Sweden","Göteborg","ヨーテボリ、スウェーデン"],[2006,"F12 / 12 fotograf(i)er","Galleri Korn, Stockholm","Galleri Korn, Stockholm","Galleri Korn、ストックホルム"],[2002,"ToyCamera","Tarzana, California, USA","Tarzana, Kalifornien, USA","ターザナ、カリフォルニア州、米国"],[1994,"Fotoplanket","Uppsala","Uppsala","ウプサラ"],[1994,"Nyfiken","Uppsala Library","Uppsala bibliotek","ウプサラ図書館"],[1993,"Kaffe","Upplandsmuseet, Uppsala","Upplandsmuseet, Uppsala","Upplandsmuseet、ウプサラ"],[1986,"Fotoplanket","Uppsala","Uppsala","ウプサラ"],[1984,"Planket","Sandviken","Sandviken","サンドヴィーケン"]];
@@ -630,7 +651,7 @@ function selectionPage(part,id){
  return `<figure class="mounted"><div class="prints n${keys.length}">${keys.map(k=>zoomer(k,'','selection-'+id)).join('')}</div>${caption?`<figcaption>${caption}</figcaption>`:''}</figure>`
  };
  let notes=c.text?.[language]||[];
- let meta=id==='mirror'?c.festival:id==='berlin'?t(c.exhibition):id==='colour'?'Japan, 2026':id==='early-works'?'1999–2006':'';
+ let meta=id==='klaipeda'?t(c.note)+' · Agfa Isoly · Kentmere Pan 400':id==='mirror'?c.festival:id==='berlin'?t(c.exhibition):id==='colour'?'Japan, 2026':id==='early-works'?'1999–2006':'';
  if(id==='early-works')notes=[t('I started Abeku in Stockholm in January 1999. Each series had its own layout.')];
  let related=id==='japan'?go('#reflections/a-sense-of-belonging',langText('A sense of belonging','En känsla av tillhörighet','帰属の感覚')):id==='early-works'?go('#early-works',langText('More about Early works','Mer om Early works','初期作品について')):id==='mirror'?go('#photography/exhibitions','Exhibition notes · The Mirror'):'';
  return intro+`<article class="viewing v-${id}">${selectionFrames[id].map(print).join('')}</article>
@@ -946,6 +967,7 @@ function render(changingLanguage=false){
  if(dialog.open)dialog.close();
  if(location.hash==='#main'&&main.dataset.page){main.focus();return}
  let [k,part,page]=location.hash.slice(1).split('/');
+ if(k==="klaipeda"){k="photography";part="view";page="klaipeda";history.replaceState(null,"",urlFor(page))}
  if(k==="reflections"&&reflectionAnchor(part)&&supported.includes(page)&&page!==language){
   language=page;
   try{sessionStorage.setItem(prefKey,page)}catch{}
