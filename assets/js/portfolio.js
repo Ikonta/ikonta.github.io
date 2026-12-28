@@ -351,14 +351,31 @@ const crumb=(a,desc)=>{if(a==='research'){const href={'Vetenskapens Hus':'#resea
 const quietHead=label=>`<h1 class="sr">${t(label)}</h1>`;
 const areaLink=(a,tag='h2')=>`<${tag} class="area-link">${go('#'+a,sectionNames[a])}</${tag}>`;
 const areaPicker=selected=>`<h2 class="section-title">${t(sectionNames[selected])}</h2>`;
+// Alternate on page loads only. Returning from a series or changing language keeps the cover.
+let homeCover;
 function home(){
+ if(!homeCover){
+  homeCover='kamakura';
+  try{
+   const key='ikonta.home.cover';
+   if(sessionStorage.getItem(key)==='kamakura')homeCover='vanishing-point';
+   sessionStorage.setItem(key,homeCover);
+  }catch{}
+ }
+ const kamakuraAlt={
+  en:'Kamakura. People by the sea wait at a crossing beneath a red pedestrian light.',
+  sv:'Kamakura. Människor vid havet väntar vid ett övergångsställe under en röd gångsignal.',
+  ja:'鎌倉。海沿いの横断歩道で赤信号を待つ人々。'
+ };
  const descriptions={
   en:['Snowy shoreline and birds on misty water.','The shore disappears into fog. Birds remain on the water.'],
   sv:['Snötäckt strand och fåglar på vattnet i dimman.','Stranden försvinner i dimman. Fåglarna är kvar på vattnet.'],
   ja:['雪に覆われた岸と霧の中の水鳥。','岸は霧に消え、水面に鳥が残る。']
  };
  return quietHead("Selected work")+`
- <div class="opening"><div class="home-panels">${['diptych-4A','diptych-4B'].map((id,i)=>img(id,descriptions[language][i])).join('')}</div></div>
+ <div class="opening"><div class="home-panels">${homeCover==='kamakura'
+  ? `<img class="home-kamakura" src="/assets/images/editorial-v3/kamakura.webp" width="2048" height="1365" alt="${escapeAttr(kamakuraAlt[language])}" fetchpriority="high">`
+  : ['diptych-4A','diptych-4B'].map((id,i)=>img(id,descriptions[language][i])).join('')}</div></div>
  <p class="home-thought">${t("The familiar and the unfamiliar need not be opposites.")}</p>
  `
 }
