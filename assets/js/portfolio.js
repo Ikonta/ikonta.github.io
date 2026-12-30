@@ -576,14 +576,14 @@ const klaipeda=[
  return [key];
 });
 translations['Lithuania · 2025']=['Litauen · 2025','リトアニア · 2025'];
-assets['low-fi-beach']='/photography/low-fi-digital/beach.webp';
+assets['low-fi-beach']='/photography/low-fi-digital/noordwijk.svg';
 alt['low-fi-beach']='A man in a white shirt walks towards the sea. A red canopy lies on the sand.';
 translations[alt['low-fi-beach']]=['En man i vit skjorta går mot havet. Ett rött segel ligger på stranden.','白いシャツの男性が海に向かって歩いている。砂浜には赤い布が広がっている。'];
 contents['low-fi-digital'].digitalColour=true;
 reflectionEntries.unshift({
  id:'noordwijk',date:'2026-12-30',topic:'Photography',
  title:Array(3).fill('Strand Noordwijk aan Zee'),preserveImageRatio:true,
- images:[{id:'low-fi-beach',src:assets['low-fi-beach'],width:2048,height:1570,
+ images:[{id:'low-fi-beach',src:assets['low-fi-beach'],width:1912,height:1434,
  alt:[alt['low-fi-beach'],...translations[alt['low-fi-beach']]],
  caption:['Netherlands · Sony Ericsson K550i','Nederländerna · Sony Ericsson K550i','オランダ · Sony Ericsson K550i']}],
  paragraphs:{
