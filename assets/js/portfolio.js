@@ -586,7 +586,7 @@ reflectionEntries.unshift({
  images:[{id:'low-fi-beach',src:assets['low-fi-beach'],width:2048,height:1570,
  alt:[alt['low-fi-beach'],...translations[alt['low-fi-beach']]],
  caption:['Netherlands · Sony Ericsson K550i','Nederländerna · Sony Ericsson K550i','オランダ · Sony Ericsson K550i']}],
- headings:{0:['Reactions to the photograph','Reaktioner på fotografiet','写真に寄せられた感想'],5:['My response at the time','Mitt svar då','当時の私の返事']},
+ headings:{0:['Reactions to the photograph','Reaktioner på fotografiet','写真に寄せられた感想'],5:Array(3).fill('Flaunt the Imperfection'),10:['My response at the time','Mitt svar då','当時の私の返事']},
  paragraphs:{
  en:[
  "When I posted this photograph on a Swedish photography forum around 2007, it received rather mixed reactions.",
@@ -594,6 +594,11 @@ reflectionEntries.unshift({
  "Others were drawn to its colours and atmosphere. One was reminded of old seaside postcards. Another simply enjoyed looking at it, despite being unable to explain why.",
  "Perhaps the most interesting observation was that a supposedly bad photograph becomes intriguing when taken by someone considered a good photographer.",
  "I was pleased that the photograph made people pause and wonder whether there was anything worthwhile about it at all.",
+ "Reading the comments again, I’m reminded of the title of a China Crisis album from 1985, <em>Flaunt the Imperfection</em>.",
+ "One of the songs on it is <em>Black Man Ray</em>. In <a href='https://www.theguardian.com/culture/2026/feb/09/how-china-crisis-made-black-may-ray' target='_blank' rel='noopener noreferrer'>an interview</a>, Gary Daly recalls reading an article about the photographer in <em>Creative Camera</em>. It was the name that caught his attention.",
+ "That same year, OMD released <em>Crush</em>. On <em>Bloc Bloc Bloc</em> they sing about a photograph of James Joyce by Man Ray. Apparently it doesn’t look much like Joyce. Man Ray did photograph him, in <a href='https://www.centrepompidou.fr/en/ressources/oeuvre/cejzdEA' target='_blank' rel='noopener noreferrer'>1922</a>.",
+ "How would I know whether it was a good likeness? I’d have to compare it with another photograph.",
+ "The horizon at Noordwijk is easier to judge.",
  "My preference remains analogue black-and-white photography and carefully made prints. This is where I work and where I find my greatest inspiration.",
  "Yet I am also fascinated by simple, spontaneous photographs. I often discover little gems among other people's camera phone pictures and photographs taken by amateurs with little technical knowledge. In these images, technique is subordinate to feeling. The same applies to the inventive passport photographs one occasionally comes across.",
  "I take pictures with my camera phone quite unpretentiously, just to see what ends up on the memory card. The composition, however, was deliberate, and I have never had a particular problem with tilted horizons."
@@ -604,6 +609,11 @@ reflectionEntries.unshift({
  "Andra fastnade för färgerna och stämningen. En kom att tänka på gamla vykort från badorter. En annan tyckte helt enkelt om att titta på bilden utan att riktigt kunna förklara varför.",
  "Den kanske mest intressanta iakttagelsen var att en förment dålig bild blir intressant när den är tagen av någon som anses vara en bra fotograf.",
  "Jag blev glad över att bilden fick betraktaren att stanna upp och fundera över om det egentligen fanns något positivt med den.",
+ "När jag nu läser kommentarerna kommer jag att tänka på titeln på en skiva som China Crisis gav ut 1985, <em>Flaunt the Imperfection</em>.",
+ "En av låtarna heter <em>Black Man Ray</em>. I <a href='https://www.theguardian.com/culture/2026/feb/09/how-china-crisis-made-black-may-ray' target='_blank' rel='noopener noreferrer'>en intervju</a> berättar Gary Daly att han läst en artikel om fotografen i <em>Creative Camera</em>. Det var namnet han fastnade för.",
+ "Samma år gav OMD ut <em>Crush</em>. I <em>Bloc Bloc Bloc</em> sjunger de om ett fotografi av James Joyce taget av Man Ray. Bilden lär inte vara särskilt lik Joyce. Man Ray fotograferade honom faktiskt <a href='https://www.centrepompidou.fr/en/ressources/oeuvre/cejzdEA' target='_blank' rel='noopener noreferrer'>1922</a>.",
+ "Hur skulle jag själv kunna avgöra om Joyce är sig lik på bilden? Jag skulle få jämföra med ett annat fotografi.",
+ "Horisonten i Noordwijk är lättare att bedöma.",
  "Jag vurmar för den analoga svartvita fotografin med omsorgsfullt gjorda printar. Det är där jag verkar och det är där jag finner den främsta inspirationen.",
  "Men jag finner också en fascination i enkla spontana bilder. Många gånger hittar jag guldkorn när jag ser andras kameramobilbilder och bilder i allmänhet tagna av amatörer som saknar djupare kunskaper om fototeknik. Tekniken är helt enkelt underordnad känslan hos dessa bilder. Samma sak gäller alla de kreativa passfotobilder som man ser emellanåt.",
  "Helt opretentiöst knäpper jag kort med kameramobilen och ser vad som fastnar på minneskortet. Kompositionen är dock medveten och jag har personligen inget problem med sluttande horisonter."
@@ -614,6 +624,11 @@ reflectionEntries.unshift({
  "一方で、色や雰囲気に惹かれた人もいた。昔の海辺の絵はがきを思い出した人もいれば、なぜかはうまく説明できないけれど、ただ眺めているのが好きだという人もいた。",
  "いちばん興味深かったのは、下手だと思われる写真も、腕のいい写真家が撮ったとわかると、にわかに面白くなるという指摘だった。",
  "そもそもこの写真に何かいいところがあるのだろうか。そう立ち止まって考えてくれたことが、私にはうれしかった。",
+ "今、コメントを読み返していて、チャイナ・クライシスが1985年に発表したアルバムのタイトルを思い出した。<em>Flaunt the Imperfection</em>。",
+ "その中に <em>Black Man Ray</em> という曲がある。ゲイリー・デイリーは<a href='https://www.theguardian.com/culture/2026/feb/09/how-china-crisis-made-black-may-ray' target='_blank' rel='noopener noreferrer'>インタビュー</a>で、写真雑誌『Creative Camera』でマン・レイの記事を読んだと語っている。彼の心に残ったのは、その名前だった。",
+ "同じ年にOMDはアルバム『Crush』を発表した。収録曲の <em>Bloc Bloc Bloc</em> には、マン・レイが撮ったジェイムズ・ジョイスの写真が登場する。あまり本人に似ていないらしい。マン・レイは実際に<a href='https://www.centrepompidou.fr/en/ressources/oeuvre/cejzdEA' target='_blank' rel='noopener noreferrer'>1922年</a>にジョイスを撮影している。",
+ "私なら、ジョイスが本人に似ているかどうか、どうやって判断するだろう。別の写真と見比べることになる。",
+ "ノールトウェイクの水平線のほうが、まだ判断しやすい。",
  "私は今も、フィルムで撮り、丁寧にプリントしたモノクロ写真が好きだ。それが私の制作の場であり、いちばん刺激を受けるところでもある。",
  "一方で、何気なく撮られた素朴な写真にも惹かれる。人が携帯電話で撮った写真や、撮影技術にさほど詳しくない人の写真の中に、時折、小さな宝物を見つける。そうした写真では、技術よりも、そこから伝わる感覚が先にくる。たまに目にする独創的なパスポート写真もそうだ。",
  "私も気負わずに携帯電話で写真を撮って、メモリーカードに何が残るかを楽しんでいる。ただ、この写真の構図は意識して決めた。水平線が傾いていても、私は一向に気にならない。"
