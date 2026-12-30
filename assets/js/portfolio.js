@@ -462,7 +462,7 @@ const publishedArticles=[{id:"smoliansky",publication:"The F Blog · 2009",pdfs:
 contents.smoliansky.links.splice(1,0,...publishedArticles[0].pdfs);
 const reflectionAnchor=id=>id==="published-articles"||reflectionEntries.some(e=>e.id===id);
 function publishedArticlesSection(){
- return `<section class="reflection-entry published-articles" id="ref-published-articles" tabindex="-1"><h2>${t("Published articles")}</h2>${publishedArticles.map(a=>{const c=contents[a.id];return `<article class="published-article"><p class="meta">${a.publication}</p><h3 lang="sv"><a href="#${a.id}">${c.title}</a></h3><p>${t(c.meta)}.</p><nav class="reflection-related" aria-label="${t("Related work")}">${(a.pdfs||[]).map(([label,href])=>out(href,label)).join("")}${out(c.links[0][1],c.links[0][0])}</nav></article>`}).join('')}</section>`
+ return `<section class="reflection-entry published-articles" id="ref-published-articles" tabindex="-1"><h2>${t("Published articles")}</h2>${publishedArticles.map(a=>{const c=contents[a.id];return `<article class="published-article"><p class="meta">${a.publication}</p><h3 lang="sv"><a href="#${a.id}">${c.title}</a></h3><p>${t(c.meta)}.</p><nav class="reflection-related" aria-label="${t("Related work")}">${(a.pdfs||[]).map(([label,href])=>out(href,label)).join("")}${out(c.links[0][1],c.links[0][0])}${out(assets.sff2009,'SFF news item (Swedish)')}</nav></article>`}).join('')}</section>`
 }
 function reflectionImages(e){
  if(!e.images?.length)return "";
@@ -632,7 +632,36 @@ function exhibitionPage(detail){
  ))+'</div></article>'+sectionReturn(detail==='abandoned'?'#photography/exhibitions':'#photography',detail==='abandoned'?'Exhibitions':'Photography');
 }
 
+assets.sff2009='/assets/images/editorial-v3/smoliansky-sff-2009.webp';
+alt.sff2009='SFF news item with a portrait of Gunnar Smoliansky, 19 January 2009';
+Object.assign(translations,{
+ 'Published work':['Publicerade arbeten','掲載作品'],
+ [alt.sff2009]:['SFF:s notis med porträtt av Gunnar Smoliansky, 19 januari 2009','グンナル・スモリアンスキーの肖像を掲載したSFFの記事（2009年1月19日）'],
+ 'SFF news item (Swedish)':['SFF:s notis','SFFの記事（スウェーデン語）'],
+ 'Read the interview':['Läs intervjun','インタビューを読む']
+});
+contents.smoliansky.links.push(['SFF news item (Swedish)',assets.sff2009],['Published work','#photography/published']);
+function publicationPage(){
+ const records=['concrete','twenty'].map(id=>{
+  const c=contents[id];
+  return `<article><a class="pub-pair" href="#${id}/cover">${img(c.art,c.name)}${img(c.cover,c.album)}</a>
+  <h2>${go('#'+id+'/cover',c.album)}</h2><p>${c.artist} · 2021</p>
+  <p>${langText('Cover photograph','Omslagsfoto','ジャケット写真')} · <a href="#${id}"><em>${c.name}</em></a></p></article>`
+ }).join('');
+ const date=langText('19 January 2009','19 januari 2009','2009年1月19日');
+ return `<div class="seriesbar"><a href="#photography">← ${t('Photography')}</a><h1>${t('Published work')}</h1></div>
+ <div class="pub-grid">${records}</div>
+ <article class="pub-press"><a href="${assets.sff2009}" target="_blank" rel="noopener">${img('sff2009',alt.sff2009)}</a>
+ <div><p class="meta">Svenska Fotografers Förbund · ${date}</p>
+ <h2 lang="sv">Om att stå på rätt ställe</h2>
+ <p>${langText('I met Gunnar Smoliansky at Kulturhuset in Stockholm in June 2008. The F Blog published our conversation the following January. Svenska Fotografers Förbund published a Swedish excerpt with my portrait of Smoliansky.',
+ 'Jag träffade Gunnar Smoliansky på Kulturhuset i Stockholm i juni 2008. I januari året därpå publicerade The F Blog vårt samtal. Svenska Fotografers Förbund publicerade ett utdrag ur den svenska översättningen tillsammans med mitt porträtt av Smoliansky.',
+ '2008年6月、ストックホルムの文化会館でグンナル・スモリアンスキーに会った。翌年1月、The F Blog に対談が掲載された。スウェーデン写真家協会は、スウェーデン語訳の抜粋を私が撮影した彼の肖像写真とともに紹介した。')}</p>
+ ${ways([['SFF news item (Swedish)',assets.sff2009],['Read the interview','#smoliansky']])}</div></article>${sectionReturn('#photography','Photography')}`;
+}
+
 function selectionPage(part,id){
+ if(part==='published')return publicationPage();
  if(part==='exhibitions')return exhibitionPage(id);
  const current=part==='view'?chosen.indexOf(id):-1;
  const option=(hash,label,active)=>`<a href="${hash}" ${active?'aria-current="page"':''}>${label}</a>`;
@@ -641,7 +670,7 @@ function selectionPage(part,id){
  const link=(key,label)=>`<a href="${urlFor(key)}">${label}</a>`;
  if(current<0)return quietHead('Photography')+`<div class="selectbar">${areaPicker('photography')}${toggle}</div>
  <div class="salon">${chosen.map((key,i)=>`<a class="worktile tile-${key}" href="${urlFor(key)}"><span class="tiles">${covers[i].map(k=>img(k,alt[k]||localTitle(key))).join('')}</span><span class="tiletitle">${localTitle(key)}</span></a>`).join('')}</div>
- <nav class="morework">${go('#photography/list',langText('All works','Alla verk','すべての作品'))}${go('#archive',t('Photographic archive'))}${go('#photography/exhibitions','Exhibitions')}</nav>`;
+ <nav class="morework">${go('#photography/list',langText('All works','Alla verk','すべての作品'))}${go('#archive',t('Photographic archive'))}${go('#photography/published','Published work')}${go('#photography/exhibitions','Exhibitions')}</nav>`;
  const c=contents[id],previous=chosen[current-1],next=chosen[current+1];
  const back=`<a href="#photography">${overviewName()}</a>`;
  const navigation=`<nav class="turns">${previous?link(previous,'← '+localTitle(previous)):'<span></span>'}${back}${next?link(next,localTitle(next)+' →'):'<span></span>'}</nav>`;
@@ -663,7 +692,7 @@ function photographyOverview(part,toggle){
  const nav=sections.photography.map(([label],i)=>`<a href="#photography/${photoTopics[i]}" ${i===active?'aria-current="page"':''}>${t(label)} ${arrow}</a>`).join('');
  const chapters=sections.photography.map(([label,ids],i)=>active>=0&&i!==active?'':`
  <section class="maker-directory-branch"><header><h2>${t(label)}</h2></header>
- ${ids.map(photoEntry).join('')}</section>`).join('');
+ ${ids.map(photoEntry).join('')}${i===2?go('#photography/published','Published work','pub-all'):''}</section>`).join('');
  return quietHead(sectionNames.photography)+`<div class="selectbar">${areaPicker('photography')}${toggle}</div>
  <nav class="maker-directory-nav" aria-label="${t('Photography')}">
  <a href="#photography/list" ${active<0?'aria-current="page"':''}>${t('All categories')}</a>${nav}
@@ -806,7 +835,7 @@ function photograph(id,cover,part){
   const item=set.items[idx+step];
   return item?`<a class="${css}" aria-label="${t(label)}" href="#${item.id}${colour?'/colour':''}">${arrow}</a>`:`<span class="${css}" aria-hidden="true">${arrow}</span>`
  };
- const controls=cover?`<a href="#${id}">${t('Photograph alone')}</a>${out(c.link,c.source)}`:
+ const controls=cover?`<a href="#${id}">${t('Photograph alone')}</a>${out(c.link,c.source)}${go('#photography/published','Published work')}`:
   (c.text?noteButton():c.cover?go('#'+id+'/cover',t('Record sleeve')+' · '+c.album):'');
  return `<nav class="photo-top" aria-label="${t('Photography')}">
   <div class="crumb"><a href="#photography">${t('Photography')}</a><span aria-hidden="true">/</span><a href="${href}">${t(set.name)}</a></div>
@@ -1015,6 +1044,7 @@ function render(changingLanguage=false){
  main.dataset.page=route;main.innerHTML=view;
  if(route==='reflections')initReflectionVideos();
  if(route==='photography'&&part==='view'&&chosen.includes(page))title=localTitle(page);
+ if(route==='photography'&&part==='published')title='Published work';
  if(route==='photography'&&part==='exhibitions')title=page==='abandoned'?'Abandoned':'Exhibitions';
  document.title=route==='work'?'Anders Blomqvist':t(title)+' — Anders Blomqvist';
  syncSection(c?.area||(route==='archive'?'photography':route));
@@ -1055,9 +1085,10 @@ function menuContents(key){
  if(key==='photography'){
   const photo=i=>{
    const [label,ids]=sections.photography[i];
+   if(i===2)return group(langText('Record sleeves','Skivomslag','レコードジャケット'),ids.map(id=>link('#'+id+'/cover',contents[id].album)));
    return group(label,(i===0?chosen:ids).map(id=>id==='landscape'?link('#landscape','Joakim Sebring'):i===0?link(urlFor(id),localTitle(id)):project(id)));
   };
-  top=[link('#photography',overviewName()),link('#photography/list',langText('Photo index','Fotoindex','写真一覧')),link('#archive',t('Photographic archive')),link('#photography/exhibitions',t('Exhibitions'))];
+  top=[link('#photography',overviewName()),link('#photography/list',langText('Photo index','Fotoindex','写真一覧')),link('#archive',t('Photographic archive')),link('#photography/published',t('Published work')),link('#photography/exhibitions',t('Exhibitions'))];
   cols=[column(photo(3)),column(photo(0)),column(photo(1),photo(2))];
  }else if(key==='make'){
   const branches=activeMakerBranches();
@@ -1080,6 +1111,7 @@ function currentEntry(key){
  if(key==='photography'){
   if(slug==='archive')return '#archive';
   if(chosen.includes(slug))return urlFor(slug);
+  if(slug==='photography'&&part==='published')return '#photography/published';
   if(slug==='photography'&&part==='exhibitions')return '#photography/exhibitions';
   if(slug==='photography'&&photoTopics.includes(part))return '#photography/list';
   if(slug==='photography'&&part==='view')return urlFor(sub);

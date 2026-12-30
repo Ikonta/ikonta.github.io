@@ -1300,3 +1300,18 @@ main[data-page="photography"] .morework{flex-wrap:wrap}
 }
 #main .home-panels img.home-kamakura { --frame: clamp(5px,.75vw,11px) }
 #main :is(.thumb,.maker-project-thumb,.diptych-thumb) img { --frame: 2px }
+
+/* Published work */
+.pub-grid,.pub-press{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(24px,4vw,70px);margin:44px 0}
+.pub-pair{display:flex;gap:3%;align-items:center;margin-bottom:18px}
+.pub-pair img{width:48.5%;aspect-ratio:1;object-fit:contain}
+.pub-grid h2,.pub-press h2{font-size:clamp(19px,1.7vw,25px);font-weight:500;line-height:1.25;margin:6px 0}
+.pub-grid p,.pub-press p{font-size:16px;line-height:1.55;margin:0}
+.pub-grid p a,.pub-all{text-decoration:underline;text-underline-offset:4px}
+.pub-all{display:inline-block;margin:16px 0}
+.pub-grid svg{width:15px;height:15px}
+.pub-press{border-top:1px solid var(--line);padding-top:38px;grid-template-columns:minmax(120px,24%) minmax(0,54ch);align-items:start}
+.pub-press img{width:100%;height:auto;display:block}
+.pub-press .meta{font-size:14px}
+.pub-press h2{margin:10px 0 16px}
+@media(max-width:720px){.pub-grid,.pub-press{grid-template-columns:1fr;gap:30px;margin:28px 0}.pub-press img{max-width:185px}.pub-press{gap:16px}}
