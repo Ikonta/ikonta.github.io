@@ -531,7 +531,7 @@ function reflectionsPage(part){
  const pager=(bottom=false)=>current<0?'':`<nav class="reflection-pagination reflection-pagination-${bottom?'bottom':'top'}" aria-label="${t("Reflections")} · ${language==='sv'?(bottom?'Efter inlägget':'Före inlägget'):language==='ja'?(bottom?'記事の末尾':'記事の先頭'):(bottom?'After article':'Before article')}">${pageLink(previous,'prev',t('Previous'))}<span class="reflection-page-count">${String(current+1).padStart(2,'0')} / ${String(reflectionEntries.length).padStart(2,'0')}</span>${pageLink(next,'next',t('Next'))}</nav>`;
  return `<header class="reflections-header"><h1>${t("Reflections")}</h1><p>${t("Notes on seeing, making and understanding.")}</p></header>
  <div class="reflections-layout"><nav class="reflections-toc" aria-label="${t("Contents")}"><h2>${t("Contents")}</h2>${reflectionEntries.map(e=>`<a href="#reflections/${e.id}"${e.id===selected?' aria-current="location"':''}>${reflectionTitle(e)}</a>`).join('')}<div class="reflections-published-toc"><a class="reflections-published-label" href="#reflections/published-articles"${selected==='published-articles'?' aria-current="location"':''}>${t('Published articles')}</a>${publishedArticles.map(a=>`<a class="reflections-published-item" href="#${a.id}" lang="sv">${contents[a.id].title}</a>`).join('')}</div></nav>
- <div class="reflections-stream">${pager()}${reflectionEntries.filter(e=>e.id===selected).map(e=>`<article id="ref-${e.id}" tabindex="-1" class="reflection-entry"><header><p class="meta">${e.date?reflectionDate(e)+' · ':''}${t(e.topic)}</p><h2>${reflectionTitle(e)}</h2></header>${reflectionImages(e)}${reflectionVideos(e)}${reflectionPoem(e)}${e.paragraphs[language].map(p=>`<p>${p}</p>`).join('')}${e.refs.length?`<div class="reflection-references"><h3>${t("Reading")}</h3>${e.refs.map(r=>`<p>${r}</p>`).join('')}</div>`:''}${reflectionShare(e)}</article>`).join('')}${selected==='published-articles'?publishedArticlesSection():pager(true)}</div></div>`
+ <div class="reflections-stream">${pager()}${reflectionEntries.filter(e=>e.id===selected).map(e=>`<article id="ref-${e.id}" tabindex="-1" class="reflection-entry"><header><p class="meta">${e.date?reflectionDate(e)+' · ':''}${t(e.topic)}</p><h2>${reflectionTitle(e)}</h2></header>${reflectionImages(e)}${reflectionVideos(e)}${reflectionPoem(e)}${e.paragraphs[language].map((p,i)=>`${e.headings?.[i]?`<h3>${langText(...e.headings[i])}</h3>`:""}<p>${p}</p>`).join('')}${e.refs.length?`<div class="reflection-references"><h3>${t("Reading")}</h3>${e.refs.map(r=>`<p>${r}</p>`).join('')}</div>`:''}${e.photoLink?go(e.photoLink,t('Photography')+' · '+reflectionTitle(e)):''}${reflectionShare(e)}</article>`).join('')}${selected==='published-articles'?publishedArticlesSection():pager(true)}</div></div>`
 }
 function indexPage(){
  return quietHead('Index')+`<nav class="jump" aria-label="${t('Jump to section')}">${areas.concat('reflections').map(a=>`<button data-jump="${a}">${t(sectionNames[a]||"Reflections")}</button>`).join('')}</nav><div class="catalog">${areas.map(a=>`<section id="list-${a}" tabindex="-1">${areaLink(a)}${groups(a,false)}${a==='photography'?archiveLink()+go('#photography/exhibitions','Exhibitions'):''}</section>`).join('')}</div><section class="index-reflections" id="list-reflections" tabindex="-1"><h2 class="area-link">${go('#reflections','Reflections')}</h2><ul>${reflectionEntries.map(e=>`<li><a href="#reflections/${e.id}">${reflectionTitle(e)}</a></li>`).join('')}<li><a href="#reflections/published-articles">${t('Published articles')}</a></li></ul></section>`
@@ -580,6 +580,45 @@ assets['low-fi-beach']='/photography/low-fi-digital/beach.webp';
 alt['low-fi-beach']='A man in a white shirt walks towards the sea. A red canopy lies on the sand.';
 translations[alt['low-fi-beach']]=['En man i vit skjorta går mot havet. Ett rött segel ligger på stranden.','白いシャツの男性が海に向かって歩いている。砂浜には赤い布が広がっている。'];
 contents['low-fi-digital'].digitalColour=true;
+reflectionEntries.unshift({
+ id:'noordwijk',date:'2026-12-30',topic:'Photography',
+ title:Array(3).fill('Strand Noordwijk aan Zee'),preserveImageRatio:true,
+ images:[{id:'low-fi-beach',src:assets['low-fi-beach'],width:2048,height:1570,
+ alt:[alt['low-fi-beach'],...translations[alt['low-fi-beach']]],
+ caption:['Netherlands · Sony Ericsson Cyber-shot, probably a K550i','Nederländerna · Sony Ericsson Cyber-shot, troligen en K550i','オランダ · Sony Ericsson Cyber-shot（おそらくK550i）']}],
+ headings:{0:['Reactions to the photograph','Reaktioner på fotografiet','写真に寄せられた感想'],5:['My response at the time','Mitt svar då','当時の私の返事']},
+ paragraphs:{
+ en:[
+ "When I posted this photograph on a Swedish photography forum around 2007, it received rather mixed reactions.",
+ "Some found it poorly composed, technically flawed and reminiscent of a careless tourist snapshot. The tilted horizon, digital noise and uneven colours attracted particular attention. One viewer, familiar with my black-and-white photography, even wondered whether I had submitted it as a deliberate provocation.",
+ "Others were drawn to its colours and atmosphere. One was reminded of old seaside postcards. Another simply enjoyed looking at it, despite being unable to explain why.",
+ "Perhaps the most interesting observation was that a supposedly bad photograph becomes intriguing when taken by someone considered a good photographer.",
+ "I was pleased that the photograph made people pause and wonder whether there was anything worthwhile about it at all.",
+ "My preference remains analogue black-and-white photography and carefully made prints. This is where I work and where I find my greatest inspiration.",
+ "Yet I am also fascinated by simple, spontaneous photographs. I often discover little gems among other people's camera phone pictures and photographs taken by amateurs with little technical knowledge. In these images, technique is subordinate to feeling. The same applies to the inventive passport photographs one occasionally comes across.",
+ "I take pictures with my camera phone quite unpretentiously, just to see what ends up on the memory card. The composition, however, was deliberate, and I have never had a particular problem with tilted horizons."
+ ],
+ sv:[
+ "När jag lade upp det här fotografiet på ett svenskt fotoforum omkring 2007 fick det ganska blandade reaktioner.",
+ "Några tyckte att bilden var dåligt komponerad, tekniskt undermålig och mest liknade en slarvigt tagen turistbild. Särskilt den sneda horisonten, bruset och de flammiga färgerna väckte uppmärksamhet. En person som kände till mina svartvita fotografier undrade rentav om jag hade lagt upp bilden för att provocera.",
+ "Andra fastnade för färgerna och stämningen. En kom att tänka på gamla vykort från badorter. En annan tyckte helt enkelt om att titta på bilden utan att riktigt kunna förklara varför.",
+ "Den kanske mest intressanta iakttagelsen var att en förment dålig bild blir intressant när den är tagen av någon som anses vara en bra fotograf.",
+ "Jag blev glad över att bilden fick betraktaren att stanna upp och fundera över om det egentligen fanns något positivt med den.",
+ "Jag vurmar för den analoga svartvita fotografin med omsorgsfullt gjorda printar. Det är där jag verkar och det är där jag finner den främsta inspirationen.",
+ "Men jag finner också en fascination i enkla spontana bilder. Många gånger hittar jag guldkorn när jag ser andras kameramobilbilder och bilder i allmänhet tagna av amatörer som saknar djupare kunskaper om fototeknik. Tekniken är helt enkelt underordnad känslan hos dessa bilder. Samma sak gäller alla de kreativa passfotobilder som man ser emellanåt.",
+ "Helt opretentiöst knäpper jag kort med kameramobilen och ser vad som fastnar på minneskortet. Kompositionen är dock medveten och jag har personligen inget problem med sluttande horisonter."
+ ],
+ ja:[
+ "2007年頃、スウェーデンの写真フォーラムにこの写真を投稿したところ、さまざまな反応が寄せられた。",
+ "構図が悪い、技術的に難がある、観光客が無造作に撮ったスナップのようだという声があった。とりわけ目についたのは、水平線の傾き、デジタルノイズ、色むらだったようだ。私のモノクロ写真を知る人からは、わざと見る人を挑発しようとしたのではないか、とまで言われた。",
+ "一方で、色や雰囲気に惹かれた人もいた。昔の海辺の絵はがきを思い出した人もいれば、なぜかはうまく説明できないけれど、ただ眺めているのが好きだという人もいた。",
+ "いちばん興味深かったのは、下手だと思われる写真も、腕のいい写真家が撮ったとわかると、にわかに面白くなるという指摘だった。",
+ "そもそもこの写真に何かいいところがあるのだろうか。そう立ち止まって考えてくれたことが、私にはうれしかった。",
+ "私は今も、フィルムで撮り、丁寧にプリントしたモノクロ写真が好きだ。それが私の制作の場であり、いちばん刺激を受けるところでもある。",
+ "一方で、何気なく撮られた素朴な写真にも惹かれる。人が携帯電話で撮った写真や、撮影技術にさほど詳しくない人の写真の中に、時折、小さな宝物を見つける。そうした写真では、技術よりも、そこから伝わる感覚が先にくる。たまに目にする独創的なパスポート写真もそうだ。",
+ "私も気負わずに携帯電話で写真を撮って、メモリーカードに何が残るかを楽しんでいる。ただ、この写真の構図は意識して決めた。水平線が傾いていても、私は一向に気にならない。"
+ ]},refs:[],photoLink:'#low-fi-digital'
+});
 const photoCovers={
  'low-fi-digital':'low-fi-beach',
  klaipeda:'klaipeda-854-14',
@@ -841,7 +880,7 @@ function photograph(id,cover,part){
   const item=set.items[idx+step];
   return item?`<a class="${css}" aria-label="${t(label)}" href="#${item.id}${colour?'/colour':''}">${arrow}</a>`:`<span class="${css}" aria-hidden="true">${arrow}</span>`
  };
- const controls=id==='low-fi-digital'?`<span>${langText('Netherlands','Nederländerna','オランダ')} · Low-fi digital</span>`:cover?`<a href="#${id}">${t('Photograph alone')}</a>${out(c.link,c.source)}${go('#photography/published','Published work')}`:
+ const controls=id==='low-fi-digital'?`<span>${langText('Netherlands','Nederländerna','オランダ')} · Low-fi digital</span>${go("#reflections/noordwijk",langText("Reflection","Reflektion","随想"))}`:cover?`<a href="#${id}">${t('Photograph alone')}</a>${out(c.link,c.source)}${go('#photography/published','Published work')}`:
   (c.text?noteButton():c.cover?go('#'+id+'/cover',t('Record sleeve')+' · '+c.album):'');
  return `<nav class="photo-top" aria-label="${t('Photography')}">
   <div class="crumb"><a href="#photography">${t('Photography')}</a><span aria-hidden="true">/</span><a href="${href}">${t(set.name)}</a></div>
