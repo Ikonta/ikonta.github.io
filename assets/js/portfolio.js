@@ -10,7 +10,7 @@ const japanResearch={"id":"japan","title":"Japan","period":"2026","description":
 const sections={
  photography:[
   ["Sequences",["japan","berlin","klaipeda","mirror","diptychs","monochrome","colour","early-works"]],
-  ["Single photographs",["interactions","lith","tokyo","manana"]],
+  ["Single photographs",["interactions","lith","tokyo","manana","low-fi-digital"]],
   ["Published work",["concrete","twenty"]],
   ["Collaborations & interviews",["landscape","gruppo","smoliansky"]]
  ],
@@ -96,6 +96,7 @@ const contents={
  },
  lith:{name:"The Highlands",art:"686_22",credit:"Lith print on Agfa Portriga Rapid · 686.22",workLang:"en"},
  tokyo:{name:"Tokyo",art:"P1170250"},
+ "low-fi-digital":{name:"Low-fi digital",art:"low-fi-beach"},
  manana:{name:"La luz de la mañana",art:"manana",note:"Toned print",credit:"Toned darkroom print on Fomatone",workLang:"es"},
  japan:{name:"Japan, 2026",note:"Six photographs",
   text:{
@@ -575,7 +576,12 @@ const klaipeda=[
  return [key];
 });
 translations['Lithuania · 2025']=['Litauen · 2025','リトアニア · 2025'];
+assets['low-fi-beach']='/photography/low-fi-digital/beach.webp';
+alt['low-fi-beach']='A man in a white shirt walks towards the sea. A red canopy lies on the sand.';
+translations[alt['low-fi-beach']]=['En man i vit skjorta går mot havet. Ett rött segel ligger på stranden.','白いシャツの男性が海に向かって歩いている。砂浜には赤い布が広がっている。'];
+contents['low-fi-digital'].digitalColour=true;
 const photoCovers={
+ 'low-fi-digital':'low-fi-beach',
  klaipeda:'klaipeda-854-14',
  colour:colourPairs[0].map(id=>id+'-small'),
  japan:'1295-29',berlin:'P1090923m',mirror:'mirror-2',
