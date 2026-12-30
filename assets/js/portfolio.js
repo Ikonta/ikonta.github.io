@@ -585,7 +585,7 @@ reflectionEntries.unshift({
  title:Array(3).fill('Strand Noordwijk aan Zee'),preserveImageRatio:true,
  images:[{id:'low-fi-beach',src:assets['low-fi-beach'],width:2048,height:1570,
  alt:[alt['low-fi-beach'],...translations[alt['low-fi-beach']]],
- caption:['Netherlands · Sony Ericsson Cyber-shot, probably a K550i','Nederländerna · Sony Ericsson Cyber-shot, troligen en K550i','オランダ · Sony Ericsson Cyber-shot（おそらくK550i）']}],
+ caption:['Netherlands · Sony Ericsson K550i','Nederländerna · Sony Ericsson K550i','オランダ · Sony Ericsson K550i']}],
  headings:{0:['Reactions to the photograph','Reaktioner på fotografiet','写真に寄せられた感想'],5:['My response at the time','Mitt svar då','当時の私の返事']},
  paragraphs:{
  en:[
