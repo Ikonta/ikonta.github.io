@@ -678,13 +678,17 @@ contents.pica.links.splice(2,0,["Photograph · Abandoned (Philadelphia, 2025)","
 Object.assign(assets,{'abandoned-philadelphia-2025':'/assets/images/editorial-v3/abandoned-philadelphia-2025.webp'});
 Object.assign(alt,{'abandoned-philadelphia-2025':'Slideshow frame: Abandoned, Anders Blomqvist, Sweden.'});
 Object.assign(translations,{'Slideshow frame: Abandoned, Anders Blomqvist, Sweden.':['Bildspelsruta: Abandoned, Anders Blomqvist, Sverige.','スライドショーの画面：Abandoned、Anders Blomqvist、スウェーデン。'],'Screenshot from the Philadelphia slideshow · 0:32':['Skärmbild från bildspelet i Philadelphia · 0:32','フィラデルフィアのスライドショーからのスクリーンショット · 0:32']});
+const fotokompaniet=['fotokompaniet-2008-wall','fotokompaniet-2008-sign'];
+fotokompaniet.forEach(id=>assets[id]='/assets/images/editorial-v3/'+id+'.webp');
 function exhibitionPage(detail){
  const placeIndex={en:2,sv:3,ja:4}[language];
  const text=(en,sv,ja)=>langText(en,sv,ja);
+ const descriptions=[text('Framed photographs in a row at Fotokompaniet','Inramade fotografier på rad hos Fotokompaniet','Fotokompanietの壁に一列に並ぶ額装写真'),text('Fotokompaniet sign above the entrance','Fotokompaniets skylt ovanför entrén','入口の上のFotokompanietの看板')];
+ const documentation='<figure class="exhibition-document"><div class="exhibition-pair">'+fotokompaniet.map((id,i)=>zoomer(id,descriptions[i],'fotokompaniet')).join('')+'</div><figcaption class="meta">Sony Ericsson K550i</figcaption></figure>';
  const record=exhibitionRows.filter(r=>!detail||detail!=='abandoned'||r[0]===2025).map(r=>{
   const link=r[0]===2025?'#photography/exhibitions/abandoned':r[0]===2006?'#gruppo':r[1]==='Summan av tiden'?'#berlin':r[1].endsWith('The Mirror')?'#mirror':null;
   const title=link?'<a href="'+link+'">'+r[1]+'</a>':r[1];
-  return '<li><strong>'+(r[5]?.[language] ?? r[0])+'</strong> · '+title+'<br><span class="meta">'+r[placeIndex]+'</span>'+(r[1].endsWith('Habitat')?'<br><small>'+t('Participation confirmed; presentation not yet verified.')+'</small>':'')+'</li>';
+  return '<li><strong>'+(r[5]?.[language] ?? r[0])+'</strong> · '+title+'<br><span class="meta">'+r[placeIndex]+'</span>'+(r[1]==='Fotokompaniet'?documentation:'')+(r[1].endsWith('Habitat')?'<br><small>'+t('Participation confirmed; presentation not yet verified.')+'</small>':'')+'</li>';
  }).join('');
  const abandoned='<section><h2>Abandoned · 2025</h2><figure class="exhibition-document">'+zoomer('abandoned-philadelphia-2025','','')+'<figcaption class="meta">'+t('Screenshot from the Philadelphia slideshow · 0:32')+'</figcaption></figure><p>'+t(contents.pica.body.at(-1))+'</p>'+ways([['NJ Pinhole Club slideshow (YouTube)','https://youtu.be/Or-YtdKjpkY?t=32'],['Camera · PiCa135','#pica']])+'</section>';
  return crumb('photography','Exhibitions')+'<article class="article no-image"><header><h1>'+t('Exhibitions')+'</h1></header><div class="words">'+(detail==='abandoned'?abandoned:(
@@ -1006,7 +1010,9 @@ function enlarge(b){
   $('#ztitle').textContent=localTitle(id);
   showLarge();dialog.showModal();document.body.classList.add('in-dialog');return;
  }
- if(set==='colour'){
+ if(set==='fotokompaniet'){
+  pics=fotokompaniet;names=pics.map(id=>$('[data-zoom="'+id+'"]').dataset.note);
+ }else if(set==='colour'){
  pics=colourPairs.flat();names=pics.map(()=>'');
  }else if(set==='ego'){
  pics=egoFrames;names=pics.map(id=>alt[id])
@@ -1016,7 +1022,7 @@ function enlarge(b){
   pics=[c.art,c.cover];names=[c.name,c.album]
  }else{pics=[k];names=[b.dataset.note||'']}
  pos=pics.indexOf(k);
- $('#ztitle').textContent=t(c?.name||'');
+ $('#ztitle').textContent=set==='fotokompaniet'?'Fotokompaniet':t(c?.name||'');
  showLarge();dialog.showModal();document.body.classList.add('in-dialog');
 }
 function showLarge(){

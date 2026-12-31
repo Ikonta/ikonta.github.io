@@ -1315,3 +1315,5 @@ main[data-page="photography"] .morework{flex-wrap:wrap}
 .pub-press .meta{font-size:14px}
 .pub-press h2{margin:10px 0 16px}
 @media(max-width:720px){.pub-grid,.pub-press{grid-template-columns:1fr;gap:30px;margin:28px 0}.pub-press img{max-width:185px}.pub-press{gap:16px}}
+
+.exhibition-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.75rem}
